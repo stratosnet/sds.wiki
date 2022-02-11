@@ -13,7 +13,7 @@ Our goal for the incentive testnet is to ensure we can migrate to the mainnet sm
 
 <br>
 
-Tropos Incentive Testnet will offer validator providers and SDS resource node providers incentive token rewards(1 TROS = 1,000,000,000 utros) for their effort the same way as the mainnet.
+Tropos Incentive Testnet will offer validator providers and SDS resource node providers incentive token rewards TROS(1 TROS = 1,000,000,000 utros) for their effort the same way as the mainnet.
 <code>The total rewards will be 1% of the mainnet token supply, meaning 1,000,000 STOS.</code>
 
 On the incentive testnet, the distribution will be similar but with some adjustments. All the rewards will not be in the form of testnet STOS; rewards token will be named as TROS which will be issued to the wallet of all participants during the period of incentive testnet. Each epoch will distribute 80 TROS as the mining reward.
