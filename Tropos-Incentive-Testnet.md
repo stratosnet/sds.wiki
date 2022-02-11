@@ -1476,7 +1476,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 <br>
  
-* [`ppd terminal` subcommand](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
+* [`ppd terminal` subcommands](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
 
 </details>
 
