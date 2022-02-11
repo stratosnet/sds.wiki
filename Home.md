@@ -35,7 +35,7 @@ Stratos-chain and SDS documents
 
 <br>
 
-* [`ppd terminal` subcommand](https://github.com/stratosnet/sds/wiki/Tropos-Incentive-Testnet)
+* [Tropos-Incentive-Testnet](https://github.com/stratosnet/sds/wiki/Tropos-Incentive-Testnet)
 
 * [`ppd terminal` subcommand](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands)
 
