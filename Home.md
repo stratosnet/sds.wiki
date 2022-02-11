@@ -24,7 +24,7 @@ Stratos-chain and SDS documents
 
 * [REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
 
-* [How to become a validator](https://github.com/stratosnet/sp/wiki/How-to-Become-a-Validator)
+* [How to become a validator](https://github.com/stratosnet/stratos-chain/wiki/How-to-Become-a-Validator)
 
 </details>
 
