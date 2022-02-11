@@ -1266,7 +1266,7 @@ Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/
 
 
 <details>
-    <summary><b><code>ppd terminal</code> Subcommand List</b></summary>
+    <summary><b><code>ppd terminal</code> subcommands</b></summary>
 
 <br>
 
