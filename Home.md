@@ -2,7 +2,7 @@
 
 <br>
 
-Here is a summary of Stratos-chain and SDS documents
+Stratos-chain and SDS documents
 
 <br>
 
