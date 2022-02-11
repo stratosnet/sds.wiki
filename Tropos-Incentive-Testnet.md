@@ -823,7 +823,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
     ./stchaincli tx send <from address> <to address> <amount> --keyring-backend=<keyring's backend> --chain-id=<current chain-id>
     ```
   > 💡
-  > * The current `chain-id` can be found on the [`explorer page`](https://explorer-test.thestratos.org/) right next to the search bar at the top of the page.
+  > * The current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-test.thestratos.org/) right next to the search bar at the top of the page.
   > * In the testing phase, `--keyring-backend=test`
   > * Make sure your `from address` wallet has enough tokens
   > * Please wait for around 7 seconds for block generation after a transaction.
@@ -880,7 +880,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 </details>
   
 
-🔗 <b>[How to become a validator](https://github.com/stratosnet/sp/wiki/How-to-Become-a-Validator)</b>
+🔗 <b>[How to become a validator](https://github.com/stratosnet/stratos-chain/wiki/How-to-Become-a-Validator)</b>
 
 
 </blockquote></details>
@@ -1203,7 +1203,7 @@ There are some keywords that are widely used in SDS. We describe them as
       ```
       > 💡 `ppd terminal` needs to be executed in A NEW COMMAND-LINE TERMINAL(let call as `ppd terminal` command-line terminal).
       >
-      > All `ppd terminal` [sub-commands](https://github.com/stratosnet/sp/wiki/ppd-terminal-subcommands) should be executed in this new command-line terminal.
+      > All `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) should be executed in this new command-line terminal.
 
     ##
 
@@ -1215,7 +1215,7 @@ There are some keywords that are widely used in SDS. We describe them as
 
 ###
 
-Hereafter, we will use a set of `ppd terminal` [sub-commands](https://github.com/stratosnet/sp/wiki/ppd-terminal-subcommands) to communicate with the resource node, which should be executed following the `ppd terminal` command in the new command-line terminal.
+Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) to communicate with the resource node, which should be executed following the `ppd terminal` command in the new command-line terminal.
 
 
 - <b>Registering the resource node to a meta node</b>
@@ -1462,10 +1462,14 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 <br>
 
 * ['stchaincli' Commands(Part1)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1))
+
 * [stchaincli' Commands(Part2)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2))
+
 * ['stchaind' Commands](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands)
+
 * [REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
-* [How to become a validator](https://github.com/stratosnet/sp/wiki/How-to-Become-a-Validator)
+
+* [How to become a validator](https://github.com/stratosnet/stratos-chain/wiki/How-to-Become-a-Validator)
 
 </details>
 
@@ -1476,7 +1480,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 <br>
  
-* [`ppd terminal` subcommands](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
+* [`ppd terminal` subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands)
 
 </details>
 
