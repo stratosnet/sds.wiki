@@ -1,4 +1,4 @@
-## Welcome to Stratos SDS
+### Welcome to Stratos SDS
 
 <br>
 
