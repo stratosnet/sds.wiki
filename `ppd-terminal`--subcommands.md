@@ -50,6 +50,7 @@ Example:
 Register a PP node to a SP(meta, or indexing) node
 
 Example:
+
 ```shell
 >rp
 ```
@@ -106,7 +107,7 @@ put FILE_PATH
 Example:
 
 ```shell
-put example/relayd2.yaml
+>put example/relayd2.yaml
 ```
 
 
@@ -206,6 +207,7 @@ Example:
 
 ## `delete`
 Delete an uploaded file
+
 ```shell
 delete FILE_HASH
 ```
@@ -236,11 +238,6 @@ Example:
 List All Shared Files
 
 Example:
-```shell
-allshare
-```
-
-Example:
 
 ```shell
 >allshare
@@ -248,6 +245,7 @@ Example:
 
 ## `getsharefile`
 Download a shared file
+
 ```shell
 getsharefile SHARE_LINK PASSWORD
 ```
@@ -263,6 +261,7 @@ Example:
 
 ## `cancelshare` 
 Cancel file share
+
 ```shell
 cancelshare SHARE_ID
 ```
@@ -279,6 +278,7 @@ Example:
 View resource utilization
 
 Example:
+
 ```shell
 # show the resource utilization monitor
 >monitor
@@ -299,13 +299,14 @@ Example:
 
 ## `stopmonitor`
 Hide the resource utilization monitor
+
 ```shell
 >stopmonitor
-Request Accepted
 ```
 
 ## `updateStake`
 Update stake of an active resource node
+
 ```shell
 updateStake <stakeDelta> <fee> <gas> <isIncrStake> 
 ```
@@ -328,6 +329,7 @@ The above command will increase 1000000000ustos to stake, use 10000ustos for tx 
 acquire all wallets' addresses
 
 Example:
+
 ```shell
 >wallets
 
@@ -338,6 +340,7 @@ Example:
 show version
 
 Example:
+
 ```shell
 >ver
 version:%!(EXTRA string=v0.4.0)
@@ -351,6 +354,7 @@ deactivate <fee> <gas>
 ```
 
 Example:
+
 ```shell
 >deactivate 10000 1000000
 ```
@@ -368,6 +372,7 @@ Example:
 
 ## `login`
 unlock and log in wallet, input password in prompt
+
 ```shell
 login <wallet-address>
 ```
