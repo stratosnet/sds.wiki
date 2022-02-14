@@ -1120,11 +1120,11 @@ There are some keywords that are widely used in SDS. We describe them as
                 <summary><b>Example</b></summary>
 
           ```shell
-          $ ppd config
+          ppd config
           [INFO]2022/02/14 12:27:36 setting.go:122: The config at location ./configs/config.yaml does not exist
           generating default config file
 
-          $ ppd config accounts  -n wallet2 -p 123 -s
+          ppd config accounts  -n wallet2 -p 123 -s
           generating new p2p key
           [INFO]2022/02/14 12:38:17 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p10kxlukmq8a50erv8f5s3mfx8endrrnnseeljlq
           generated mnemonic is :  
