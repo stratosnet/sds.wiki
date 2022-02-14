@@ -1103,6 +1103,7 @@ There are some keywords that are widely used in SDS. We describe them as
           ###
 
         - Option 2: 
+
           `ppd config` (generating a default config file)
       
           `ppd config accounts  -n <Wallet-Name> -p <Wallet-Password> -s`(adding wallet-name and password to the resource node)
