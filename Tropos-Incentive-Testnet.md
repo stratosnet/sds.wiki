@@ -1022,10 +1022,10 @@ There are some keywords that are widely used in SDS. We describe them as
   ####
 
     - <b>Generate/Recover local wallet</b>
-        ###
-    
+      ###
+
       The `ppd config` command consists of several flags or subcommand. Let take a look at its general definition using `ppd config -h`.
-  
+
       ```shell
       ppd config -h
       
@@ -1049,15 +1049,15 @@ There are some keywords that are widely used in SDS. We describe them as
 
       Use "ppd config [command] --help" for more information about a command.
       ```
-      
+
       If you already have an existing wallet account, you can use ths same one here by entering its mnemonic phrase.
-      Otherwise, you can generate a new wallet account. 
-  
+      Otherwise, you can generate a new wallet account.
+
       There are two ways to get the configuration file and its accounts of this resource node.
-        
-        ###
-        
-        - Option 1: `ppd config -w -p`
+
+      ###
+
+        - Option 1: Using <b><code>ppd config -w -p</code></b> command
 
           ```shell
           # Make sure we are inside the root directory of the resource node
@@ -1068,7 +1068,7 @@ There are some keywords that are widely used in SDS. We describe them as
           ```
             <details>
                 <summary><b>Example</b></summary>
-            
+
           ```shell
           ppd config -w -p
           [INFO]2022/02/14 10:19:09 setting.go:122: The config at location ./configs/config.yaml does not exist
@@ -1097,17 +1097,16 @@ There are some keywords that are widely used in SDS. We describe them as
           interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
           =======================================================================
           ```
-    
+
           </details>
-          
+
           ###
 
-        - Option 2: 
-
-          `ppd config` (generating a default config file)
+        - Option 2: Using <b>`ppd config`</b> and <b>`ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s`</b> commands
       
-          `ppd config accounts  -n <Wallet-Name> -p <Wallet-Password> -s`(adding wallet-name and password to the resource node)
-
+          `ppd config`: generating a default config file
+      
+          `ppd config accounts  -n <Wallet-Name> -p <Wallet-Password> -s`: adding wallet-name and password to the resource node, then save to configurations to`./configs/config.yaml`
 
           ```shell
           # Make sure we are inside the root directory of the resource node
@@ -1119,7 +1118,7 @@ There are some keywords that are widely used in SDS. We describe them as
           # to create wallet key and p2p key
           ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s
           ```
-          
+
             <details>
                 <summary><b>Example</b></summary>
 
@@ -1136,7 +1135,7 @@ There are some keywords that are widely used in SDS. We describe them as
           climb work able lock find blind fire cement exotic outdoor eyebrow panther repeat veteran prosper speak identify wolf mind decorate genre arctic bean gauge
           =======================================================================
           ```
-            
+
           </details>
 
       ###
@@ -1379,8 +1378,8 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
     ```shell
     newwallet <nodeName> <HDPATH>
     ```
-  > `HDPATH` is `m/44'/606'/0'/0/0` 
-  
+  > `HDPATH` is `m/44'/606'/0'/0/0`
+
 
 ###
 
@@ -1388,8 +1387,8 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
   ###
 
-  Streaming is the continuous transmission of audio or video files(media files) from a server to a client. 
-  In order to upload a streaming file, first you need to install a tool `ffmpeg` for transcoding multimedia files.      
+  Streaming is the continuous transmission of audio or video files(media files) from a server to a client.
+  In order to upload a streaming file, first you need to install a tool `ffmpeg` for transcoding multimedia files.
 
     ```shell
     sudo apt update
