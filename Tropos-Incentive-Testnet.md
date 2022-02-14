@@ -1413,7 +1413,6 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
     ```shell
     put FILE_PATH
     ```
-  > `FILE_PATH` is the same as above
 
 ###
 
