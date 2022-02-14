@@ -300,6 +300,8 @@ Example:
 ## `stopmonitor`
 Hide the resource utilization monitor
 
+Example:
+
 ```shell
 >stopmonitor
 ```
@@ -332,8 +334,6 @@ Example:
 
 ```shell
 >wallets
-
->[INFO]2022/02/07 19:46:21 account.go:110: st142ndkgqu2earnvp28ur09dg62sd39xqwyux46
 ```
 
 ## `ver`
