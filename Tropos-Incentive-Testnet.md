@@ -69,7 +69,7 @@ This guide contains information about the following topics:
 
 <br>
 
-Stratos blockchain facilitates all decentralized ledger transactions and functionalities, providing settlement services and related financial payment services for network providers and network users in an efficient, fair and transparent manner. 
+Stratos blockchain facilitates all decentralized ledger transactions and functionalities, providing settlement services and related financial payment services for network providers and network users in an efficient, fair and transparent manner.
 
 The Stratos-chain full-nodes are dedicated servers with sufficient computing power that participate in block generation cycle. It is necessary in order to be a validator.
 
@@ -115,10 +115,10 @@ This process depends on your operating system.
 
 - <b>Linux Users</b>
 
-    #### 
+  #### 
 
-    The following example is based on Ubuntu 18.04+ 64-bit(Debian) and assumes you are using a terminal environment by default.
-    Please run the equivalent commands if you are running other Linux distributions.
+  The following example is based on Ubuntu 18.04+ 64-bit(Debian) and assumes you are using a terminal environment by default.
+  Please run the equivalent commands if you are running other Linux distributions.
 
         ```shell
         # Update the system
@@ -141,12 +141,12 @@ This process depends on your operating system.
 
 - <b>MacOS Users</b>
 
-    ####
+  ####
 
-    To install the required build tools, you can easily [install Xcode from the Mac App Store](https://apps.apple.com/hk/app/xcode/id497799835?l=en&mt=12)
-    
-    The best practice to install Go is to use [Homebrew](https://brew.sh/)
-    
+  To install the required build tools, you can easily [install Xcode from the Mac App Store](https://apps.apple.com/hk/app/xcode/id497799835?l=en&mt=12)
+
+  The best practice to install Go is to use [Homebrew](https://brew.sh/)
+
     ```shell
     # Install software using Homebrew
     brew install go git curl
@@ -162,12 +162,12 @@ This process depends on your operating system.
 
 - <b>Windows Users</b>
 
-    ####
+  ####
 
-    It is possible to build and run the software on Windows. However, we did not test it on Windows completely.
-    It may give you unexpected results, or it may require additional setup.
-    
-    An alternative option is to install a separate virtual Linux system using [VirtualBox](https://www.virtualbox.org/wiki/Downloads) or [VMware Workstation](https://www.vmware.com/ca/products/workstation-player/workstation-player-evaluation.html)
+  It is possible to build and run the software on Windows. However, we did not test it on Windows completely.
+  It may give you unexpected results, or it may require additional setup.
+
+  An alternative option is to install a separate virtual Linux system using [VirtualBox](https://www.virtualbox.org/wiki/Downloads) or [VMware Workstation](https://www.vmware.com/ca/products/workstation-player/workstation-player-evaluation.html)
 
 #
 
@@ -180,97 +180,97 @@ This process depends on your operating system.
 
 - <b>Create a user account <code>stratos</code>(optional)</b>
 
-    ####
+  ####
 
-    To create a separated and more secure environment, it is recommended to create a separated user account `stratos` to run your node.
+  To create a separated and more secure environment, it is recommended to create a separated user account `stratos` to run your node.
 
     ```shell
     sudo adduser stratos --home /home/stratos
     ```
 
-    Once the user account `stratos` is created, switch and login the system using `stratos`. You will proceed with the following steps in context of that user.
+  Once the user account `stratos` is created, switch and login the system using `stratos`. You will proceed with the following steps in context of that user.
 
 <br>
 
 
 - <b>Get release binary executable files</b>
 
-    ####
+  ####
 
-    There are two ways to get the these binary executables. Please choose either of them based on your working system.
+  There are two ways to get the these binary executables. Please choose either of them based on your working system.
 
-    > 💡 use the following command to install `wget` when needed
-    >
-    > ```shell
+  > 💡 use the following command to install `wget` when needed
+  >
+  > ```shell
     > # Install wget
     > sudo apt install wget
     > ```
 
     - <b>Ubuntu 18.04+</b>
-        
-        ####
 
-      - <b>Download binary executables</b>
-      
-        ####
-    
+      ####
+
+        - <b>Download binary executables</b>
+
+          ####
+
           The following two binary executables `stchaincli` and `stchaind` have been built and ready to be downloaded directly.
 
-            ```shell
-            # Make sure we are inside the home directory
-            cd $HOME
-        
-            # use wget to download files
-            wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaincli
-            wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaind
-            ```
+              ```shell
+              # Make sure we are inside the home directory
+              cd $HOME
+
+              # use wget to download files
+              wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaincli
+              wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaind
+              ```
 
           > 💡 These binary executables are built for Ubuntu 18.04+ amd64. if you have other Linux kernels, please follow Step 1.2 to build your own binaries.
           >
           > For ease of use, we recommend saving these binary executables in your `$HOME` folder. If you are not sure what is your `$HOME` folder, in terminal, use `echo $HOME` to check. In the following instruction, we assume you have entered the `$HOME` folder(use `cd $HOME`)
 
-          - <b>Check the granularity</b>
-        
+            - <b>Check the granularity</b>
+
           #### 
-        
-          ```shell
-          # Check granularity
-          md5sum stchain*
-      
-          ## expected output 
-          ## aded93fa2f1f4816375dcb425ec4ce42 stchaincli
-          ## 2d79092bd2096baa82879edc64c17294 stchaind
-          ```
 
-          - <b>Add execute permission to these binary executables</b>
+            ```shell
+            # Check granularity
+            md5sum stchain*
         
+            ## expected output 
+            ## aded93fa2f1f4816375dcb425ec4ce42 stchaincli
+            ## 2d79092bd2096baa82879edc64c17294 stchaind
+            ```
+
+            - <b>Add execute permission to these binary executables</b>
+
           ####
 
-          ```shell
-          # mMake sure files can be executed
-          chmod +x stchaincli
-          chmod +x stchaind
-          ```
+            ```shell
+            # mMake sure files can be executed
+            chmod +x stchaincli
+            chmod +x stchaind
+            ```
 
-          - <b>Add the binary executables to `$GOPATH/bin`- </b>
-        
+            - <b>Add the binary executables to `$GOPATH/bin`- </b>
+
           ####
 
-          ```shell
-          make install
-          ```
-        <br>
+            ```shell
+            make install
+            ```
+          <br>
 
     - <b>Compile the binary executables with source code</b>
-  
-        ####
-  
-        Before the following steps, please make sure you have `Go 1.16+` installed [link](https://golang.org/doc/install).
+
+      ####
+
+      Before the following steps, please make sure you have `Go 1.16+` installed [link](https://golang.org/doc/install).
 
         - <b>Clone the source code</b>
-      
+
           ####
-    
+
           ```shell
           # Make sure we are inside the home directory
           cd $HOME
@@ -297,7 +297,7 @@ This process depends on your operating system.
             ```
 
         - <b>Add the binary executables to `$GOPATH/bin`</b>
-        
+
           ####
 
           ```shell
@@ -306,12 +306,12 @@ This process depends on your operating system.
           <br>
 
 - <b>Get the genesis and configuration files</b>
-  
-    ####
+
+  ####
 
     - <b>Initialize your node</b>
-      
-        ####
+
+      ####
 
         ```bash
         # Make sure we are inside the home directory
@@ -331,8 +331,8 @@ This process depends on your operating system.
        ```
 
     - <b>Change `moniker`</b>
-        
-        ####
+
+      ####
 
       You can also change your node moniker by modifying the `config.toml` file. Open the `$HOME/.stchaind/config/config.toml` file with an editor,
       at Line #16, there is a “moniker” field. Change it to any value you like. It’s your node name that will show on the network.
@@ -343,8 +343,8 @@ This process depends on your operating system.
         ```
 
     - <b>Move the `config.toml` and `genesis.json` files to `.stchaind/config/` folder</b>
-      
-        ####
+
+      ####
 
         ```bash
         mv config.toml .stchaind/config/
@@ -383,7 +383,7 @@ When you finished the above steps, Your `$HOME` folder should include the follow
 
 > 💡 By default, the two binary executable files `stchaincli` and `stchaind` as well as the directory `.stchaind` have been saved or created in the `$HOME` folder. The `.stchaind` folder contains the node's configurations and data.
 
-  #
+#
 
   </details>
 
@@ -396,7 +396,7 @@ There are three ways to run your Stratos-chain full-node. Please choose one of t
 
 - <b>`stchaind start` command</b>
 
-    ####
+  ####
 
     ```shell
     # Make sure we are inside the home directory
@@ -410,7 +410,7 @@ There are three ways to run your Stratos-chain full-node. Please choose one of t
 
 - <b>Run node in background</b>
 
-    ####
+  ####
 
     ```shell
     # Make sure we are inside the home directory
@@ -419,24 +419,24 @@ There are three ways to run your Stratos-chain full-node. Please choose one of t
     # run your node in backend
     ./stchaind start 2>&1 >> chain.log & 
     ```
-    Use an editor to check your node log at `chain.log`
-    
-    Use the following Linux Command to stop your node.
+  Use an editor to check your node log at `chain.log`
+
+  Use the following Linux Command to stop your node.
     ```shell
     pkill stchaind
     ```
 
 - <b>Run node as a service</b>
 
-    ####
+  ####
 
   All below steps require root privileges
 
-    ####
+  ####
 
     - <b>Create the service file</b>
-  
-        ####
+
+      ####
 
       Create the `/lib/systemd/system/stratos.service` file with the following content
 
@@ -464,9 +464,9 @@ There are three ways to run your Stratos-chain full-node. Please choose one of t
       > - We used the default values for these variables. If you use a different username, group or folder to hold your node data instead of the default values, please modify these values according to your situations. Make sure the above values are correct.
 
     - <b>Start your service</b>
-  
-        ####
-  
+
+      ####
+
       Once you have successfully created the service, you need to enable and start it by running
 
       ```shell
@@ -474,22 +474,22 @@ There are three ways to run your Stratos-chain full-node. Please choose one of t
       systemctl enable stratos.service
       systemctl start stratos.service
       ```
-    ###
+  ###
 
     - <b>Service operations</b>
-  
-        ###
+
+      ###
 
         - <b>Check the service status</b>
-      
-            ####
-      
+
+          ####
+
           ```shell
           systemctl status stratos.service
           ```
         - <b>Check service log</b>
-      
-            ####
+
+          ####
 
           ```shell
           journalctl -u stratos.service -f 
@@ -498,14 +498,14 @@ There are three ways to run your Stratos-chain full-node. Please choose one of t
           ```
 
         - <b>Stop the service</b>
-      
-            ####
+
+          ####
 
           ```shell
           systemctl stop stratos.service
           ```
-    #
-        
+  #
+
     </details>
 
 
@@ -588,35 +588,35 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 
 - <b>Create a wallet account</b>
 
-    ####
+  ####
 
-    In order to hold the tokens that you will later delegate to your validator node, or pay staking for your SDS resource node, first you need to create a local wallet account.
+  In order to hold the tokens that you will later delegate to your validator node, or pay staking for your SDS resource node, first you need to create a local wallet account.
 
-    ###
-    
+  ###
+
     - <b>Create a new wallet account</b>
-  
-        ####
-  
+
+      ####
+
       To create a new wallet account, type the following command
-  
+
       ```shell
       ./stchaincli keys add <your wallet name> --hd-path="m/44'/606'/0'/0/0" --keyring-backend=<keyring's backend>
       ```
-      
+
       > 💡 In the testing phase, the `keyring's backend` is `test`, i.e., `--keyring-backend=test`
-      > 
+      >
       > Please select a wallet name that you will easily remember. This name will be used all over the places inside other commands later.
-      
+
       After creating a new local wallet account, you will get its `address` and `pubkey`.
-      
+
       In addition, you will have a secret recovery phrase(mnemonic phrase) which can be used to recover an existing wallet account and should be kept secret.
 
-        ###
-      
+      ###
+
       <details>
           <summary><b>Example</b></summary>
-      
+
       ```shell
       ./stchaincli keys add myWallet --hd-path="m/44'/606'/0'/0/0" --keyring-backend=test
     
@@ -634,15 +634,15 @@ Once the node finishes catch-up, you are ready to operate your node for various 
     
       enjoy mimic balcony sauce hard sentence breeze viable file wrong foil fork cannon liar fragile feature smooth age hobby warfare phone seminar concert people
       ```
-        
+
       </details>  
 
-        ###
-     
+      ###
+
     - <b>Recover an existing wallet account</b>
-  
-        ####
-  
+
+      ####
+
       If you already have a Stratos wallet account, you can recover it by typing the following command
 
       ```shell
@@ -669,19 +669,19 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 
         </details>
 
-        ###
-     
+      ###
+
 - <b>Check your local wallet accounts</b>
 
-    ####
-  
-    There are two ways to check your local wallets
+  ####
 
-    ####
+  There are two ways to check your local wallets
+
+  ####
 
     - <b>Check all local wallet accounts</b>
-  
-        ####
+
+      ####
 
        ```shell
        ./stchaincli keys list --keyring-backend=<keyring's backend> 
@@ -714,20 +714,20 @@ Once the node finishes catch-up, you are ready to operate your node for various 
          pubkeys: []
        ```
       </details>
-    
-        ###
+
+      ###
 
     - <b>Check a specific local wallet account</b>
 
-        ####
+      ####
 
       ```shell
       ./stchaincli keys show <your wallet name> --keyring-backend=<keyring's backend> 
       ```
-    
+
       <details>
       <summary><b>Example</b></summary>
-    
+
       ```shell
       ./stchaincli keys show myWallet1 --keyring-backend=test
       - name: myWallet1
@@ -738,15 +738,15 @@ Once the node finishes catch-up, you are ready to operate your node for various 
       threshold: 0
       pubkeys: []
       ```
-    
+
       </details>
-    
+
       <br>
-  
+
 
 - <b>Check node directory</b>
 
-    ####
+  ####
 
   After the above `keys add` command executed, a `.stchaincli` folder will be created under your node folder(`$HOME`), which contains your wallets' information with their addresses. The `.stchaincli` folder looks like
 
@@ -760,32 +760,32 @@ Once the node finishes catch-up, you are ready to operate your node for various 
         ├── user0.info
         └── user1.info
     ```
-  
+
   <br>
 
 
 - <b>Faucet</b>
 
-    ####
+  ####
 
   Faucet will be available at https://faucet-test.thestratos.org/ to get test tokens into your wallet.
 
     ```shell
     curl -X POST https://faucet-test.thestratos.org/faucet/<your wallet address>
     ```
-  > 💡 
+  > 💡
   > * 1 stos = 1,000,000,000 ustos
   > * By default, faucet will send 10stos(10,000,000,000ustos) to the given wallet address
   > * Maximum 3 faucet requests to arbitrary wallet address from a single IP within an hour
   > * Maximum 1 faucet request to a fixed wallet address within an hour
 
 
-  ###
+###
 
 
 - <b>Check wallet account balance</b>
 
-    ####
+  ####
 
   You can query your wallet balance using this command
     ```shell
@@ -808,14 +808,14 @@ Once the node finishes catch-up, you are ready to operate your node for various 
     account_number: 0
     sequence: 1
     ```
-  
+
     </details>
-    
-    ###
+
+  ###
 
 - <b>Try your first tx - `send`</b>
 
-    ####
+  ####
 
   This tx command will send an amount of tokens from one wallet address to another
 
@@ -831,9 +831,9 @@ Once the node finishes catch-up, you are ready to operate your node for various 
   <details>
     <summary><b>Example</b></summary>
 
-    ####
+  ####
 
-    Let us assume:
+  Let us assume:
 
     * `from address`: st1esvz67n3vsu2rc009ad4wmnrwqchr9yta9j7un
 
@@ -878,7 +878,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 # 
 
 </details>
-  
+
 
 🔗 <b>[How to become a validator](https://github.com/stratosnet/stratos-chain/wiki/How-to-Become-a-Validator)</b>
 
@@ -894,7 +894,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 
 The Stratos Decentralized Storage (SDS) network is a scalable, reliable, self-balancing elastic acceleration network. We can simply take it as a decentralized file system suitable for running on general-purpose hardware.
 
-SDS is composed of many Resource Nodes that store data, and a few Meta Nodes that coordinate with each other. 
+SDS is composed of many Resource Nodes that store data, and a few Meta Nodes that coordinate with each other.
 
 Node that provides their resource(disk/bandwidth/computation power) for SDS is called Resource Node.
 
@@ -915,16 +915,16 @@ Unlike other projects, Stratos does not require expensive GPUs and high wattage 
     * RAM           16GB
     * Hard disk     2TB
     * Bandwidth     100M
-  
+
 ####
 
 - <b>Software(tested version)</b>
- 
+
     * Ubuntu 18.04+
     * Go 1.16+ linux/amd64
-  
+
 ###
-    
+
 </details>
 
 
@@ -963,7 +963,7 @@ There are some keywords that are widely used in SDS. We describe them as
 
 - <b>Compile the binary executables with source code</b>
 
-    ####
+  ####
 
   Before the following steps, please make sure you have `Go 1.16+` installed ([link](https://golang.org/doc/install)).
 
@@ -975,12 +975,12 @@ There are some keywords that are widely used in SDS. We describe them as
     ```
   Then you will find the binary executable `ppd` under the folder `target`
 
-    ###
+  ###
 
 - <b>Installing the binary executable</b>
 
-    ####
-  
+  ####
+
   The binary can be installed to the default `$GOPATH/bin` folder by running:
 
   ```shell
@@ -988,7 +988,7 @@ There are some keywords that are widely used in SDS. We describe them as
   ```
   The binary should then be runnable from any folder if you have set up `go env` properly.
 
-    #
+  #
 
   </details>
 
@@ -999,7 +999,7 @@ There are some keywords that are widely used in SDS. We describe them as
 
 - <b>Creating a root directory</b>
 
-    ####
+  ####
 
   To start a resource node, you need to be in a directory dedicated to your resource node.
   Create a new directory, or go to the root directory of your existing node.
@@ -1012,61 +1012,134 @@ There are some keywords that are widely used in SDS. We describe them as
     cd rsnode
     ```
 
-    ###
+  ###
 
 - <b>Configuring SDS resource node</b>
 
-    ####
-
-  Next, you need to generate the configuration file for this resource node. The binary `ppd` will help you create the necessary key pairs.
-
   ####
-  
+
+  Next, you need to generate the configuration file and its accounts of this resource node. The command `ppd config` will help you to generate necessary configurations.
+  ####
+
     - <b>Generate/Recover local wallet</b>
-
-      If you already have an existing wallet account, oyu can use ths same one here by entering its mnemonic phrase.
-      Otherwise, you can generate a new wallet account.
-
-        ```shell
-        ppd config
-        ```
-      Example:
-        ```shell
-        # Make sure we are inside the root directory of the resource node
-        cd rsnode
-        ppd config
-        [INFO]2022/02/03 16:07:18 setting.go:129: The config at location ./configs/config.yaml does not exist
-        [INFO]2022/02/03 16:07:18 node.go:66: No P2P key specified in config. Attempting to create one...
-        Enter password:
-        Enter password again:
-        [INFO]2022/02/03 16:07:23 setting.go:252: finished changing configuration file  P2PAddress:  stsdsp2p1luy4zsjgr02ee9y50mzaddhd7vwh8jglwxj6k7
-        No wallet key specified in config. Attempting to create one...
-        Enter wallet nickname: myWallet2
-        Enter password:
-        Enter password again:
-        input bip39 mnemonic (leave blank to generate a new one)
-        Passphrase:
-        generated mnemonic is :  
-        =======================================================================  
-        best metal enemy barrel warm pave distance because hat vintage huge air heart quit chase oppose judge club pen vote race cheese cabbage away
-        =======================================================================
+      The `ppd config` command consists of several flags or subcommand. Let take a look at its general definition using `ppd config -h`.
+  
+      ```shell
+      $ ppd config -h
       
-        input hd-path for the account, default: m/44'/606'/0'/0/0
-        [INFO]2022/02/03 16:07:43 setting.go:252: finished changing configuration file  WalletAddress:  st1zqs0dgctktdpr2rt4t2qt72lgxvxweufa42m9f
-        save wallet password to config file: Y(es)/N(o)y
-        save the mnemonic phase properly for future recover:
-        =======================================================================  
-        best metal enemy barrel warm pave distance because hat vintage huge air heart quit chase oppose judge club pen vote race cheese cabbage away
-        =======================================================================
+      create default configuration file
+    
+      Usage:
+        ppd config [flags]
+        ppd config [command]
+    
+      Available Commands:
+        accounts    create accounts for the node
+    
+      Flags:
+        -p, --create-p2p-key   create p2p key with config file, need interactive input
+        -w, --create-wallet    create wallet with config file, need interactive input
+        -h, --help             help for config
+    
+      Global Flags:
+        -c, --config string   configuration file path  (default "./configs/config.yaml")
+        -r, --home string     path for the node (default "<root directory of your resource node>")
+
+      Use "ppd config [command] --help" for more information about a command.
       ```
       
+      If you already have an existing wallet account, you can use ths same one here by entering its mnemonic phrase.
+      Otherwise, you can generate a new wallet account. 
+  
+      There are two ways to get the configuration file and its accounts of this resource node.
+        
         ###
+        
+        - Option 1: `ppd config -w -p`
+
+          ```shell
+          # Make sure we are inside the root directory of the resource node
+          cd rsnode
+      
+          # to create config with interactive key creation
+          ppd config -w -p
+          ```
+            <details>
+                <summary><b>Example</b></summary>
+            
+          ```shell
+          ppd config -w -p
+          [INFO]2022/02/14 10:19:09 setting.go:122: The config at location ./configs/config.yaml does not exist
+          generating default config file
+          [INFO]2022/02/14 10:19:09 node.go:67: No P2P key specified in config. Attempting to create one...
+          Enter password:
+          Enter password again:
+          [INFO]2022/02/14 10:19:29 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p1k70qsfx70s2vkyn737hu3yj50ghrn5yz53dzwx
+          No wallet key specified in config. Attempting to create one...
+          Enter wallet nickname: wallet2
+          Enter password:
+          Enter password again:
+       
+          # leave the following blank to generate a new one, or input the mnemonic phrase of your exsiting wallet here to recover it. This example will create a new wallet. 
+          input bip39 mnemonic (leave blank to generate a new one)
+          generated mnemonic is :  
+          =======================================================================  
+          interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
+          =======================================================================
+
+          input hd-path for the account, default: "m/44'/606'/0'/0/0" :
+          [INFO]2022/02/14 10:19:48 setting.go:245: finished changing configuration file  WalletAddress:  st1cmu0e9qlypg6j2ck8v5gfty6sxj2jszz84h8gf
+          save wallet password to config file: Y(es)/N(o): y
+          save the mnemonic phase properly for future recover:
+          =======================================================================  
+          interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
+          =======================================================================
+          ```
     
+          </details>
+          
+          ###
+
+        - Option 2: `ppd config` (generating a default config file)
+                    `ppd config accounts  -n <Wallet-Name> -p <Wallet-Password> -s`(adding wallet-name and password to the resource node)
+
+          ```shell
+          # Make sure we are inside the root directory of the resource node
+          cd rsnode
+      
+          # to create config without interactive key creation
+          ppd config
+          
+          # to create wallet key and its corresponding p2p key
+          ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s
+          ```
+          
+            <details>
+                <summary><b>Example</b></summary>
+
+          ```shell
+          $ ppd config
+          [INFO]2022/02/14 12:27:36 setting.go:122: The config at location ./configs/config.yaml does not exist
+          generating default config file
+
+          $ ppd config accounts  -n wallet2 -p 123 -s
+          generating new p2p key
+          [INFO]2022/02/14 12:38:17 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p10kxlukmq8a50erv8f5s3mfx8endrrnnseeljlq
+          generated mnemonic is :  
+          =======================================================================  
+          climb work able lock find blind fire cement exotic outdoor eyebrow panther repeat veteran prosper speak identify wolf mind decorate genre arctic bean gauge
+          =======================================================================
+          ```
+            
+          </details>
+
+      ###
+
     - <b>Directory structure</b>
-  
-        ####
-  
-        When you finished the above steps successfully, Your `rsnode` folder should include directories and files similar to the following.
+
+      ####
+
+      After the above command executed successfully, Your `rsnode` folder should include directories and files similar to the following.
 
         ```shell
         .
@@ -1080,72 +1153,72 @@ There are some keywords that are widely used in SDS. We describe them as
                 └── stdout.log
         ```
 
-        > `accounts` folder keeps important account info, such as the `P2PAddress` and `WalletAddress` of your SDS resource node.
-        >
-        > `configs` folder includes all configurations for this SDS resource node. User may need to modify `configs/config.yaml` file to adapt to specific requirements for the Tropos Incentive Testnet
-        >
-        > `tmp` folder is hols the logs and outputs.
-    
+      > `accounts` folder keeps important account info, including the `Wallet Address`(starting with `st1`) and `P2P Address`(starting with `stsdsp2p1`) of your SDS resource node.
+      >
+      > `configs` folder includes all configurations for this SDS resource node. User may need to modify `configs/config.yaml` file to adapt to specific requirements for the Tropos Incentive Testnet
+      >
+      > `tmp` folder is hols the logs and outputs.
+
     <br>
-      
+
     - <b>Configuration Modification</b>
-  
-        ####
+
+      ####
 
       You will need to edit a few lines in `configs/config.yaml` to specify the blockchain you want to connect to.
 
-      - <b>Connect to the Stratos-chain testnet</b>
-      
-        ####
+        - <b>Connect to the Stratos-chain testnet</b>
 
-        Please make the following changes:
+          ####
 
-        ```shell
-        StratosChainUrl: https://rest-test.thestratos.org:443
-      
-        # you can also configure it to your own `stchaincli rest-server` if you already run one with your Stratos-chain full-node
-        ```
-        <br>
-
-      - <b>Designate the indexing node list</b>
-
-        ####
-
-        ```shell
-        SPList:
-        - P2PAddress: ""
-          P2PPublicKey: ""
-          NetworkAddress: 3.12.6.122:8888
-        ```
-      <br>
-    
-      - <b>Change the value of `ChainId`</b>
-      
-        ####
-
-        The value of `ChainId` is visible on [Stratos Explorer](https://big-dipper-test.thestratos.org/) right next to the search bar at the top of the page.
-        Currently, for the Tropos Incentive Testnet, set `NetworkAddress` as:
-
-        ```shell
-         ChainId: stratos-testnet-3
-        ```
-        <br>
-
-      - <b>Set the value of `NetworkAddress`</b>
-      
-        ####
-
-        Finally, make sure to set the `NetworkAddress` to your public IP address and port.
-        If your resource node is behind a router, you probably need to configure port forwarding on the router, like
+          Please make the following changes:
 
           ```shell
-          # if your node is behind a router, you probably need to configure port forwarding on the router
-          Port: 18081
-          NetworkAddress: <your node external ip> 
+          StratosChainUrl: https://rest-test.thestratos.org:443
+        
+          # you can also configure it to your own `stchaincli rest-server` if you already run one with your Stratos-chain full-node
           ```
-        > 💡 It is not the SPList's indexing node NetworkAddress
+          <br>
 
-    ##
+        - <b>Designate the indexing node list</b>
+
+          ####
+
+          ```shell
+          SPList:
+          - P2PAddress: ""
+            P2PPublicKey: ""
+            NetworkAddress: 3.12.6.122:8888
+          ```
+      <br>
+
+        - <b>Change the value of `ChainId`</b>
+
+          ####
+
+          The value of `ChainId` is visible on [Stratos Explorer](https://big-dipper-test.thestratos.org/) right next to the search bar at the top of the page.
+          Currently, for the Tropos Incentive Testnet, set `NetworkAddress` as:
+
+          ```shell
+           ChainId: stratos-testnet-3
+          ```
+          <br>
+
+        - <b>Set the value of `NetworkAddress`</b>
+
+          ####
+
+          Finally, make sure to set the `NetworkAddress` to your public IP address and port.
+          If your resource node is behind a router, you probably need to configure port forwarding on the router, like
+
+            ```shell
+            # if your node is behind a router, you probably need to configure port forwarding on the router
+            Port: 18081
+            NetworkAddress: <your node external ip> 
+            ```
+          > 💡 It is not the SPList's indexing node NetworkAddress
+
+  ##
 
 </details>
 
@@ -1156,11 +1229,11 @@ There are some keywords that are widely used in SDS. We describe them as
 
 - <b>Acquiring test STOS tokens(`faucet`)</b>
 
-    ####
-  
+  ####
+
   Before manipulating your resource node, you need to acquire some STOS tokens.
   You can get test tokens through the faucet API
-  
+
   ```shell
   curl -X POST https://faucet-test.thestratos.org/faucet/WALLET_ADDRESS
   ```
@@ -1169,14 +1242,14 @@ There are some keywords that are widely used in SDS. We describe them as
 
 - <b>Starting SDS resource node</b>
 
-    ####
+  ####
 
-    After set up configuration properly, filled your wallet with some tokens, you can finally start your resource node.
+  After set up configuration properly, filled your wallet with some tokens, you can finally start your resource node.
 
     - <b>Start resource node</b>
-  
-        ####
-  
+
+      ####
+
       It will start the resource node as a daemon in background without interactivity.
 
       ```shell
@@ -1186,11 +1259,11 @@ There are some keywords that are widely used in SDS. We describe them as
       ppd start
       ```
     <br>
-    
+
     - <b>Interact with resource node</b>
-  
-        ####
-  
+
+      ####
+
       In order to interact with the resource node, you need to open A NEW COMMAND-LINE TERMINAL, and enter the root directory of the same resource node.
       Then, use `ppd terminal` command to start the interaction.
 
@@ -1205,7 +1278,7 @@ There are some keywords that are widely used in SDS. We describe them as
       >
       > All `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) should be executed in this new command-line terminal.
 
-    ##
+  ##
 
   </details>
 
@@ -1220,7 +1293,7 @@ Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/
 
 - <b>Registering the resource node to a meta node</b>
 
-    ####
+  ####
 
   The resource node(PP) should register to a meta node(SP) before doing anything else.
   Following the `ppd terminal` command, input one of the two following identical subcommands
@@ -1234,7 +1307,7 @@ Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/
 
 - <b>Activating the resource node by staking</b>
 
-    ####
+  ####
 
   Next, activate your resource node using the following subcommand
 
@@ -1278,7 +1351,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 - <b>Purchase `ozone`</b>
 
-    ####
+  ####
 
   Ozone is the unit of traffic used by SDS. Operations involving network traffic require `ozone` to be executed.
   You can purchase ozone with the following command
@@ -1292,20 +1365,47 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 ###
 
-- <b>Upload a file</b>
-    
-    ###
+
+- <b>Create a new wallet, input password after prompt</b>
+
+  ###
 
     ```shell
-    put FILE_PATH
+    newwallet <nodeName> <HDPATH>
+    ```
+  > `HDPATH` is `m/44'/606'/0'/0/0` 
+  
+  After creating a new wallet, you will get 
+    
+
+###
+
+- <b>Upload a video file for streaming</b>
+
+  ###
+
+    ```shell
+    putstream FILE_PATH
     ```
   > `FILE_PATH` is the absolute path of the file to be uploaded, or a relative path starting from the root directory of the resource node.
 
 ###
 
+
+- <b>Upload a file</b>
+
+  ###
+
+    ```shell
+    put FILE_PATH
+    ```
+  > `FILE_PATH` is the same as above
+
+###
+
 - <b>List all uploaded files</b>
 
-    ####
+  ####
 
     ```shell
     list
@@ -1314,7 +1414,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 - <b>Query a specific uploaded file by name</b>
 
-    ####
+  ####
 
     ```shell
     list FILE_NAME
@@ -1323,7 +1423,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 - <b>Download an uploaded file</b>
 
-    ####
+  ####
 
     ```shell
     get sdm://WALLET_ADDRESS/FILE_HASH
@@ -1333,7 +1433,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
   > You can view the file hash for each of your files when your `list` your uploaded files.
   >
   > The downloaded file will be saved into `download` folder by default under the root directory of the SDS resource node, like
-    
+
   ```shell
     .
     ├── accounts
@@ -1355,7 +1455,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 - <b>Delete an uploaded file</b>
 
-    ####
+  ####
 
     ```shell
     delete FILE_HASH
@@ -1365,12 +1465,12 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 - <b>Share(public) an uploaded file</b>
 
-    ####
+  ####
 
     ```shell
     sharefile FILE_HASH EXPIRY_TIME PRIVATE
     ```
-  
+
   > `EXPIRY_TIME` is the unix timestamp where the file share expires. Put `0` for unlimited time.
   >
   > `PRIVATE` is whether the file share should be protected by a password. Put `0` for no password, and `1` for a password.
@@ -1379,7 +1479,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 - <b>List All Shared Files</b>
 
-    ####
+  ####
 
     ```shell
     allshare
@@ -1388,7 +1488,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 - <b>Download a shared file</b>
 
-    ####
+  ####
 
     ```shell
     getsharefile SHARE_LINK PASSWORD
@@ -1401,7 +1501,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 - <b>Cancel file share</b>
 
-    ####
+  ####
 
     ```shell
     cancelshare SHARE_ID
@@ -1412,7 +1512,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 - <b>View resource utilization</b>
 
-    ####
+  ####
 
     ```shell
     # show the resource utilization monitor
@@ -1424,8 +1524,8 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 ###
 
 - <b>Update stake of active resource node</b>
- 
-    ####
+
+  ####
 
     ```shell
     updateStake <stakeDelta> <fee> <gas> <isIncrStake> 
@@ -1479,7 +1579,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
     <summary><b><code>SDS</code> Command List</b></summary>
 
 <br>
- 
+
 * [`ppd terminal` subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands)
 
 </details>
