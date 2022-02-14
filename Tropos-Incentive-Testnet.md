@@ -1027,7 +1027,7 @@ There are some keywords that are widely used in SDS. We describe them as
       The `ppd config` command consists of several flags or subcommand. Let take a look at its general definition using `ppd config -h`.
   
       ```shell
-      $ ppd config -h
+      ppd config -h
       
       create default configuration file
     
@@ -1377,18 +1377,30 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
     ```
   > `HDPATH` is `m/44'/606'/0'/0/0` 
   
-  After creating a new wallet, you will get 
-    
 
 ###
 
-- <b>Upload a video file for streaming</b>
+- <b>Upload a media file for streaming</b>
 
   ###
+
+  Streaming is the continuous transmission of audio or video files(media files) from a server to a client. 
+  In order to upload a streaming file, first you need to install a tool `ffmpeg` for transcoding multimedia files.      
+
+    ```shell
+    sudo apt update
+    sudo apt install ffmpeg
+    
+    # use ffmpeg -version to check its version
+    ffmpeg -version
+    ```
+  ###
+  Then, use `putstream` command to upload a media file
 
     ```shell
     putstream FILE_PATH
     ```
+
   > `FILE_PATH` is the absolute path of the file to be uploaded, or a relative path starting from the root directory of the resource node.
 
 ###
