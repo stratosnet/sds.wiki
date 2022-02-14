@@ -1022,6 +1022,8 @@ There are some keywords that are widely used in SDS. We describe them as
   ####
 
     - <b>Generate/Recover local wallet</b>
+        ###
+    
       The `ppd config` command consists of several flags or subcommand. Let take a look at its general definition using `ppd config -h`.
   
       ```shell
