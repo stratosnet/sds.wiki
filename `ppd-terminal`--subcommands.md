@@ -38,32 +38,27 @@ config  <key> <value>                                           set config key v
 Set config key value pairs in the file `configs/config.yaml`, separated by one space. 
 
 ```shell
->config <key> <value>
+config <key> <value>
 ```
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >config WalletPassword "stratos"
-Request Accepted
 ```
-</details>
 
 ## `rp` or `registerpeer`
 Register a PP node to a SP(meta, or indexing) node
+
+Example:
 ```shell
 >rp
-Request Accepted
-[INFO]2022/01/11 15:15:38 register_new_pp.go:25: get RspRegisterNewPP
-[INFO]2022/01/11 15:15:38 register_new_pp.go:31: get RspRegisterNewPP RES_SUCCESS 
-[INFO]2022/01/11 15:15:38 register_new_pp.go:39: registered as PP successfully, you can deposit by `activate`
 ```
 
 ## `activate`
 Send transaction to stchain to become an active PP node
+
 ```shell
 activate <amount> <fee> <gas>
-
 ```
 > `stakingAmount` is the amount of uSTOS you want to stake for traffic mining. A basic amount would be 1000000000.
 >
@@ -71,28 +66,18 @@ activate <amount> <fee> <gas>
 >
 > `gasAmount` is the amount of gas to pay for the activation transaction. 1000000 would be a safe number. it will use default number if not provide.
 
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >activate 1000000000 10000 1000000
-Request Accepted
->[INFO]2022/02/04 10:19:27 activate.go:49: Sending activate message to SP: 127.0.0.1:8888, from: stsdsp2p1ttpyyh9p7udalhwcz7sh5f5zfzuhpm0hlxct6l
-[INFO]2022/02/04 10:19:27 activate.go:62: get RspActivatePP RES_SUCCESS 
-[INFO]2022/02/04 10:19:27 rest.go:205: {"height":"0","txhash":"18202BF546CCEADFD9B13BC342006F5303BA3EF7A2832C93BD9F9BF373975A80","raw_log":"[]"}
-[INFO]2022/02/04 10:19:27 activate.go:77: The activation transaction was broadcast
-[INFO]2022/02/04 10:19:30 activate.go:88: get RspActivatedPP RES_SUCCESS 
-[INFO]2022/02/04 10:19:30 activate.go:91: This PP node is now active
 ```
-</details>
 
 ## `startmining`
 Start the resource node as a daemon in background without interactivity
+
+Example:
 ```shell
 >startmining
-Request Accepted
-[INFO]2022/02/07 20:20:29 register_chain.go:94: start mining
-[INFO]2022/02/07 20:20:32 ppinfo.go:97: ppList ==  [p2p_address:"stsdsp2p1xg2jzku8gptq6sjpjd9zus8qec7a39phkvs84z" network_address:"127.0.0.1:9083" p2p_address:"stsdsp2p1ttpyyh9p7udalhwcz7sh5f5zfzuhpm0hlxct6l" network_address:"127.0.0.1:9084"]
 ```
 
 ## `prepay`
@@ -105,18 +90,24 @@ prepay <purchaseAmount> <feeAmount> <gasAmount>
 >
 > The other two parameters are the same as above.
 
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >prepay 10000000000 10000 1000000
-Request Accepted
->[INFO]2022/02/04 11:13:36 prepay.go:22: Sending prepay message to SP! st1pztt40kk7mr3jsfcpymz43fz44fc0nc5wtkeq7
-[INFO]2022/02/04 11:13:36 prepay.go:35: get RspPrepay RES_SUCCESS 
-[INFO]2022/02/04 11:13:36 rest.go:205: {"height":"0","txhash":"A6C3FBCE8CC645894947FA60DE9B81613183244A92DC53F5BF2BB0A8E320FE2F","raw_log":"[]"}
-[INFO]2022/02/04 11:13:36 prepay.go:44: The prepay transaction was broadcast
 ```
-</details> 
+
+## `put`
+upload a file. It will consume ozone
+
+```shell
+put FILE_PATH
+```
+
+Example:
+
+```shell
+put example/relayd2.yaml
+```
 
 
 ## `putstream`
@@ -141,132 +132,11 @@ putstream FILE_PATH
 
 > `FILE_PATH` is the absolute path of the file to be uploaded, or a relative path starting from the root directory of the resource node.
 
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
->putstream /mnt/hgfs/code/example_01.mp4
-[INFO]2022/02/14 13:59:01 requests.go:106: fileName~~~~~~~~~~~~~~~~~~~~~~~~ example_01.mp4
-[INFO]2022/02/14 13:59:01 requests.go:112: fileHash~~~~~~~~~~~~~~~~~~~~~~ v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0
-Request Accepted
->[INFO]2022/02/14 13:59:06 client.go:49: connect success
-[INFO]2022/02/14 13:59:06 video.go:64: ffmpeg version 4.2.4-1ubuntu0.1 Copyright (c) 2000-2020 the FFmpeg developers
-[INFO]2022/02/14 13:59:06 video.go:64:   built with gcc 9 (Ubuntu 9.3.0-10ubuntu2)
-[INFO]2022/02/14 13:59:06 video.go:64:   configuration: --prefix=/usr --extra-version=1ubuntu0.1 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --enable-avresample --disable-filter=resample --enable-avisynth --enable-gnutls --enable-ladspa --enable-libaom --enable-libass --enable-libbluray --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libgme --enable-libgsm --enable-libjack --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-libpulse --enable-librsvg --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libssh --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwavpack --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzmq --enable-libzvbi --enable-lv2 --enable-omx --enable-openal --enable-opencl --enable-opengl --enable-sdl2 --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-nvenc --enable-chromaprint --enable-frei0r --enable-libx264 --enable-shared
-[INFO]2022/02/14 13:59:06 video.go:64:   libavutil      56. 31.100 / 56. 31.100
-[INFO]2022/02/14 13:59:06 video.go:64:   libavcodec     58. 54.100 / 58. 54.100
-[INFO]2022/02/14 13:59:06 video.go:64:   libavformat    58. 29.100 / 58. 29.100
-[INFO]2022/02/14 13:59:06 video.go:64:   libavdevice    58.  8.100 / 58.  8.100
-[INFO]2022/02/14 13:59:06 video.go:64:   libavfilter     7. 57.100 /  7. 57.100
-[INFO]2022/02/14 13:59:06 video.go:64:   libavresample   4.  0.  0 /  4.  0.  0
-[INFO]2022/02/14 13:59:06 video.go:64:   libswscale      5.  5.100 /  5.  5.100
-[INFO]2022/02/14 13:59:06 video.go:64:   libswresample   3.  5.100 /  3.  5.100
-[INFO]2022/02/14 13:59:06 video.go:64:   libpostproc    55.  5.100 / 55.  5.100
-[INFO]2022/02/14 13:59:06 video.go:64: Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/hgfs/code/example_01.mp4':
-[INFO]2022/02/14 13:59:06 video.go:64:   Metadata:
-[INFO]2022/02/14 13:59:06 video.go:64:     major_brand     : M4V 
-[INFO]2022/02/14 13:59:06 video.go:64:     minor_version   : 1
-[INFO]2022/02/14 13:59:06 video.go:64:     compatible_brands: M4V mp42isom
-[INFO]2022/02/14 13:59:06 video.go:64:     creation_time   : 2015-02-17T14:05:21.000000Z
-[INFO]2022/02/14 13:59:06 video.go:64:   Duration: 00:00:20.23, start: 0.000000, bitrate: 3280 kb/s
-[INFO]2022/02/14 13:59:06 video.go:64:     Stream #0:0(eng): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 87 kb/s (default)
-[INFO]2022/02/14 13:59:06 video.go:64:     Metadata:
-[INFO]2022/02/14 13:59:06 video.go:64:       creation_time   : 2015-02-17T14:05:21.000000Z
-[INFO]2022/02/14 13:59:06 video.go:64:       handler_name    : Mainconcept MP4 Sound Media Handler
-[INFO]2022/02/14 13:59:06 video.go:64:     Stream #0:1(eng): Video: h264 (Baseline) (avc1 / 0x31637661), yuv420p(tv), 1152x720 [SAR 1:1 DAR 8:5], 3186 kb/s, 30 fps, 30 tbr, 30k tbn, 60 tbc (default)
-[INFO]2022/02/14 13:59:06 video.go:64:     Metadata:
-[INFO]2022/02/14 13:59:06 video.go:64:       creation_time   : 2015-02-17T14:05:21.000000Z
-[INFO]2022/02/14 13:59:06 video.go:64:       handler_name    : Mainconcept MP4 Video Media Handler
-[INFO]2022/02/14 13:59:06 video.go:64:       encoder         : AVC Coding
-[INFO]2022/02/14 13:59:06 video.go:64: [hls @ 0x5615ad0df5c0] Opening 'tmp/v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0/0.ts' for writing
-[INFO]2022/02/14 13:59:06 video.go:64: Output #0, hls, to 'tmp/v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0/index.m3u8':
-[INFO]2022/02/14 13:59:06 video.go:64:   Metadata:
-[INFO]2022/02/14 13:59:06 video.go:64:     major_brand     : M4V 
-[INFO]2022/02/14 13:59:06 video.go:64:     minor_version   : 1
-[INFO]2022/02/14 13:59:06 video.go:64:     compatible_brands: M4V mp42isom
-[INFO]2022/02/14 13:59:06 video.go:64:     encoder         : Lavf58.29.100
-[INFO]2022/02/14 13:59:06 video.go:64:     Stream #0:0(eng): Video: h264 (Baseline) (avc1 / 0x31637661), yuv420p(tv), 1152x720 [SAR 1:1 DAR 8:5], q=2-31, 3186 kb/s, 30 fps, 30 tbr, 90k tbn, 30 tbc (default)
-[INFO]2022/02/14 13:59:06 video.go:64:     Metadata:
-[INFO]2022/02/14 13:59:06 video.go:64:       creation_time   : 2015-02-17T14:05:21.000000Z
-[INFO]2022/02/14 13:59:06 video.go:64:       handler_name    : Mainconcept MP4 Video Media Handler
-[INFO]2022/02/14 13:59:06 video.go:64:       encoder         : AVC Coding
-[INFO]2022/02/14 13:59:06 video.go:64:     Stream #0:1(eng): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 87 kb/s (default)
-[INFO]2022/02/14 13:59:06 video.go:64:     Metadata:
-[INFO]2022/02/14 13:59:06 video.go:64:       creation_time   : 2015-02-17T14:05:21.000000Z
-[INFO]2022/02/14 13:59:06 video.go:64:       handler_name    : Mainconcept MP4 Sound Media Handler
-[INFO]2022/02/14 13:59:06 video.go:64: Stream mapping:
-[INFO]2022/02/14 13:59:06 video.go:64:   Stream #0:1 -> #0:0 (copy)
-[INFO]2022/02/14 13:59:06 video.go:64:   Stream #0:0 -> #0:1 (copy)
-[INFO]2022/02/14 13:59:06 video.go:64: Press [q] to stop, [?] for help
-[INFO]2022/02/14 13:59:06 video.go:64: [hls @ 0x5615ad0df5c0] Opening 'tmp/v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0/index.m3u8.tmp' for writing
-[INFO]2022/02/14 13:59:06 video.go:64: [hls @ 0x5615ad0df5c0] Opening 'tmp/v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0/1.ts' for writing
-[INFO]2022/02/14 13:59:06 video.go:64: [hls @ 0x5615ad0df5c0] Opening 'tmp/v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0/index.m3u8.tmp' for writing
-[INFO]2022/02/14 13:59:06 video.go:64: [hls @ 0x5615ad0df5c0] Opening 'tmp/v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0/2.ts' for writing
-[INFO]2022/02/14 13:59:06 video.go:64: [hls @ 0x5615ad0df5c0] Opening 'tmp/v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0/index.m3u8.tmp' for writing
-[INFO]2022/02/14 13:59:06 video.go:64: frame=  607 fps=0.0 q=-1.0 Lsize=N/A time=00:00:20.23 bitrate=N/A speed= 145x    
-[INFO]2022/02/14 13:59:06 video.go:64: video:7870kB audio:215kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
-[INFO]2022/02/14 13:59:06 upload_slice.go:167: fileHash： v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0
-[INFO]2022/02/14 13:59:06 upload_slice.go:168: uploaded：0.00 % 
-[INFO]2022/02/14 13:59:06 print.go:18: ---------------------------------------------------------------------------------------------------
-[INFO]2022/02/14 13:59:06 upload_slice.go:167: fileHash： v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0
-[INFO]2022/02/14 13:59:06 upload_slice.go:168: uploaded：0.00 % 
-[INFO]2022/02/14 13:59:06 print.go:18: ---------------------------------------------------------------------------------------------------
-[INFO]2022/02/14 13:59:06 upload_slice.go:167: fileHash： v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0
-[INFO]2022/02/14 13:59:06 upload_slice.go:168: uploaded：0.00 % 
-[INFO]2022/02/14 13:59:06 print.go:18: ---------------------------------------------------------------------------------------------------
-[INFO]2022/02/14 13:59:06 upload_slice.go:167: fileHash： v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0
-[INFO]2022/02/14 13:59:06 upload_slice.go:168: uploaded：0.00 % 
-[INFO]2022/02/14 13:59:06 print.go:18: ---------------------------------------------------------------------------------------------------
-[INFO]2022/02/14 13:59:07 upload_slice.go:167: fileHash： v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0
-[INFO]2022/02/14 13:59:07 upload_slice.go:168: uploaded：36.78 % 
-[INFO]2022/02/14 13:59:07 print.go:18: ####################################---------------------------------------------------------------
-[INFO]2022/02/14 13:59:07 upload_slice.go:167: fileHash： v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0
-[INFO]2022/02/14 13:59:07 upload_slice.go:168: uploaded：61.30 % 
-[INFO]2022/02/14 13:59:07 print.go:18: #############################################################--------------------------------------
-[INFO]2022/02/14 13:59:07 upload_slice.go:167: fileHash： v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0
-[INFO]2022/02/14 13:59:07 upload_slice.go:168: uploaded：98.07 % 
-[INFO]2022/02/14 13:59:07 print.go:18: ##################################################################################################-
-[INFO]2022/02/14 13:59:07 upload_slice.go:167: fileHash： v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0
-[INFO]2022/02/14 13:59:07 upload_slice.go:168: uploaded：98.82 % 
-[INFO]2022/02/14 13:59:07 print.go:18: ##################################################################################################-
-[INFO]2022/02/14 13:59:07 upload_slice.go:167: fileHash： v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0
-[INFO]2022/02/14 13:59:07 upload_slice.go:168: uploaded：100.00 % 
+>putstream example_01.mp4
 ```
-</details>
-
-## `put`
-upload a file. It will consume ozone
-
-```shell
-put FILE_PATH
-```
-
-<details>
-  <summary><b>Example</b></summary>
-
-```shell
-put /home/hong/stratos/sds0113/sds/example/relayd2.yaml
-[INFO]2022/02/04 12:11:54 requests.go:101: fileName~~~~~~~~~~~~~~~~~~~~~~~~ relayd2.yaml
-[INFO]2022/02/04 12:11:54 requests.go:107: fileHash~~~~~~~~~~~~~~~~~~~~~~ v05ahm54tomvrfp7ip9fn8tmvolj4glbvqg54l7o
-[INFO]2022/02/04 12:11:56 register_chain.go:93: start mining
-[INFO]2022/02/04 12:11:59 register_chain.go:57: target.RspRegister stsdsp2p1faej5w4q6hgnt0ft598dlm408g4p747ymg5jq6
-[INFO]2022/02/04 12:11:59 register_chain.go:59: transfer RspRegister to:  stsdsp2p1faej5w4q6hgnt0ft598dlm408g4p747ymg5jq6
-[INFO]2022/02/04 12:11:59 sp_peers.go:85: transfer to netid =  11
-[INFO]2022/02/04 12:11:59 client.go:71: connect success
-
-[INFO]2022/02/04 12:12:00 start.go:41: SendMessage(conn, req, header.ReqRegister) to PP
-[INFO]2022/02/04 12:12:00 client.go:71: connect success
-
-[INFO]2022/02/04 12:12:00 client.go:71: connect success
-
-[INFO]2022/02/04 12:12:00 start.go:41: SendMessage(conn, req, header.ReqRegister) to PP
-[INFO]2022/02/04 12:12:00 upload_slice.go:168: fileHash： v05ahm54tomvrfp7ip9fn8tmvolj4glbvqg54l7o
-[INFO]2022/02/04 12:12:00 upload_slice.go:169: uploaded：100.00 % 
-[INFO]2022/02/04 12:12:00 print.go:18: ####################################################################################################
-[INFO]2022/02/04 12:12:00 upload_slice.go:173: fileHash： v05ahm54tomvrfp7ip9fn8tmvolj4glbvqg54l7o
-[INFO]2022/02/04 12:12:00 upload_slice.go:174: uploaded：100.00 % 
-```
-</details>
 
 ## `list`
 List all uploaded files
@@ -276,18 +146,11 @@ list
 ```
 > `FILE_PATH` is the absolute path of the file to be uploaded, or a relative path starting from the root directory of the resource node
 
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >list
-Request Accepted
-[INFO]2022/02/04 12:12:24 find_file.go:57: _______________________________
-[INFO]2022/02/04 12:12:24 find_file.go:62: File name: relayd2.yaml
-[INFO]2022/02/04 12:12:24 find_file.go:63: File hash: v05ahm54tomvrfp7ip9fn8tmvolj4glbvqg54l7o
-[INFO]2022/02/04 12:12:24 find_file.go:65: CreateTime : 1643994720
 ```
-</details>
 
 ## `list FILE_NAME`
 Query a specific uploaded file by name
@@ -296,18 +159,11 @@ Query a specific uploaded file by name
 list FILE_NAME
 ```
 
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >list relayd2.yaml
-Request Accepted
-[INFO]2022/02/04 12:13:10 find_file.go:57: _______________________________
-[INFO]2022/02/04 12:13:10 find_file.go:62: File name: relayd2.yaml
-[INFO]2022/02/04 12:13:10 find_file.go:63: File hash: v05ahm54tomvrfp7ip9fn8tmvolj4glbvqg54l7o
-[INFO]2022/02/04 12:13:10 find_file.go:65: CreateTime : 1643994720
 ```
-</details>
 
 
 ## `get`
@@ -320,7 +176,7 @@ get sdm://WALLET_ADDRESS/FILE_HASH
 >
 > View the file hash for each of your files when your `list` your uploaded files.
 >
-> The downloaded file will be saved into a specific folder `storage` by default under the root directory of your resource node, like
+> The downloaded file will be saved into the folder `storage` by default under the root directory of your resource node, like
 
 ```shell
 .
@@ -342,27 +198,11 @@ get sdm://WALLET_ADDRESS/FILE_HASH
     └── v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0
 ```
 
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >get sdm://st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg/v05ahm54tomvrfp7ip9fn8tmvolj4glbvqg54l7o
-Request Accepted
-[INFO]2022/02/04 12:28:52 query_file_info.go:137: get，RspFileStorageInfo
-[INFO]2022/02/04 12:28:52 query_file_info.go:145: download starts: 
-
-[INFO]2022/02/04 12:28:52 client.go:71: connect success
-
-[INFO]2022/02/04 12:28:52 download_task.go:305: downloaded：100.00 % 
-
-[INFO]2022/02/04 12:28:52 print.go:18: ####################################################################################################
-[INFO]2022/02/04 12:28:52 register_chain.go:93: start mining
-
-[INFO]2022/02/04 12:28:52 client.go:80: on close 127.0.0.1:9082
-[INFO]2022/02/04 12:28:54 download_task.go:159: ————————————————————————————————————download finished————————————————————————————————————
 ```
-</details>
-
 
 ## `delete`
 Delete an uploaded file
@@ -370,20 +210,15 @@ Delete an uploaded file
 delete FILE_HASH
 ```
 
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >delete v05ahm51p91bf998i01k7o6u972t17uurhtnr2u8
-Request Accepted
-
-[INFO]2022/02/04 13:20:41 register_chain.go:93: start mining
-[INFO]2022/02/04 13:20:41 delete_file.go:40: delete success 
 ```
-</details>
 
 ## `sharefile`
 Share(public) an uploaded file
+
 ```shell
 sharefile FILE_HASH EXPIRY_TIME PRIVATE
 ```
@@ -391,40 +226,25 @@ sharefile FILE_HASH EXPIRY_TIME PRIVATE
 >
 > `PRIVATE` is whether the file share should be protected by a password. Put `0` for no password, and `1` for a password.
 
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >sharefile v05ahm56kp204b14vjhqsvpl4vgub0d9e844dia0 0 0
-Request Accepted
-[INFO]2022/02/07 19:28:51 share.go:92: ShareId e649fa6300920e58
-[INFO]2022/02/07 19:28:51 share.go:93: ShareLink 2bQvnK_e649fa6300920e58
-[INFO]2022/02/07 19:28:51 share.go:94: SharePassword 
 ```
-</details>
 
 ## `allshare`
 List All Shared Files
+
+Example:
 ```shell
 allshare
 ```
 
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >allshare
-Request Accepted
-[INFO]2022/02/07 19:28:59 share.go:61: _______________________________
-[INFO]2022/02/07 19:28:59 share.go:62: file_name: relayd1.yaml
-[INFO]2022/02/07 19:28:59 share.go:63: file_hash: v05ahm56kp204b14vjhqsvpl4vgub0d9e844dia0
-[INFO]2022/02/07 19:28:59 share.go:64: file_size: 422
-[INFO]2022/02/07 19:28:59 share.go:65: link_time: 1644280129
-[INFO]2022/02/07 19:28:59 share.go:66: link_time_exp: 0
-[INFO]2022/02/07 19:28:59 share.go:67: ShareId: e649fa6300920e58
-[INFO]2022/02/07 19:28:59 share.go:68: ShareLink: 2bQvnK_e649fa6300920e58
 ```
-</details>
 
 ## `getsharefile`
 Download a shared file
@@ -435,23 +255,11 @@ getsharefile SHARE_LINK PASSWORD
 >
 > `SHARE_LINK` could be found when your use `allshare` to list all available shared files
 
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >getsharefile 2bQvnK_e649fa6300920e58
-Request Accepted
-
-[INFO]2022/02/07 19:31:49 share.go:159: get RspGetShareFile RES_SUCCESS request success
-[INFO]2022/02/07 19:31:49 share.go:164: FileInfo: [file_size:422 file_hash:"v05ahm56kp204b14vjhqsvpl4vgub0d9e844dia0" file_name:"relayd1.yaml" create_time:1644280092 owner_wallet_address:"st142ndkgqu2earnvp28ur09dg62sd39xqwyux46a" share_link:"2bQvnK_e649fa6300920e58"]
-[INFO]2022/02/07 19:31:51 query_file_info.go:137: get，RspFileStorageInfo
-[INFO]2022/02/07 19:31:51 query_file_info.go:145: download starts: 
-
-[INFO]2022/02/07 19:31:51 client.go:71: connect success
-[INFO]2022/02/07 19:31:51 download_task.go:305: downloaded：100.00 % 
-[INFO]2022/02/07 19:31:51 print.go:18: ####################################################################################################
 ```
-</details>
 
 ## `cancelshare` 
 Cancel file share
@@ -460,19 +268,17 @@ cancelshare SHARE_ID
 ```
 > `SHARE_ID` could be found when your use `allshare` to list all available shared files
 
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >cancelshare e649fa6300920e58
-Request Accepted
-
-[INFO]2022/02/07 19:35:50 share.go:117: cancel share success: e649fa6300920e58
 ```
-</details>
+
 
 ## `monitor`
 View resource utilization
+
+Example:
 ```shell
 # show the resource utilization monitor
 >monitor
@@ -509,22 +315,19 @@ updateStake <stakeDelta> <fee> <gas> <isIncrStake>
 >
 > The other two parameters are the same as above.
 
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >updateStake 1000000000 10000 1000000 1
-Request Accepted
-[INFO]2022/02/07 19:44:57 update_stake.go:24: Sending update stake message to SP! stsdsp2p1xg2jzku8gptq6sjpjd9zus8qec7a39phkvs84z
-[INFO]2022/02/07 19:44:57 update_stake.go:37: get RspUpdateStakePP RES_SUCCESS 
-[INFO]2022/02/07 19:44:57 rest.go:205: {"height":"0","txhash":"74ACDBE033BB7BB1928D3DBA04CE2476CA112EB752CD329F1BD3ADFEACFD206C","raw_log":"[]"}
-[INFO]2022/02/07 19:44:57 update_stake.go:51: The UpdateStake transaction was broadcast
+
 ```
 The above command will increase 1000000000ustos to stake, use 10000ustos for tx fee and 1000000ustos for tx gas.
-</details>
+
 
 ## `wallets`
 acquire all wallets' addresses
+
+Example:
 ```shell
 >wallets
 
@@ -533,6 +336,8 @@ acquire all wallets' addresses
 
 ## `ver`
 show version
+
+Example:
 ```shell
 >ver
 version:%!(EXTRA string=v0.4.0)
@@ -540,63 +345,38 @@ version:%!(EXTRA string=v0.4.0)
 
 ## `deactivate`
 send transaction to Stratos-chain to stop being an active resource node
+
 ```shell
 deactivate <fee> <gas>
 ```
-<details>
-  <summary><b>Example</b></summary>
 
+Example:
 ```shell
 >deactivate 10000 1000000
-[INFO]2022/02/07 19:47:02 deactivate.go:24: Sending deactivate message to SP! stsdsp2p1xg2jzku8gptq6sjpjd9zus8qec7a39phkvs84z
-Request Accepted
-
-[INFO]2022/02/07 19:47:02 deactivate.go:37: get RspDeactivatePP RES_SUCCESS 
-[INFO]2022/02/07 19:47:02 rest.go:205: {"height":"0","txhash":"16F62FD1CA4E6429715AE3B88E02BD2A26BFE44EEE502E8DDC65527B7BF5A90F","raw_log":"[]"}
-[INFO]2022/02/07 19:47:02 deactivate.go:53: The deactivation transaction was broadcast
 ```
-</details>
 
 ## `newwallet`
 create new wallet, input password after prompt
 ```shell
 newwallet <nodeName> <hdPath>
 ```
-<details>
-  <summary><b>Example</b></summary>
+Example:
 
 ```shell
 >newwallet ericNode m/44'/606'/0'/0/0
-input password
-Passphrase: 
-Repeat passphrase: 
-input bip39 mnemonic (leave blank to generate a new one)
-Passphrase: 
-[INFO]2022/02/07 20:12:13 setting.go:250: finished changing configuration file  WalletAddress:  19kqa09e8vw0tpwv4uz0syemwnsgytnmeckg525
-[DEBUG]2022/02/07 20:12:13 account.go:90: publicKey [4 124 153 28 3 38 220 198 192 176 130 188 35 106 230 188 38 159 129 249 72 104 252 118 64 65 221 138 20 39 16 240 222 163 36 154 3 49 141 66 185 252 215 67 80 73 65 50 77 125 166 209 218 10 21 49 38 202 167 113 19 64 243 144 95]
-[INFO]2022/02/07 20:12:13 account.go:91: unlock wallet successfully  19kqa09e8vw0tpwv4uz0syemwnsgytnmeckg525
-[INFO]2022/02/07 20:12:13 account.go:40: Create account success , 19kqa09e8vw0tpwv4uz0syemwnsgytnmeckg525
-the method sds_newWallet does not exist/is not available
->[WARN]2022/02/07 20:12:13 handler.go:285: Served sds_newWallet [reqid 2 t 29.101µs err the method sds_newWallet does not exist/is not available]
 ```
-</details>
 
 ## `login`
 unlock and log in wallet, input password in prompt
 ```shell
 login <wallet-address>
 ```
-<details>
-  <summary><b>Example</b></summary>
+
+Example:
 
 ```shell
 >login st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg
-input password
-Passphrase: 
-[INFO]2022/02/07 20:08:46 account.go:138: st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg.json
-[INFO]2022/02/07 20:08:46 account.go:91: unlock wallet successfully  st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg
 ```
-</details>
 
 
 
