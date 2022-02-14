@@ -1110,7 +1110,7 @@ There are some keywords that are widely used in SDS. We describe them as
           # to create config without interactive key creation
           ppd config
           
-          # to create wallet key and its corresponding p2p key
+          # to create wallet key and p2p key
           ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s
           ```
           
