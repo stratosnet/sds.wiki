@@ -1103,9 +1103,9 @@ There are some keywords that are widely used in SDS. We describe them as
           ###
 
         - Option 2: Using <b>`ppd config`</b> and <b>`ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s`</b> commands
-      
+
           `ppd config`: generating a default config file
-      
+
           `ppd config accounts  -n <Wallet-Name> -p <Wallet-Password> -s`: adding wallet-name and password to the resource node, then save to configurations to`./configs/config.yaml`
 
           ```shell
@@ -1383,6 +1383,16 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 ###
 
+- <b>Upload a file</b>
+
+  ###
+
+    ```shell
+    put FILE_PATH
+    ```
+
+###
+
 - <b>Upload a media file for streaming</b>
 
   ###
@@ -1405,17 +1415,6 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
     ```
 
   > `FILE_PATH` is the absolute path of the file to be uploaded, or a relative path starting from the root directory of the resource node.
-
-###
-
-
-- <b>Upload a file</b>
-
-  ###
-
-    ```shell
-    put FILE_PATH
-    ```
 
 ###
 
