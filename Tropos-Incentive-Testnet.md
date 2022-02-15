@@ -287,9 +287,18 @@ This process depends on your operating system.
             ```shell
             # Enter the extracted source code folder(`stratos-chain-0.6.0`)
             cd stratos-chain-0.6.0
+            ```
+
+            Build the source code in Linux
+          
+            ```shell
             
-            # Build the source code
             make build
+            ```
+            Build the source code in MacOS
+          
+            ```shell
+            make build-mac
             ```
 
         - <b>Move the binary executables into the `$HOME` folder</b>
