@@ -1180,9 +1180,9 @@ There are some keywords that are widely used in SDS. We describe them as
 
           ```shell
           StratosChainUrl: https://rest-test.thestratos.org:443
-        
-          # you can also configure it to your own `stchaincli rest-server` if you already run one with your Stratos-chain full-node
           ```
+          > 💡 <b>You can also configure it to your own `stchaincli rest-server` if you already run one with your Stratos-chain full-node. Please refer to [resr-server](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1)#rest-server) for more details.</b>
+
           <br>
 
         - <b>Designate the indexing node list</b>
