@@ -1181,7 +1181,7 @@ There are some keywords that are widely used in SDS. We describe them as
           ```shell
           StratosChainUrl: https://rest-test.thestratos.org:443
           ```
-          > 💡 <b>You can also configure it to the rest server of your own Stratos-chain full-node. Please refer to [resr-server](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1)#rest-server) document for more details</b>.
+          > 💡 <b>You can also configure it to the rest server of your own Stratos-chain full-node. Please refer to [rest-server](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1)#rest-server) document for more details</b>.
 
           <br>
 
