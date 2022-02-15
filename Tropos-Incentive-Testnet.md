@@ -280,7 +280,7 @@ This process depends on your operating system.
               unzip stratos-chain-0.6.0.zip
           
               # for tar.gz file 
-              tar -zxvf backup.tar.gz
+              tar -zxvf stratos-chain-0.6.0.tar.gz
              ```
           - Build the extracted source code
       
