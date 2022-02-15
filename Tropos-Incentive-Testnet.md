@@ -65,7 +65,7 @@ This guide contains information about the following topics:
 
 <br>
 <details>
-    <summary><b>Setup and run a Stratos-chain full-node</b></summary><blockquote>
+    <summary><b>Setup and Run a Stratos-chain Full-node</b></summary><blockquote>
 
 <br>
 
@@ -888,7 +888,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 <br>
 
 <details>
-    <summary><b>Setup and run a SDS resource node</b></summary><blockquote>
+    <summary><b>Setup and Run a SDS Resource Node</b></summary><blockquote>
 
 <br>
 
