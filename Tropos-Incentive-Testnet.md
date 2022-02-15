@@ -120,21 +120,21 @@ This process depends on your operating system.
   The following example is based on Ubuntu 18.04+ 64-bit(Debian) and assumes you are using a terminal environment by default.
   Please run the equivalent commands if you are running other Linux distributions.
 
-        ```shell
-        # Update the system
-        sudo apt update
-        sudo apt upgrade
+    ```shell
+    # Update the system
+    sudo apt update
+    sudo apt upgrade
         
-        # Install git, snap and make(you can also install them separately as your needs)
-        sudo apt install git build-essential curl snapd --yes
+    # Install git, snap and make(you can also install them separately as your needs)
+    sudo apt install git build-essential curl snapd --yes
         
-        # Install Go 1.16+ with Snap and export environment variables(You can also install Go 1.16+ in your way)
-        sudo snap install go --classic
-        echo 'export GOPATH="$HOME/go"' >> ~/.profile
-        echo 'export GOBIN="$GOPATH/bin"' >> ~/.profile
-        echo 'export PATH="$GOBIN:$PATH"' >> ~/.profile
-        source ~/.profile
-        ```
+    # Install Go 1.16+ with Snap and export environment variables(You can also install Go 1.16+ in your way)
+    sudo snap install go --classic
+    echo 'export GOPATH="$HOME/go"' >> ~/.profile
+    echo 'export GOBIN="$GOPATH/bin"' >> ~/.profile
+    echo 'export PATH="$GOBIN:$PATH"' >> ~/.profile
+    source ~/.profile
+    ```
 
 <br>
 
@@ -198,13 +198,7 @@ This process depends on your operating system.
   ####
 
   There are two ways to get the these binary executables. Please choose either of them based on your working system.
-
-  > 💡 use the following command to install `wget` when needed
-  >
-  > ```shell
-    > # Install wget
-    > sudo apt install wget
-    > ```
+    ###
 
     - <b>Ubuntu 18.04+</b>
 
@@ -216,14 +210,14 @@ This process depends on your operating system.
 
           The following two binary executables `stchaincli` and `stchaind` have been built and ready to be downloaded directly.
 
-              ```shell
-              # Make sure we are inside the home directory
-              cd $HOME
-
-              # use wget to download files
-              wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaincli
-              wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaind
-              ```
+          Please go to [Release v0.6.0 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.0) and click the `Assets` section at the bottom of this page. 
+          In the list of assets, click the binary executable files `stchaincli` and `stchaind` to download both of them.
+      
+          ```shell
+          # Move these downloaded binary executables into the folder $HOME. Replace if you already have the same file.
+          mv <your download folder>/stchaincli $HOME
+          mv <your download folder>/stchaind $HOME
+          ```
 
           > 💡 These binary executables are built for Ubuntu 18.04+ amd64. if you have other Linux kernels, please follow Step 1.2 to build your own binaries.
           >
@@ -231,58 +225,72 @@ This process depends on your operating system.
 
             - <b>Check the granularity</b>
 
-          #### 
+              #### 
 
-            ```shell
-            # Check granularity
-            md5sum stchain*
+              ```shell
+              # Make sure we are inside the $HOME folder and check these two binary executables
+              cd $HOME
+          
+              # Check granularity
+              md5sum stchain*
         
-            ## expected output 
-            ## aded93fa2f1f4816375dcb425ec4ce42 stchaincli
-            ## 2d79092bd2096baa82879edc64c17294 stchaind
-            ```
+              ## Expected output 
+              ## 226f8f3e34939555c7f0925fe13a03d8  stchaincli
+              ## adf7ffc18e93ae93be9ea386427bf2d4  stchaind
+              ```
 
             - <b>Add execute permission to these binary executables</b>
 
-          ####
+              ####
 
-            ```shell
-            # mMake sure files can be executed
-            chmod +x stchaincli
-            chmod +x stchaind
-            ```
+              ```shell
+              # Make sure files can be executed
+              chmod +x stchaincli
+              chmod +x stchaind
+              ```
+            - <b>Add the binary executables to the search path</b>
 
-            - <b>Add the binary executables to `$GOPATH/bin`- </b>
-
-          ####
-
-            ```shell
-            make install
-            ```
-          <br>
+              ####
+      
+              ```shell
+              echo 'export PATH="$HOME:$PATH"' >> ~/.profile
+              source ~/.profile
+              ```
+            <br>
 
     - <b>Compile the binary executables with source code</b>
 
       ####
 
       Before the following steps, please make sure you have `Go 1.16+` installed [link](https://golang.org/doc/install).
+      
+      In the page [Release v0.6.0 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.0), click the `Assets` section at the bottom.
+      In the list of assets, click either `Sourcecode(zip)` or `Sourcecode(tar.gz)` to download one of them.
+        ###
+  
+        - <b>Extract and build the source code</b>
+          
+          - You have some choices to extract the zip or tar.gz files
+      
+              1. Use Ubuntu tools like `Archive Manager` to extract the `zip` file or the `tar.gz` file
+              2. Use Linux commands
 
-        - <b>Clone the source code</b>
-
-          ####
-
-          ```shell
-          # Make sure we are inside the home directory
-          cd $HOME
-    
-          # Clone the source code
-          git clone https://github.com/stratosnet/stratos-chain.git
-          cd stratos-chain
-          git checkout v0.5.0
-    
-          # Build the source code
-          make build
-          ```
+             ```shell
+              # for zip file 
+              unzip stratos-chain-0.6.0.zip
+          
+              # for tar.gz file 
+              tar -zxvf backup.tar.gz
+             ```
+          - Build the extracted source code
+      
+            ```shell
+            # Enter the extracted source code(`stratos-chain-0.6.0`)
+            cd stratos-chain-0.6.0
+            
+            # Build the source code
+            make build
+            ```
 
         - <b>Move the binary executables into the `$HOME` folder</b>
 
@@ -296,7 +304,7 @@ This process depends on your operating system.
             cd $HOME
             ```
 
-        - <b>Add the binary executables to `$GOPATH/bin`</b>
+        - b>Add the binary executables to search path</b>
 
           ####
 
@@ -323,18 +331,20 @@ This process depends on your operating system.
         # ignore the output since you need to download the genesis file 
         ```
 
-      > 💡 You can choose any `your_node_moniker` value you prefer. It will be saved in the `config.toml` under the `.stchaind/config/` directory.
-
+      > 💡 You can choose any `your_node_moniker` you prefer. It will be saved in the `config.toml` under the `.stchaind/config/` directory.
+        
+    - Download the `genesis.json` and `config.toml` files    
+    
         ```bash
         wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/genesis.json
         wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/config.toml
        ```
 
-    - <b>Change `moniker`</b>
+    - <b>Change `moniker` in the downloaded `config.toml` file</b>
 
       ####
 
-      You can also change your node moniker by modifying the `config.toml` file. Open the `$HOME/.stchaind/config/config.toml` file with an editor,
+      You can change your node moniker by modifying the `config.toml` file. Open the `$HOME/.stchaind/config/config.toml` file with an editor,
       at Line #16, there is a “moniker” field. Change it to any value you like. It’s your node name that will show on the network.
 
         ```bash
@@ -342,7 +352,7 @@ This process depends on your operating system.
         moniker = "<your_node_moniker>"
         ```
 
-    - <b>Move the `config.toml` and `genesis.json` files to `.stchaind/config/` folder</b>
+    - <b>Move the downloaded `config.toml` and `genesis.json` files to `.stchaind/config/` folder to replace the old ones</b>
 
       ####
 
@@ -350,8 +360,6 @@ This process depends on your operating system.
         mv config.toml .stchaind/config/
         mv genesis.json .stchaind/config/
         ```
-
-      > Note: If you already have the `config.toml` and `genesis.json` files this folder, replace them with the new ones.
 
 #
 
@@ -527,7 +535,7 @@ curl localhost:26657/status
 The output will be similar to
 
 ```shell
-./stchaincli status --chain-id=stratos-test-3
+./stchaincli status --chain-id=tropos-1
     {
       "node_info": {
         "protocol_version": {
@@ -537,7 +545,7 @@ The output will be similar to
         },
         "id": "e196bf5b3e3d583b48e214cf683b7763686187c8",
         "listen_addr": "tcp://0.0.0.0:26656",
-        "network": "stratos-test-3",
+        "network": "tropos-1",
         "version": "0.33.9",
         "channels": "4020212223303800",
         "moniker": "node0",
@@ -1202,10 +1210,10 @@ There are some keywords that are widely used in SDS. We describe them as
           ####
 
           The value of `ChainId` is visible on [Stratos Explorer](https://big-dipper-test.thestratos.org/) right next to the search bar at the top of the page.
-          Currently, for the Tropos Incentive Testnet, set `NetworkAddress` as:
+          Currently, for the Tropos Incentive Testnet, set `ChainId` as:
 
           ```shell
-           ChainId: stratos-testnet-3
+           ChainId: tropos-1
           ```
           <br>
 
