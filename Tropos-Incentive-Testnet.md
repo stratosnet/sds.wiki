@@ -310,7 +310,7 @@ This process depends on your operating system.
             mv build/stchaind $HOME
             ```
 
-        - b>Add the binary executables to search path</b>
+        - <b>Add the binary executables to search path</b>
 
           ####
 
