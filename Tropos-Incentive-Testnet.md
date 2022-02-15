@@ -1399,6 +1399,8 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
   Streaming is the continuous transmission of audio or video files(media files) from a server to a client.
   In order to upload a streaming file, first you need to install a tool `ffmpeg` for transcoding multimedia files.
+    
+    Linux: 
 
     ```shell
     sudo apt update
@@ -1407,6 +1409,13 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
     # use ffmpeg -version to check its version
     ffmpeg -version
     ```
+  Mac OS:
+
+   ```shell
+    brew update
+    brew install ffmpeg
+  ```
+  
   ###
   Then, use `putstream` command to upload a media file
 
