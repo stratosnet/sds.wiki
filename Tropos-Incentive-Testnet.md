@@ -1082,7 +1082,7 @@ There are some keywords that are widely used in SDS. We describe them as
           Enter password:
           Enter password again:
        
-          # leave the following blank to generate a new one, or input the mnemonic phrase of your exsiting wallet here to recover it. This example will create a new wallet. 
+          # leave the following blank to generate a new one, or input the mnemonic phrase of your existing wallet here to recover it. This example will create a new wallet. 
           input bip39 mnemonic (leave blank to generate a new one)
           generated mnemonic is :  
           =======================================================================  
