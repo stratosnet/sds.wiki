@@ -285,7 +285,7 @@ This process depends on your operating system.
           - Build the extracted source code
       
             ```shell
-            # Enter the extracted source code(`stratos-chain-0.6.0`)
+            # Enter the extracted source code folder(`stratos-chain-0.6.0`)
             cd stratos-chain-0.6.0
             
             # Build the source code
@@ -299,9 +299,6 @@ This process depends on your operating system.
             ```shell
             mv build/stchaincli $HOME
             mv build/stchaind $HOME
-    
-            # go back to the home folder
-            cd $HOME
             ```
 
         - b>Add the binary executables to search path</b>
@@ -309,6 +306,9 @@ This process depends on your operating system.
           ####
 
           ```shell
+          # Make sure we are inside the home directory
+          cd $HOME
+          
           make install
           ```
           <br>
