@@ -830,7 +830,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
     ./stchaincli tx send <from address> <to address> <amount> --keyring-backend=<keyring's backend> --chain-id=<current chain-id>
     ```
   > 💡
-  > * The current `chain-id` can be found on the [`Big Dipper`](https://big-dipper-tropos.thestratos.org/) right next to the search bar at the top of the page.
+  > * The current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
   > * In the testing phase, `--keyring-backend=test`
   > * Make sure your `from address` wallet has enough tokens
   > * Please wait for around 7 seconds for block generation after a transaction.
@@ -1208,7 +1208,7 @@ There are some keywords that are widely used in SDS. We describe them as
 
           ####
 
-          The value of `ChainId` is visible on [Big Dipper](https://big-dipper-tropos.thestratos.org/) right next to the search bar at the top of the page.
+          The value of `ChainId` is visible on [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
           Currently, for the Tropos Incentive Testnet, set `ChainId` as:
 
           ```shell
@@ -1625,7 +1625,6 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 * [Stratos Explorer](https://explorer-tropos.thestratos.org/)
 
-* [Big dipper](https://big-dipper-tropos.thestratos.org/)
 
 </details>
 
