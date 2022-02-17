@@ -210,7 +210,7 @@ This process depends on your operating system.
 
           The following two binary executables `stchaincli` and `stchaind` have been built and ready to be downloaded directly.
 
-          Please go to [Release v0.6.1 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.1) and click the `Assets` section at the bottom of this page.
+          Please go to [Release v0.6.0 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.0) and click the `Assets` section at the bottom of this page.
           In the list of assets, click the binary executable files `stchaincli` and `stchaind` to download both of them.
 
           ```shell
@@ -264,7 +264,7 @@ This process depends on your operating system.
 
       Before the following steps, please make sure you have `Go 1.16+` installed [link](https://golang.org/doc/install).
 
-      In the page [Release v0.6.1 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.1), click the `Assets` section at the bottom.
+      In the page [Release v0.6.0 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.0), click the `Assets` section at the bottom.
       In the list of assets, click either `Sourcecode(zip)` or `Sourcecode(tar.gz)` to download one of them.
       ###
 
@@ -986,7 +986,7 @@ There are some keywords that are widely used in SDS. We describe them as
     ```shell
     git clone https://github.com/stratosnet/sds.git
     cd sds
-    git checkout v0.3.0
+    # git (TBA)
     make build
     ```
   Then you will find the binary executable `ppd` under the folder `target`
@@ -1209,7 +1209,7 @@ There are some keywords that are widely used in SDS. We describe them as
           SPList:
           - P2PAddress: ""
             P2PPublicKey: ""
-            NetworkAddress: 3.12.6.122:8888
+            NetworkAddress: (TBA)
           ```
       <br>
 
