@@ -83,7 +83,7 @@ The Stratos-chain validator is a full-node that participates in the Stratos Chai
     <summary><b>Requirements</b></summary>
 
 <br>
-Here are the basic hardware/software requirements to run a Stratos-chain full-node
+Here are the recommended hardware/software to run a Stratos-chain full-node
 
 ###
 
@@ -269,18 +269,18 @@ This process depends on your operating system.
         ###
   
         - <b>Extract and build the source code</b>
-          
-          - You have some choices to extract the zip or tar.gz files
+          ####
+          You have some options to extract the zip or tar.gz files
       
-              1. Use Ubuntu tools like `Archive Manager` to extract the `zip` file or the `tar.gz` file
-              2. Use Linux commands
+          1. Use Ubuntu tools like `Archive Manager` to extract the `zip` file or the `tar.gz` file
+          2. Use the following commands
 
              ```shell
-              # for zip file 
-              unzip stratos-chain-0.6.0.zip
+             # for zip file 
+             unzip stratos-chain-0.6.0.zip
           
-              # for tar.gz file 
-              tar -zxvf stratos-chain-0.6.0.tar.gz
+             # for tar.gz file 
+             tar -zxvf stratos-chain-0.6.0.tar.gz
              ```
           - Build the extracted source code
       
