@@ -264,7 +264,7 @@ This process depends on your operating system.
 
       Before the following steps, please make sure you have `Go 1.16+` installed [link](https://golang.org/doc/install).
 
-      In the page [Release v0.6.0 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.0), click the `Assets` section at the bottom.
+      In the page [Release v0.6.1 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.1), click the `Assets` section at the bottom.
       In the list of assets, click either `Sourcecode(zip)` or `Sourcecode(tar.gz)` to download one of them.
       ###
 
@@ -277,16 +277,16 @@ This process depends on your operating system.
 
                ```shell
                # for zip file 
-               unzip stratos-chain-0.6.0.zip
+               unzip stratos-chain-0.6.1.zip
             
                # for tar.gz file 
-               tar -zxvf stratos-chain-0.6.0.tar.gz
+               tar -zxvf stratos-chain-0.6.1.tar.gz
                ```
             - Build the extracted source code
 
               ```shell
-              # Enter the extracted source code folder(`stratos-chain-0.6.0`)
-              cd stratos-chain-0.6.0
+              # Enter the extracted source code folder(`stratos-chain-0.6.1`)
+              cd stratos-chain-0.6.1
               
               # Build the source code in Linux
               make build
