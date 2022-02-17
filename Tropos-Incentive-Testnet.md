@@ -198,7 +198,7 @@ This process depends on your operating system.
   ####
 
   There are two ways to get the these binary executables. Please choose either of them based on your working system.
-    ###
+  ###
 
     - <b>Ubuntu 18.04+</b>
 
@@ -210,9 +210,9 @@ This process depends on your operating system.
 
           The following two binary executables `stchaincli` and `stchaind` have been built and ready to be downloaded directly.
 
-          Please go to [Release v0.6.0 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.0) and click the `Assets` section at the bottom of this page. 
+          Please go to [Release v0.6.0 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.0) and click the `Assets` section at the bottom of this page.
           In the list of assets, click the binary executable files `stchaincli` and `stchaind` to download both of them.
-      
+
           ```shell
           # Move these downloaded binary executables into the folder `$HOME`. Replace if you already have the same files.
           mv <your download folder>/stchaincli $HOME
@@ -251,7 +251,7 @@ This process depends on your operating system.
             - <b>Add the binary executables to the search path</b>
 
               ####
-      
+
               ```shell
               echo 'export PATH="$HOME:$PATH"' >> ~/.profile
               source ~/.profile
@@ -263,54 +263,54 @@ This process depends on your operating system.
       ####
 
       Before the following steps, please make sure you have `Go 1.16+` installed [link](https://golang.org/doc/install).
-      
+
       In the page [Release v0.6.0 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.0), click the `Assets` section at the bottom.
       In the list of assets, click either `Sourcecode(zip)` or `Sourcecode(tar.gz)` to download one of them.
-        ###
-  
+      ###
+
         - <b>Extract and build the source code</b>
           ####
           You have some options to extract the zip or tar.gz files
-      
-          1. Use Ubuntu tools like `Archive Manager` to extract the `zip` file or the `tar.gz` file
-          2. Use the following commands
 
-             ```shell
-             # for zip file 
-             unzip stratos-chain-0.6.0.zip
-          
-             # for tar.gz file 
-             tar -zxvf stratos-chain-0.6.0.tar.gz
-             ```
-          - Build the extracted source code
-      
-            ```shell
-            # Enter the extracted source code folder(`stratos-chain-0.6.0`)
-            cd stratos-chain-0.6.0
+            1. Use Ubuntu tools like `Archive Manager` to extract the `zip` file or the `tar.gz` file
+            2. Use the following commands
+
+               ```shell
+               # for zip file 
+               unzip stratos-chain-0.6.0.zip
             
-            # Build the source code in Linux
-            make build
-            # Or
-            # Build the source code in MacOS
-            make build-mac
-            ```
+               # for tar.gz file 
+               tar -zxvf stratos-chain-0.6.0.tar.gz
+               ```
+            - Build the extracted source code
 
-          - <b>Install the binary executables to `$GOPATH/bin`</b>
+              ```shell
+              # Enter the extracted source code folder(`stratos-chain-0.6.0`)
+              cd stratos-chain-0.6.0
+              
+              # Build the source code in Linux
+              make build
+              # Or
+              # Build the source code in MacOS
+              make build-mac
+              ```
 
-            ```shell
-            make install
-            ```
+            - <b>Install the binary executables to `$GOPATH/bin`</b>
 
-          - <b>Move the binary executables into the `$HOME` folder</b>
+              ```shell
+              make install
+              ```
 
-            ####        
+            - <b>Move the binary executables into the `$HOME` folder</b>
 
-            ```shell
-            mv build/stchaincli $HOME
-            mv build/stchaind $HOME
-            ```
+              ####        
+
+              ```shell
+              mv build/stchaincli $HOME
+              mv build/stchaind $HOME
+              ```
           <br>
-        
+
 
 - <b>Get the genesis and configuration files</b>
 
@@ -331,19 +331,28 @@ This process depends on your operating system.
         ```
 
       > 💡 You can choose any `your_node_moniker` you prefer. It will be saved in the `config.toml` under the `.stchaind/config/` directory.
+
+    - <b>Download the `genesis.json` and `config.toml` files</b>
+      
+      ####        
         
-    - Download the `genesis.json` and `config.toml` files    
-    
-        ```bash
-        wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/genesis.json
-        wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/config.toml
-       ```
+      ```bash
+      wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/genesis.json
+      wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/config.toml
+      ```
+      
+      > Tips: use the following command to install `wget` when needed
+      >
+      > ```shell
+      > # Install wget
+      > sudo apt install wget
+      > ```
 
     - <b>Change `moniker` in the downloaded `config.toml` file</b>
 
       ####
 
-      You can change your node moniker by modifying the `config.toml` file. Open the `$HOME/.stchaind/config/config.toml` file with an editor,
+      Please change your node moniker by modifying the `config.toml` file. Open the `$HOME/.stchaind/config/config.toml` file with an editor,
       at Line #16, there is a “moniker” field. Change it to any value you like. It’s your node name that will show on the network.
 
         ```bash
@@ -351,13 +360,13 @@ This process depends on your operating system.
         moniker = "<your_node_moniker>"
         ```
 
-    - <b>Move the downloaded `config.toml` and `genesis.json` files to `.stchaind/config/` folder to replace the old ones</b>
+    - <b>Move the downloaded `config.toml` and `genesis.json` files to `$HOME/.stchaind/config/` folder. Replace if you already have these files.</b>
 
       ####
 
         ```bash
-        mv config.toml .stchaind/config/
-        mv genesis.json .stchaind/config/
+        mv config.toml $HOME/.stchaind/config/
+        mv genesis.json $HOME/.stchaind/config/
         ```
 
 #
@@ -1406,8 +1415,8 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
   Streaming is the continuous transmission of audio or video files(media files) from a server to a client.
   In order to upload a streaming file, first you need to install a tool `ffmpeg` for transcoding multimedia files.
-    
-    In Linux Terminal: 
+
+  In Linux Terminal:
 
     ```shell
     sudo apt update
@@ -1416,13 +1425,13 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
     # use ffmpeg -version to check its version
     ffmpeg -version
     ```
-    In MacOS Terminal:
+  In MacOS Terminal:
 
     ```shell
     brew update
     brew install ffmpeg
     ```
-  
+
   ###
   Then, back to the `ppd terminal` command-line terminal, use `putstream` command to upload a media file
 
