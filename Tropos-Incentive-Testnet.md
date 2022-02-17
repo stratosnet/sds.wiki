@@ -214,7 +214,7 @@ This process depends on your operating system.
           In the list of assets, click the binary executable files `stchaincli` and `stchaind` to download both of them.
       
           ```shell
-          # Move these downloaded binary executables into the folder $HOME. Replace if you already have the same file.
+          # Move these downloaded binary executables into the folder `$HOME`. Replace if you already have the same files.
           mv <your download folder>/stchaincli $HOME
           mv <your download folder>/stchaind $HOME
           ```
@@ -235,8 +235,8 @@ This process depends on your operating system.
               md5sum stchain*
         
               ## Expected output 
-              ## 226f8f3e34939555c7f0925fe13a03d8  stchaincli
-              ## adf7ffc18e93ae93be9ea386427bf2d4  stchaind
+              ## 55f7454c2998542d08fcd624f043c7db  stchaincli
+              ## 9bf3a165386b6d5d5b056661b4da3cc5  stchaind
               ```
 
             - <b>Add execute permission to these binary executables</b>
@@ -287,40 +287,30 @@ This process depends on your operating system.
             ```shell
             # Enter the extracted source code folder(`stratos-chain-0.6.0`)
             cd stratos-chain-0.6.0
-            ```
-
-            Build the source code in Linux
-          
-            ```shell
             
+            # Build the source code in Linux
             make build
-            ```
-            Build the source code in MacOS
-          
-            ```shell
+            # Or
+            # Build the source code in MacOS
             make build-mac
             ```
 
-        - <b>Move the binary executables into the `$HOME` folder</b>
+          - <b>Install the binary executables to `$GOPATH/bin`</b>
 
-          ####        
+            ```shell
+            make install
+            ```
+
+          - <b>Move the binary executables into the `$HOME` folder</b>
+
+            ####        
 
             ```shell
             mv build/stchaincli $HOME
             mv build/stchaind $HOME
             ```
-
-        - <b>Add the binary executables to search path</b>
-
-          ####
-
-          ```shell
-          # Make sure we are inside the home directory
-          cd $HOME
-          
-          make install
-          ```
           <br>
+        
 
 - <b>Get the genesis and configuration files</b>
 
