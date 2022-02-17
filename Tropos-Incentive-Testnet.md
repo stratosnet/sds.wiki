@@ -775,10 +775,10 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 
   ####
 
-  Faucet will be available at https://faucet-test.thestratos.org/ to get test tokens into your wallet.
+  Faucet will be available at https://faucet-tropos.thestratos.org/ to get test tokens into your wallet.
 
     ```shell
-    curl -X POST https://faucet-test.thestratos.org/faucet/<your wallet address>
+    curl -X POST https://faucet-tropos.thestratos.org/faucet/<your wallet address>
     ```
   > 💡
   > * 1 stos = 1,000,000,000 ustos
@@ -830,7 +830,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
     ./stchaincli tx send <from address> <to address> <amount> --keyring-backend=<keyring's backend> --chain-id=<current chain-id>
     ```
   > 💡
-  > * The current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-test.thestratos.org/) right next to the search bar at the top of the page.
+  > * The current `chain-id` can be found on the [`Big Dipper`](https://big-dipper-tropos.thestratos.org/) right next to the search bar at the top of the page.
   > * In the testing phase, `--keyring-backend=test`
   > * Make sure your `from address` wallet has enough tokens
   > * Please wait for around 7 seconds for block generation after a transaction.
@@ -1186,7 +1186,7 @@ There are some keywords that are widely used in SDS. We describe them as
           Please make the following changes:
 
           ```shell
-          StratosChainUrl: https://rest-test.thestratos.org:443
+          StratosChainUrl: https://rest-tropos.thestratos.org:443
           ```
           > 💡 <b>You can also configure it to the rest server of your own Stratos-chain full-node. Please refer to [rest-server](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1)#rest-server) document for more details</b>.
 
@@ -1208,7 +1208,7 @@ There are some keywords that are widely used in SDS. We describe them as
 
           ####
 
-          The value of `ChainId` is visible on [Stratos Explorer](https://big-dipper-test.thestratos.org/) right next to the search bar at the top of the page.
+          The value of `ChainId` is visible on [Big Dipper](https://big-dipper-tropos.thestratos.org/) right next to the search bar at the top of the page.
           Currently, for the Tropos Incentive Testnet, set `ChainId` as:
 
           ```shell
@@ -1247,7 +1247,7 @@ There are some keywords that are widely used in SDS. We describe them as
   You can get test tokens through the faucet API
 
   ```shell
-  curl -X POST https://faucet-test.thestratos.org/faucet/WALLET_ADDRESS
+  curl -X POST https://faucet-tropos.thestratos.org/faucet/WALLET_ADDRESS
   ```
 
     <br>
@@ -1609,6 +1609,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 <details>
     <summary><b><code>SDS</code> Command List</b></summary>
 
+
 <br>
 
 * [`ppd terminal` subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands)
@@ -1622,7 +1623,9 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 <br>
 
-* [Tropos Incentive Testnet Explorer](https://explorer-test.thestratos.org)
+* [Stratos Explorer](https://explorer-tropos.thestratos.org/)
+
+* [Big dipper](https://big-dipper-tropos.thestratos.org/)
 
 </details>
 
