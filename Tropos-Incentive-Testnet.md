@@ -474,7 +474,6 @@ There are three ways to run your Stratos-chain full-node. Please choose one of t
 
       > 💡 In the [service] section
       > - `User` is your system login username
-      > - `Group` is your user group
       > - `ExecStart` designates the absolute path to the binary executable `stchaind`
       > - `--home` is the absolute path to your node folder.
       > - We used the default values for these variables. If you use a different username, group or folder to hold your node data instead of the default values, please modify these values according to your situations. Make sure the above values are correct.
