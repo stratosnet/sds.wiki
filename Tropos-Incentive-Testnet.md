@@ -463,7 +463,7 @@ There are three ways to run your Stratos-chain full-node. Please choose one of t
   
       [Service]
       User=stratos
-      ExecStart=$HOME/stchaind start --home=/home/stratos/.stchaind
+      ExecStart=/home/stratos/stchaind start --home=/home/stratos/.stchaind
       Restart=on-failure
       RestartSec=3
       LimitNOFILE=8192
