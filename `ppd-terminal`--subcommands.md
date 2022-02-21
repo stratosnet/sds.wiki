@@ -177,26 +177,22 @@ get sdm://WALLET_ADDRESS/FILE_HASH
 >
 > View the file hash for each of your files when your `list` your uploaded files.
 >
-> The downloaded file will be saved into the folder `storage` by default under the root directory of your resource node, like
+> The downloaded file will be saved into the folder `download` by default under the root directory of your resource node, like
 
 ```shell
 .
 ├── accounts
-│   ├── st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg.json
-│   └── stsdsp2p1gl9ywg6jdfdgcja70ffum4ectq4fmt26n6z7tt.json
+│   ├── st1q26pj0hs7xf6s2l3mshlf2wyfl5282p68hjfm2.json
+│   └── stsdsp2p1dgwea3fxl22pleuuzfwg4ys7m6ur7j62fjlvck.json
 ├── configs
 │   └── config.yaml
+├── download
+│   └── README.md     # downloaded file
 ├── peers
 │   └── pp-list
-├── storage
-│   ├── v05ahm50
-│   ├── v05ahm52
-│   ├── v05ahm53
-│   ├── v05ahm55
-│   └── v05ahm57
 └── tmp
-    ├── logs
-    └── v05ahm512kfdk6l4icdenaph8ha8nfki8nr4qml0
+    └── logs
+
 ```
 
 Example:
