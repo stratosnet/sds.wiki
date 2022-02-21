@@ -333,14 +333,14 @@ This process depends on your operating system.
       > 💡 You can choose any `your_node_moniker` you prefer. It will be saved in the `config.toml` under the `.stchaind/config/` directory.
 
     - <b>Download the `genesis.json` and `config.toml` files</b>
-      
+
       ####        
-        
+
       ```bash
       wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/genesis.json
       wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/config.toml
       ```
-      
+
       > Tips: use the following command to install `wget` when needed
       >
       > ```shell
@@ -1391,10 +1391,8 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
   ###
 
     ```shell
-    newwallet <nodeName> <HDPATH>
+    newwallet <walletName> 
     ```
-  > `HDPATH` is `m/44'/606'/0'/0/0`
-
 
 ###
 
@@ -1476,18 +1474,16 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
   ```shell
     .
     ├── accounts
-    │   ├── st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg.json
-    │   └── stsdsp2p1gl9ywg6jdfdgcja70ffum4ectq4fmt26n6z7tt.json
+    │   ├── st1q26pj0hs7xf6s2l3mshlf2wyfl5282p68hjfm2.json
+    │   └── stsdsp2p1dgwea3fxl22pleuuzfwg4ys7m6ur7j62fjlvck.json
     ├── configs
     │   └── config.yaml
     ├── download
-    │   └── relayd2.yaml
+    │   └── README.md     # downloaded file
     ├── peers
     │   └── pp-list
     └── tmp
         └── logs
-            ├── stdout.log
-            └── traffic_dump.log
   ```
 
 ###
