@@ -7,7 +7,7 @@ Show all the commands' description
 
 help                                                            show all the commands
 wallets                                                         acquire all wallet wallets' address
-newwallet ->password                                            create new wallet, input password in prompt
+newwallet <walletName> ->password                      create new wallet, input password in prompt
 login <walletAddress> ->password                                unlock and log in wallet, input password in prompt
 registerpeer                                                    register peer to index node
 rp                                                              register peer to index node
@@ -21,8 +21,8 @@ putstream <filepath>                                            upload video fil
 list <filename>                                                 query uploaded file by self
 list                                                            query all files
 delete <filehash>                                               delete file
-get <sdm://account/filehash>                                    download file, need to consume ozone
-        e.g: get sdm://st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg/e2ba7fd2390aad9213f2c60854e2b7728c6217309fcc421de5aacc7d4019a4fe
+get <sdm://account/filehash|filename>                           download file, need to consume ozone
+        e.g: get sdm://st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg/e2ba7fd2390aad9213f2c60854e2b7728c6217309fcc421de5aacc7d4019a4fe|test.mp4
 sharefile <filehash> <expiry> <private>                         share an uploaded file
 allshare                                                        list all shared files
 getsharefile <sharelink> <password>                             download a shared file, need to consume ozone
@@ -35,7 +35,7 @@ config  <key> <value>                                           set config key v
 
 ## `config`
 
-Set config key value pairs in the file `configs/config.yaml`, separated by one space. 
+Set config key value pairs in the file `configs/config.yaml`, separated by one space.
 
 ```shell
 config <key> <value>
@@ -259,7 +259,7 @@ Example:
 >getsharefile 2bQvnK_e649fa6300920e58
 ```
 
-## `cancelshare` 
+## `cancelshare`
 Cancel file share
 
 ```shell
