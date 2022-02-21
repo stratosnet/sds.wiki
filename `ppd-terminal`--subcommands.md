@@ -362,12 +362,12 @@ Example:
 ## `newwallet`
 create new wallet, input password after prompt
 ```shell
-newwallet <nodeName> <hdPath>
+newwallet <walletName>
 ```
 Example:
 
 ```shell
->newwallet ericNode m/44'/606'/0'/0/0
+>newwallet myWallet
 ```
 
 ## `login`
