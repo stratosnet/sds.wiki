@@ -211,7 +211,7 @@ This process depends on your operating system.
           The following two binary executables `stchaincli` and `stchaind` have been built and ready to be downloaded directly.
 
           Please go to [Release v0.6.1 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.1) and click the `Assets` section at the bottom of this page.
-          In the list of assets, click the binary executable files `stchaincli` and `stchaind` to download both of them.
+          In the list of assets, click the binary executable files `stchaincli` and `stchaind` to download BOTH of them.
 
           ```shell
           # Move these downloaded binary executables into the folder `$HOME`. Replace if you already have the same files.
@@ -265,7 +265,7 @@ This process depends on your operating system.
       Before the following steps, please make sure you have `Go 1.16+` installed [link](https://golang.org/doc/install).
 
       In the page [Release v0.6.1 Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/releases/tag/v0.6.1), click the `Assets` section at the bottom.
-      In the list of assets, click either `Sourcecode(zip)` or `Sourcecode(tar.gz)` to download one of them.
+      In the list of assets, click either `Sourcecode(zip)` or `Sourcecode(tar.gz)` to download ONE of them.
       ###
 
         - <b>Extract and build the source code</b>
@@ -282,33 +282,33 @@ This process depends on your operating system.
                # for tar.gz file 
                tar -zxvf stratos-chain-0.6.1.tar.gz
                ```
-            - Build the extracted source code
+        - <b>Build the extracted source code</b>
 
-              ```shell
-              # Enter the extracted source code folder(`stratos-chain-0.6.1`)
-              cd stratos-chain-0.6.1
+           ```shell
+           # Enter the extracted source code folder(`stratos-chain-0.6.1`)
+           cd stratos-chain-0.6.1
               
-              # Build the source code in Linux
-              make build
-              # Or
-              # Build the source code in MacOS
-              make build-mac
-              ```
+           # Build the source code in Linux
+           make build
+           # Or
+           # Build the source code in MacOS
+           make build-mac
+           ```
 
-            - <b>Install the binary executables to `$GOPATH/bin`</b>
+        - <b>Install the binary executables to `$GOPATH/bin`</b>
 
-              ```shell
-              make install
-              ```
+            ```shell
+            make install
+            ```
 
-            - <b>Move the binary executables into the `$HOME` folder</b>
+        - <b>Move the binary executables into the `$HOME` folder</b>
 
-              ####        
+          ####        
 
-              ```shell
-              mv build/stchaincli $HOME
-              mv build/stchaind $HOME
-              ```
+          ```shell
+          mv build/stchaincli $HOME
+          mv build/stchaind $HOME
+          ```
           <br>
 
 
@@ -1056,7 +1056,7 @@ This process depends on your operating system.
     ```shell
     git clone https://github.com/stratosnet/sds.git
     cd sds
-    git checkout TBA
+    git checkout v0.5.0
     make build
     ```
   Then you will find the binary executable `ppd` under the folder `target`
@@ -1075,7 +1075,6 @@ This process depends on your operating system.
   The binary should then be runnable from any folder if you have set up `go env` properly.
 
   #
-
   </details>
 
 <details>
@@ -1331,7 +1330,7 @@ This process depends on your operating system.
           SPList:
           - P2PAddress: ""
             P2PPublicKey: ""
-            NetworkAddress: TBA 
+            NetworkAddress: 13.58.35.167:8888
           ```
       <br>
 
