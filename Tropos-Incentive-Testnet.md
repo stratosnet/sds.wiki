@@ -1464,7 +1464,7 @@ Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/
 
   Example:
     ```shell
-    activate 1000000000 10000 1000000 
+    activate 1000000000 10000 1000000
     ```
 
 - <b>Starting to mine</b>
