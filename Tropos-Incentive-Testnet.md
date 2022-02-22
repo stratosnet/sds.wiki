@@ -1056,7 +1056,7 @@ This process depends on your operating system.
     ```shell
     git clone https://github.com/stratosnet/sds.git
     cd sds
-    # git (TBA)
+    git checkout TBA
     make build
     ```
   Then you will find the binary executable `ppd` under the folder `target`
@@ -1136,7 +1136,7 @@ This process depends on your operating system.
       Use "ppd config [command] --help" for more information about a command.
       ```
 
-      If you already have an existing wallet account, you can use ths same one here by entering its mnemonic phrase.
+      If you already have an existing wallet account, you can use the same one here by entering its mnemonic phrase.
       Otherwise, you can generate a new wallet account.
 
       There are two ways to get the configuration file and its accounts of this resource node.
@@ -1144,6 +1144,15 @@ This process depends on your operating system.
       ###
 
         - Option 1: Using <b><code>ppd config -w -p</code></b> command
+          > 💡 This command provides an interactive way to communicate with SDS and makes it possible to create the same wallet account for multiple resource nodes. 
+          > 
+          > When asking `input bip39 mnemonic`, 
+          > 
+          >> Inputing your mnemonic -> recovering an existing wallet account; 
+          >> 
+          >> keeping it blank -> generating a new wallet account
+          > 
+          > Please refer to the following examples
 
           ```shell
           # Make sure we are inside the root directory of the resource node
@@ -1152,32 +1161,75 @@ This process depends on your operating system.
           # to create config with interactive key creation
           ppd config -w -p
           ```
+          
             <details>
-                <summary><b>Example</b></summary>
+                <summary><b>Example(recovering an existing wallet account)</b></summary>
+          
+            ####    
+          You will get the same wallet account as your existing one
 
           ```shell
+          # Make sure we are inside the root directory of the resource node
+          cd rsnode
+          
+          ppd config -w -p
+
+          [INFO]2022/02/22 11:25:19 setting.go:125: The config at location /home/hong/stratos/sds0113/sds/rsnode2/configs/config.yaml does not exist
+          generating default config file
+          [INFO]2022/02/22 11:25:19 node.go:67: No P2P key specified in config. Attempting to create one...
+          Enter password:               # enter your P2P key password
+          Enter password again:
+          [INFO]2022/02/22 11:25:21 setting.go:251: finished changing configuration file  P2PAddress:  stsdsp2p1arpvg0wthng0yty06ay0uup3vw7k3upm586few
+          No wallet key specified in config. Attempting to create one...
+          Enter wallet nickname: wallet1
+          Enter password:           # enter your wallet key password
+          Enter password again:
+          
+          # Inputting the mnemonic phrase here will recovering an existing wallet account(mnemonic will not show on the screen). 
+          input bip39 mnemonic (leave blank to generate a new one)   # It is better to use copy and paste for inputting. 
+          input hd-path for the account, default: "m/44'/606'/0'/0/0" :      # Make sure to use the default hd-path
+          [INFO] 2022/02/22 11:25:34 setting.go:251: finished changing configuration file  WalletAddress:  st10t5chdnhx6myggwwhfq7q39hnjhzapau9yy6tv
+          save wallet password to config file: Y(es)/N(o): Y        # please input Y or Yes
+          save the mnemonic phase properly for future recover:
+          =======================================================================  
+          climb work able lock find blind fire cement exotic outdoor eyebrow panther repeat veteran prosper speak identify wolf mind decorate genre arctic bean gauge
+          =======================================================================
+          ```
+
+          </details>
+
+          <details>
+                <summary><b>Example(creating a new wallet account)</b></summary>
+          
+            ####
+          You will get a new wallet account
+
+          ```shell
+          # Make sure we are inside the root directory of the resource node
+          cd rsnode
+          
           ppd config -w -p
           [INFO]2022/02/14 10:19:09 setting.go:122: The config at location ./configs/config.yaml does not exist
           generating default config file
           [INFO]2022/02/14 10:19:09 node.go:67: No P2P key specified in config. Attempting to create one...
-          Enter password:
+          Enter password:                           # enter your P2P key password
           Enter password again:
           [INFO]2022/02/14 10:19:29 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p1k70qsfx70s2vkyn737hu3yj50ghrn5yz53dzwx
           No wallet key specified in config. Attempting to create one...
           Enter wallet nickname: wallet2
-          Enter password:
+          Enter password:                           # enter your wallet key password
           Enter password again:
        
-          # leave the following blank to generate a new one, or input the mnemonic phrase of your existing wallet here to recover it. This example will create a new wallet. 
-          input bip39 mnemonic (leave blank to generate a new one)
+          # Leaving the following blank will generate a new wallet account automatically.
+          input bip39 mnemonic (leave blank to generate a new one)  
           generated mnemonic is :  
           =======================================================================  
           interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
           =======================================================================
 
-          input hd-path for the account, default: "m/44'/606'/0'/0/0" :
+          input hd-path for the account, default: "m/44'/606'/0'/0/0" :           # Make sure to use the default hd-path
           [INFO]2022/02/14 10:19:48 setting.go:245: finished changing configuration file  WalletAddress:  st1cmu0e9qlypg6j2ck8v5gfty6sxj2jszz84h8gf
-          save wallet password to config file: Y(es)/N(o): y
+          save wallet password to config file: Y(es)/N(o): Y                      # please input Y or Yes
           save the mnemonic phase properly for future recover:
           =======================================================================  
           interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
@@ -1279,7 +1331,7 @@ This process depends on your operating system.
           SPList:
           - P2PAddress: ""
             P2PPublicKey: ""
-            NetworkAddress: (TBA)
+            NetworkAddress: TBA 
           ```
       <br>
 
