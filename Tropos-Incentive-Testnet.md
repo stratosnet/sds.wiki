@@ -109,7 +109,7 @@ Here are the recommended hardware/software to run a Stratos-chain full-node
 
 <br>
 
-In order to run Stratos-chain full-node, you may need to build `stratos-chain` source code yourself which requires `Go 1.16+`, `git`, `curl` and `make` installed.
+In order to run a Stratos-chain full-node, you may need to build `stratos-chain` source code yourself which requires `Go 1.16+`, `git`, `curl` and `make` installed.
 
 This process depends on your operating system.
 
@@ -970,6 +970,77 @@ There are some keywords that are widely used in SDS. We describe them as
 #
 
 </details>
+
+<details>
+    <summary><b>Setup Environment</b></summary>
+
+<br>
+
+In order to run a SDS resource node, you need to build SDS source code which requires `Go 1.16+`, `git`, `curl` and `make` installed. 
+If you have installed them previously, just skip this section. Otherwise, please install them as the following
+
+This process depends on your operating system.
+
+- <b>Linux Users</b>
+
+  #### 
+
+  The following example is based on Ubuntu 18.04+ 64-bit(Debian) and assumes you are using a terminal environment by default.
+  Please run the equivalent commands if you are running other Linux distributions.
+
+    ```shell
+    # Update the system
+    sudo apt update
+    sudo apt upgrade
+        
+    # Install git, snap and make(you can also install them separately as your needs)
+    sudo apt install git build-essential curl snapd --yes
+        
+    # Install Go 1.16+ with Snap and export environment variables(You can also install Go 1.16+ in your way)
+    sudo snap install go --classic
+    echo 'export GOPATH="$HOME/go"' >> ~/.profile
+    echo 'export GOBIN="$GOPATH/bin"' >> ~/.profile
+    echo 'export PATH="$GOBIN:$PATH"' >> ~/.profile
+    source ~/.profile
+    ```
+
+<br>
+
+
+- <b>MacOS Users</b>
+
+  ####
+
+  To install the required build tools, you can easily [install Xcode from the Mac App Store](https://apps.apple.com/hk/app/xcode/id497799835?l=en&mt=12)
+
+  The best practice to install Go is to use [Homebrew](https://brew.sh/)
+
+    ```shell
+    # Install software using Homebrew
+    brew install go git curl
+    
+    # Export environment variables
+    echo 'export GOPATH="$HOME/go"' >> ~/.profile
+    echo 'export GOBIN="$GOPATH/bin"' >> ~/.profile
+    echo 'export PATH="$GOBIN:$PATH"' >> ~/.profile
+    source ~/.profile
+    ```
+
+<br>
+
+- <b>Windows Users</b>
+
+  ####
+
+  It is possible to build and run the software on Windows. However, we did not test it on Windows completely.
+  It may give you unexpected results, or it may require additional setup.
+
+  An alternative option is to install a separate virtual Linux system using [VirtualBox](https://www.virtualbox.org/wiki/Downloads) or [VMware Workstation](https://www.vmware.com/ca/products/workstation-player/workstation-player-evaluation.html)
+
+#
+
+</details>
+
 
 <details>
     <summary><b>Setup a SDS resource node</b></summary>
