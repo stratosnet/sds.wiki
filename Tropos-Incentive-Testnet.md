@@ -976,7 +976,7 @@ There are some keywords that are widely used in SDS. We describe them as
 
 <br>
 
-In order to run a SDS resource node, you need to build SDS source code which requires `Go 1.16+`, `git`, `curl` and `make` installed. 
+In order to run a SDS resource node, you need to build SDS source code which requires `Go 1.16+`, `git`, `curl` and `make` installed.
 If you have installed them previously, just skip this section. Otherwise, please install them as the following
 
 This process depends on your operating system.
@@ -1144,14 +1144,14 @@ This process depends on your operating system.
       ###
 
         - Option 1: Using <b><code>ppd config -w -p</code></b> command
-          > 💡 This command provides an interactive way to communicate with SDS and makes it possible to create the same wallet account for multiple resource nodes. 
-          > 
-          > When asking `input bip39 mnemonic`, 
-          > 
-          >> Inputing your mnemonic -> recovering an existing wallet account; 
-          >> 
+          > 💡 This command provides an interactive way to communicate with SDS and makes it possible to create the same wallet account for multiple resource nodes.
+          >
+          > When asking `input bip39 mnemonic`,
+          >
+          >> Inputing your mnemonic -> recovering an existing wallet account;
+          >>
           >> keeping it blank -> generating a new wallet account
-          > 
+          >
           > Please refer to the following examples
 
           ```shell
@@ -1161,11 +1161,11 @@ This process depends on your operating system.
           # to create config with interactive key creation
           ppd config -w -p
           ```
-          
+
             <details>
                 <summary><b>Example(recovering an existing wallet account)</b></summary>
-          
-            ####    
+
+          ####    
           You will get the same wallet account as your existing one
 
           ```shell
@@ -1181,8 +1181,8 @@ This process depends on your operating system.
           Enter password again:
           [INFO]2022/02/22 11:25:21 setting.go:251: finished changing configuration file  P2PAddress:  stsdsp2p1arpvg0wthng0yty06ay0uup3vw7k3upm586few
           No wallet key specified in config. Attempting to create one...
-          Enter wallet nickname: wallet1
-          Enter password:           # enter your wallet key password
+          Enter wallet nickname: wallet1            # enter your wallet nickname
+          Enter password:                           # enter your wallet key password
           Enter password again:
           
           # Inputting the mnemonic phrase here will recovering an existing wallet account(mnemonic will not show on the screen). 
@@ -1200,8 +1200,8 @@ This process depends on your operating system.
 
           <details>
                 <summary><b>Example(creating a new wallet account)</b></summary>
-          
-            ####
+
+          ####
           You will get a new wallet account
 
           ```shell
@@ -1216,7 +1216,7 @@ This process depends on your operating system.
           Enter password again:
           [INFO]2022/02/14 10:19:29 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p1k70qsfx70s2vkyn737hu3yj50ghrn5yz53dzwx
           No wallet key specified in config. Attempting to create one...
-          Enter wallet nickname: wallet2
+          Enter wallet nickname: wallet2            # enter your wallet nickname
           Enter password:                           # enter your wallet key password
           Enter password again:
        
