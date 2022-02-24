@@ -1487,7 +1487,7 @@ Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/
 
 Once an active resource node is running, you can try various `ppd terminal` subcommands to operate this resource node.
 
-Here we introduce a few of these `ppd terminal` subcommands in brief that you can try in the `pp terminal` command-line terminal.
+Here we introduce a few of these `ppd terminal` subcommands in brief that you can try in the `ppd terminal` command-line terminal.
 
 ###
 
