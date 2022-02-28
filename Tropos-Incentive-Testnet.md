@@ -271,12 +271,12 @@ This process depends on your operating system.
           make build
           ```
 
-        The binary files `stchaincli` and `stchaind` can be found in `build` folder. Then, move these two binary files to `$HOME`
+          The binary files `stchaincli` and `stchaind` can be found in `build` folder. Then, move these two binary files to `$HOME`
 
-        ```shell
-        mv build/stchaincli $HOME
-        mv build/stchaind $HOME
-        ```
+          ```shell
+          mv build/stchaincli $HOME
+          mv build/stchaind $HOME
+          ```
 
         - <b>Install the binary executables to `$GOPATH/bin`</b>
 
