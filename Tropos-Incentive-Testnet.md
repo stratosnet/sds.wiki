@@ -1991,13 +1991,14 @@ The Stratos-chain related functionalities may be unavailable during the blockcha
         ```
     ####
 
-    - <b>In the `.stchaind/data` folder, remove all other sub-folders</b> 
+    - <b>In the `.stchaind/data` folder, remove all other sub-folders, and addrbook from config</b> 
    
       ```shell
         # Make sure we are inside the $HOME folder
         cd $HOME
       
         rm -rf .stchaind/data/*.db .stchaind/data/*.wal
+        rm ./stchaind/config/addbook.json ./stchaind/config/write-*
       ```
 
       ```shell
