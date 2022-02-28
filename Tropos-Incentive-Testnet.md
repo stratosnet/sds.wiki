@@ -2006,14 +2006,14 @@ The Stratos-chain related functionalities may be unavailable during the blockcha
         ├── ...
         ├── stchaincli               <-- use the downloaded `stchaincli` file to replace the old one
         ├── .stchaind
-        │   ├── config
-        │   │   ├── addrbook.json
+        │   ├── config               <-- remove all files starting with `write-` under `config` folder
+        │   │   ├── addrbook.json    <-- remove this `address.json` file
         │   │   ├── app.toml
         │   │   ├── config.toml
         │   │   ├── genesis.json     <-- use the downloaded `genesis.json` file to replace the old one
         │   │   ├── node_key.json
         │   │   └── priv_validator_key.json
-        │   └── data                 <-- remove all sub-folders under 'data' folder               
+        │   └── data                 <-- remove all sub-folders under `data` folder               
         │       └── priv_validator_state.json    <-- reset this file as mentioned above       
         ├── stchaind                 <-- use the downloaded `stchaind` file to replace the old one
         ├── ...
