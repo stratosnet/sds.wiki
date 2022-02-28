@@ -1998,7 +1998,7 @@ The Stratos-chain related functionalities may be unavailable during the blockcha
         cd $HOME
       
         rm -rf .stchaind/data/*.db .stchaind/data/*.wal
-        rm ./stchaind/config/addbook.json ./stchaind/config/write-*
+        rm ./stchaind/config/addrbook.json ./stchaind/config/write-*
       ```
 
       ```shell
