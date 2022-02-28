@@ -306,7 +306,7 @@ This process depends on your operating system.
 
       ```bash
       wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/tropos-2/genesis.json
-      wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/tropos-2/config.toml
+      wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/config.toml
       ```
 
       > Tips: use the following command to install `wget` when needed
