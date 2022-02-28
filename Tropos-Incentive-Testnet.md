@@ -277,13 +277,6 @@ This process depends on your operating system.
           mv build/stchaincli $HOME
           mv build/stchaind $HOME
           ```
-
-        - <b>Install the binary executables to `$GOPATH/bin`</b>
-
-          ```shell
-          make install
-          ```
-
         <br>
 
 
@@ -330,7 +323,7 @@ This process depends on your operating system.
       Please change your node moniker by modifying the `config.toml` file. Open the `$HOME/.stchaind/config/config.toml` file with an editor,
       at Line #16, there is a “moniker” field. Change it to any value you like. It’s your node name that will show on the network.
 
-        ```bash
+        ```shell
         # A custom human readable name for this node
         moniker = "<your_node_moniker>"
         ```
