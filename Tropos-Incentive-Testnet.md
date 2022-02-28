@@ -280,9 +280,9 @@ This process depends on your operating system.
 
         - <b>Install the binary executables to `$GOPATH/bin`</b>
 
-        ```shell
-        make install
-        ```
+          ```shell
+          make install
+          ```
 
         <br>
 
