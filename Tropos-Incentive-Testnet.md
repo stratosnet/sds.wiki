@@ -1987,7 +1987,7 @@ The Stratos-chain related functionalities may be unavailable during the blockcha
         # Make sure we are inside the $HOME folder
         cd $HOME
       
-        echo '{ "height": "0", "round": "0", "step": "0" }' > .stchaind/data/priv_validator_state.json
+        echo '{ "height": "0", "round": "0", "step": 0 }' > .stchaind/data/priv_validator_state.json
         ```
     ####
 
