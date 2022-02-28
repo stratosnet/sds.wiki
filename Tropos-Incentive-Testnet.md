@@ -274,8 +274,8 @@ This process depends on your operating system.
         The binary files `stchaincli` and `stchaind` can be found in `build` folder. Then, move these two binary files to `$HOME`
 
         ```shell
-        mv build/stchaincli ./
-        mv build/stchaind ./
+        mv build/stchaincli $HOME
+        mv build/stchaind $HOME
         ```
 
         - <b>Install the binary executables to `$GOPATH/bin`</b>
@@ -284,15 +284,7 @@ This process depends on your operating system.
         make install
         ```
 
-        - <b>Move the binary executables into the `$HOME` folder</b>
-
-          ####        
-
-          ```shell
-          mv build/stchaincli $HOME
-          mv build/stchaind $HOME
-          ```
-          <br>
+        <br>
 
 
 - <b>Get the genesis and configuration files</b>
