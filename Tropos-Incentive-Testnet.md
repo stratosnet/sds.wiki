@@ -213,8 +213,8 @@ This process depends on your operating system.
           ```shell
             # Make sure we are inside the $HOME folder
             cd $HOME
-            wget https://github.com/stratosnet/stratos-chain/releases/download/v0.6.2/stchaincli
-            wget https://github.com/stratosnet/stratos-chain/releases/download/v0.6.2/stchaind
+            wget https://github.com/stratosnet/stratos-chain/releases/download/v0.7.0/stchaincli
+            wget https://github.com/stratosnet/stratos-chain/releases/download/v0.7.0/stchaind
            ```
 
           > 💡 These binary executables are built for Ubuntu 18.04+ amd64. if you have other Linux kernels, please follow Step 1.2 to build your own binaries.
@@ -233,8 +233,8 @@ This process depends on your operating system.
               md5sum stchain*
 
               ## Expected output
-              ## 4d22230e457c59431851a0970228a2da  stchaincli
-              ## df8601ce7546dc8eafe0e721eabece4c  stchaind
+              ## 7d5fb6758f63c9c39ca2c336e25c759e  stchaincli
+              ## fdb9277e456cd6f3880ff00a0baed876  stchaind
               ```
 
             - <b>Add execute permission to these binary executables</b>
@@ -264,21 +264,22 @@ This process depends on your operating system.
 
         - <b>Build the extracted source code</b>
 
-          ```bash
+          ```shell
           git clone https://github.com/stratosnet/stratos-chain.git
           cd stratos-chain
-          git checkout v0.6.2
+          git checkout v0.7.0
           make build
           ```
-
-          The binary files `stchaincli` and `stchaind` can be found in `build` folder. Then, move these two binary files to `$HOME`
+          <br>
+      
+        - <b>Installing the binary executable</b>
+      
+          The binary can be installed to the default $GOPATH/bin folder by running:
 
           ```shell
-          mv build/stchaincli $HOME
-          mv build/stchaind $HOME
+          make install
           ```
         <br>
-
 
 - <b>Get the genesis and configuration files</b>
 
@@ -305,7 +306,7 @@ This process depends on your operating system.
       ####        
 
       ```bash
-      wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/tropos-2/genesis.json
+      wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/genesis.json
       wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/config.toml
       ```
 
@@ -510,7 +511,7 @@ curl localhost:26657/status
 The output will be similar to
 
 ```shell
-./stchaincli status --chain-id=tropos-1
+./stchaincli status
     {
       "node_info": {
         "protocol_version": {
@@ -520,7 +521,7 @@ The output will be similar to
         },
         "id": "e196bf5b3e3d583b48e214cf683b7763686187c8",
         "listen_addr": "tcp://0.0.0.0:26656",
-        "network": "tropos-1",
+        "network": "tropos-3",
         "version": "0.33.9",
         "channels": "4020212223303800",
         "moniker": "node0",
@@ -1024,7 +1025,7 @@ This process depends on your operating system.
     ```shell
     git clone https://github.com/stratosnet/sds.git
     cd sds
-    git checkout v0.5.1
+    git checkout v0.6.0
     make build
     ```
   Then you will find the binary executable `ppd` under the folder `target`
@@ -1115,7 +1116,7 @@ This process depends on your operating system.
           >
           > When asking `input bip39 mnemonic`,
           >
-          >> Inputing your mnemonic -> recovering an existing wallet account;
+          >> Inputting your mnemonic -> recovering an existing wallet account;
           >>
           >> keeping it blank -> generating a new wallet account
           >
@@ -1310,7 +1311,7 @@ This process depends on your operating system.
           Currently, for the Tropos Incentive Testnet, set `ChainId` as:
 
           ```shell
-           ChainId: tropos-1
+           ChainId: tropos-3
           ```
           <br>
 
@@ -1354,7 +1355,7 @@ This process depends on your operating system.
 
   ####
 
-  After set up configuration properly, filled your wallet with some tokens, you can finally start your resource node.
+  After set up configuration properly, filled your wallet with some tokens, you can now start your resource node.
 
     - <b>Start resource node</b>
 
@@ -1368,26 +1369,12 @@ This process depends on your operating system.
       # start the resource node
       ppd start
       ```
-    <br>
-
-    - <b>Interact with resource node</b>
-
-      ####
-
-      In order to interact with the resource node, you need to open A NEW COMMAND-LINE TERMINAL, and enter the root directory of the same resource node.
-      Then, use `ppd terminal` command to start the interaction.
-
-      ```shell
-      # Open a new command-line terminal
-      # Make sure we are inside the root directory of the resource node
-      cd rsnode
-      # Interact with resource node through a set of "ppd terminal" subcommands
-      ppd terminal
-      ```
-      > 💡 `ppd terminal` needs to be executed in A NEW COMMAND-LINE TERMINAL(let call as `ppd terminal` command-line terminal).
-      >
-      > All `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) should be executed in this new command-line terminal.
-
+      
+      There are two cases when using `ppd start` to start a resource node:
+      > First starting: if you did not `register` and `activate` your resource node yet, please follow the next `Start mining` section to `register` and `activate` your resource node first and then `startmining`
+      > 
+      > Re-starting: if you already `register` and `activate` your resource node before, just skip the next `Start mining` section. `ppd start` will use the current registered configurations to `startmining` automatically. 
+  
   ##
 
   </details>
@@ -1398,14 +1385,31 @@ This process depends on your operating system.
 
 ###
 
-Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) to communicate with the resource node, which should be executed following the `ppd terminal` command in the new command-line terminal.
-
-
-- <b>Registering the resource node to a meta node</b>
+- <b>Interacting with resource node</b>
 
   ####
 
-  The resource node(PP) should register to a meta node(SP) before doing anything else.
+  In order to interact with the resource node, you need to open A NEW COMMAND-LINE TERMINAL, and enter the root directory of the same resource node.
+  Then, use `ppd terminal` command to start the interaction.
+
+  ```shell
+  # Open a new command-line terminal
+  # Make sure we are inside the root directory of the resource node
+  cd rsnode
+  # Interact with resource node through a set of "ppd terminal" subcommands
+  ppd terminal
+  ```
+
+  > 💡 `ppd terminal` needs to be executed in A NEW COMMAND-LINE TERMINAL(let call as `ppd terminal` command-line terminal).
+  >
+  > All `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) should be executed in this new command-line terminal.
+  
+  Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) to communicate with the resource node, which should be executed in the new command-line terminal.
+
+  ####
+
+- <b>Registering the resource node to a meta node</b>
+  The resource node(PP) should be registered to a meta node(SP) before doing anything else.
   Following the `ppd terminal` command, input one of the two following identical subcommands
 
     ```shell
@@ -1449,13 +1453,11 @@ Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/
 
 
 <details>
-    <summary><b>Use <code>ppd terminal</code> subcommands</b></summary>
+    <summary><b>Use other <code>ppd terminal</code> subcommands to operate this resource node</b></summary>
 
-<br>
+  ####
 
-Once an active resource node is running, you can try various `ppd terminal` subcommands to operate this resource node.
-
-Here we introduce a few of these `ppd terminal` subcommands in brief that you can try in the `ppd terminal` command-line terminal.
+  Here we introduce a few of these `ppd terminal` subcommands in brief that you can try in the `ppd terminal` command-line terminal.
 
 ###
 
@@ -1666,66 +1668,94 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
     updateStake 1000000000 10000 1000000 1
     ```
   The above command will increase 1000000000 ustos to stake, use 10000 ustos for tx fee and 1000000 ustos for tx gas.
+###
+
+- <b>Query ozone balance of a node's wallet</b>
+
+  ####
+
+    ```shell
+    getoz <walletAddress>
+    ```
+###
 
 </details>
 
 <details>
     <summary><b>Check resource node status and PoT rewards</b></summary>
 
-  ###
+###
 
-There are a set of Restful APIs to check resource node status and Proof of Traffic(PoT) rewards. 
+There are a set of Restful APIs to check resource node status and Proof of Traffic(PoT) rewards.
 You can input the following APIs in an explorer directly. We list some of them here and more details as well as examples can be found in [Stratos Chain REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
 
 - Check node registration status(`register` module)
-    ####
+  ####
 
-  - <b>Query total staking state of all registered resource nodes and indexing nodes</b>
+    - <b>Query total staking state of all registered resource nodes and indexing nodes</b>
 
-    ####
+      ####
 
-      ```shell
-      https://rest-tropos.thestratos.org/register/staking
-      ```    
-    ####
+        ```shell
+        https://rest-tropos.thestratos.org/register/staking
+        ```    
+      ####
 
-  - <b>Query params of `register` module</b>
+    - <b>Query params of `register` module</b>
 
-    ####
+      ####
 
-      ```shell
-      https://rest-tropos.thestratos.org/register/params
-      ```    
-    ####
+        ```shell
+        https://rest-tropos.thestratos.org/register/params
+        ```    
+      ####
 
-  - <b>Get all staking info of a specific owner</b>
+    - <b>Get all staking info of a specific owner</b>
 
-    ####
+      ####
 
-      ```shell
-      https://rest-tropos.thestratos.org/register/staking/owner/<owner wallet address>
-      ```    
-    ###
+        ```shell
+        https://rest-tropos.thestratos.org/register/staking/owner/<owner wallet address>
+        ```    
+      ###
+  
+    - <b>Get info of a registered resource node</b>
+
+      ####
+
+        ```shell
+        https://rest-tropos.thestratos.org/register/resource-nodes/?network=<resource node network address>
+        ```    
+      ###
+  
+    - <b>Get info of a registered meta node</b>
+
+      ####
+
+        ```shell
+        https://rest-tropos.thestratos.org/register/indexing-nodes/?network=<meta node network address>
+        ```    
+      ###
 
 - Check PoT rewards(`PoT` module)
-    ####
+  ####
 
-  - <b>Query PoT rewards of a wallet_address at a specific epoch</b>
+    - <b>Query PoT rewards of a wallet_address at a specific epoch</b>
 
-    ####
+      ####
 
-      ```shell
-      https://rest-tropos.thestratos.org/pot/rewards/epoch/<epoch number>?wallet_address=<wallet address>
-      ```    
-    ####
+        ```shell
+        https://rest-tropos.thestratos.org/pot/rewards/epoch/<epoch number>?wallet_address=<wallet address>
+        ```    
+      ####
 
-  - <b>Query current Pot rewards of a wallet_address</b>
+    - <b>Query current Pot rewards of a wallet_address</b>
 
-    ####
+      ####
 
-      ```shell
-      https://rest-tropos.thestratos.org/pot/rewards/wallet/<wallet address>
-      ```  
+        ```shell
+        https://rest-tropos.thestratos.org/pot/rewards/wallet/<wallet address>
+        ```  
       ####
 
 - Check SDS `prepay` and `Ozone`(`SDS` module)
@@ -1826,236 +1856,6 @@ You can input the following APIs in an explorer directly. We list some of them h
 * [Discord](https://discord.com/channels/799573145019219968/799573146020741162)
 
 
-</blockquote></details>
-
-<br>
-
-# Upgrade-from-Tropos1-to-Tropos2
-
-<details>
-    <summary><b>Reason to Upgrade Software</b></summary><blockquote>
-
-###
-
-We fixed an issue on the Proof-of-Traffic calculation on the chain code. Therefore, we made a [proposal #3](https://explorer-tropos.thestratos.org/proposals) to upgrade the software from `v0.6.1` to version `v0.6.2`
-after height `152200` and updated the `chain-id` from `tropos-1` to `tropos-2` accordingly. When the blockchain reaches the height, your node will stop automatically.
-
-For Stratos-chain full-node operator, you need to update the binary and restart your full-node with the new updated genesis file.
-
-For SDS node operator, you may need to change the line `ChainId: tropos-1` to `ChainId: tropos-2` in the `configs/config.yaml` file under your resource node directory. 
-The Stratos-chain related functionalities may be unavailable during the blockchain downtime.
-
-</blockquote></details>
-
-<br>
-
-<details>
-    <summary><b>How to Upgrade Software</b></summary><blockquote>
-
-###
-
-1. Stop your node AFTER it synchronizes to `height=152200`.
-
-   ####
-
-   Depending on how you started your node, you have three cases to stop your node as the following
-
-    - <b>If using `stchaind start` command</b>
-
-      Use `Ctrl+c` to stop the node.
-
-      ####
-
-    - <b>If using `stchaind start 2>&1 >> chain.log &` to run your node in background</b>
-
-      Use the following command to stop your node.
-
-       ```shell
-       pkill stchaind
-       ```
-
-    - <b>If running node as a service</b>
-
-      ####
-
-      Use the following command to stop your node.
-
-       ```shell
-       systemctl stop stratos.service
-       ```
-   #
-
-2. Get the updated binary executable files
-
-   ####
-   There are two ways to get the these binary executables. Please choose either of them based on your working system.
-   ###
-
-    - <b>Ubuntu 18.04+</b>
-
-         ####
-
-      - <b>Download binary executables</b>
-
-        ####
-
-        The following two binary executables `stchaincli` and `stchaind` have been built and ready to be downloaded directly.
-
-        ```shell
-        # Make sure we are inside the $HOME folder
-        cd $HOME
-        wget https://github.com/stratosnet/stratos-chain/releases/download/v0.6.2/stchaincli
-        wget https://github.com/stratosnet/stratos-chain/releases/download/v0.6.2/stchaind
-         ```
-        > 💡 These binary executables are built for Ubuntu 18.04+ amd64. if you have other Linux kernels, please follow the next section `Compile the binary executables with source code` to build your own binaries.
-
-      - <b>Check the granularity</b>
-
-        #### 
-
-        ```shell
-        # Check granularity
-        md5sum stchain*
-      
-        ## Expected output 
-        ## 4d22230e457c59431851a0970228a2da  stchaincli
-        ## df8601ce7546dc8eafe0e721eabece4c  stchaind
-        ```
-
-      - <b>Add execute permission to these binary executables</b>
-
-        ####
-
-        ```shell
-        # Make sure files can be executed
-        chmod +x stchaincli
-        chmod +x stchaind
-        ```
-        <br>
-
-    - <b>Compile the binary executables with source code</b>
-
-      ####
-
-      - <b>Build with source code</b>
-
-        ```bash
-        git clone https://github.com/stratosnet/stratos-chain.git
-        cd stratos-chain
-        git checkout v0.6.2
-        make build
-        ```
-      
-        The binary files `stchaincli` and `stchaind` can be found in `build` folder. Then, move these two binary files to `$HOME`
-    
-        ```shell
-        mv build/stchaincli $HOME
-        mv build/stchaind $HOME
-        ```
-
-   #
-
-3. <b>Get the updated `genesis.json` file</b>
-
-   ####
-
-    - <b>Download the updated `genesis.json` file</b>
-
-      ####        
-
-      ```bash
-      wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/tropos-2/genesis.json
-      ```
-      ####
-
-    - <b>Move the downloaded `genesis.json` file to `$HOME/.stchaind/config/` folder and replace the old file.</b>
-
-      ####
-
-        ```bash
-        mv genesis.json $HOME/.stchaind/config/
-        ```
-   #
-
-4. <b>Clean up the data in the folder `.stchaind/data`</b>
-
-    #### 
-
-    - <b>In the `.stchaind/data` folder, Reset the file `priv_validator_state.json` with the following command</b>
-   
-        ```shell
-        # Make sure we are inside the $HOME folder
-        cd $HOME
-      
-        echo '{ "height": "0", "round": "0", "step": 0 }' > .stchaind/data/priv_validator_state.json
-        ```
-    ####
-
-    - <b>In the `.stchaind/data` folder, remove all other sub-folders, and addrbook from config</b> 
-   
-      ```shell
-        # Make sure we are inside the $HOME folder
-        cd $HOME
-      
-        rm -rf .stchaind/data/*.db .stchaind/data/*.wal
-        rm .stchaind/config/addrbook.json .stchaind/config/write-*
-      ```
-
-      ```shell
-        .
-        ├── ...
-        ├── stchaincli               <-- use the downloaded `stchaincli` file to replace the old one
-        ├── .stchaind
-        │   ├── config               <-- remove all files starting with `write-` under `config` folder
-        │   │   ├── addrbook.json    <-- remove this `address.json` file
-        │   │   ├── app.toml
-        │   │   ├── config.toml
-        │   │   ├── genesis.json     <-- use the downloaded `genesis.json` file to replace the old one
-        │   │   ├── node_key.json
-        │   │   └── priv_validator_key.json
-        │   └── data                 <-- remove all sub-folders under `data` folder               
-        │       └── priv_validator_state.json    <-- reset this file as mentioned above       
-        ├── stchaind                 <-- use the downloaded `stchaind` file to replace the old one
-        ├── ...
-      ```
-
-   #
-
-5. Start the Stratos-chain full-node
-
-   ####
-
-   There are three ways to run your Stratos-chain full-node. Please choose ONE of them to start the node.
-
-    - <b>Using `stchaind start` command</b>
-
-        ```shell
-        # Make sure we are inside the home directory
-        cd $HOME
-    
-        # run your node
-        ./stchaind start
-        ```
-
-    - <b>Running node in background</b>
-
-        ```shell
-        # Make sure we are inside the home directory
-        cd $HOME
-    
-        # run your node in backend
-        ./stchaind start 2>&1 >> chain.log & 
-        ```
-
-    - <b>Starting node with a service</b>
-
-      ####
-
-        ```shell
-        sudo systemctl daemon-reload
-        sudo systemctl enable stratos.service
-        sudo systemctl start stratos.service
-        ```
 </blockquote></details>
 
 <br>
