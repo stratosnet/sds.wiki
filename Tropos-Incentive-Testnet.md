@@ -26,7 +26,7 @@ In our <code>token economy whitepaper</code>, we have described that the mining 
     
     🏆 Meta node: 20% of total reward
     
-    🏆 Blockchain: 20% of total reward
+    🏆 Staking: 20% of total reward
 
 > For resource nodes, the reward will be issued to <code>the top 80% of traffic contributors at the end of each epoch.</code>
 >
@@ -38,15 +38,15 @@ On the incentive testnet, the distribution will be similar but with some adjustm
 
 First, there will be no meta node for public testing. Thus, rewards issued to meta nodes will be changed to a minimum number only for testing purposes.
 
-Second, the staking token for testnet is distributed for free, so it doesn’t reflect the contribution to the network in any sense, we cannot distribute the reward based on staking numbers. We will evenly distribute the reward to all the validators that participate in the voting.
+Second, the staking token for testnet is distributed for free, so it doesn’t reflect the contribution to the network in any sense, we cannot distribute the reward based on staking numbers.
 
 The allocation plan for the reward will also be changed accordingly as follows:
 
-    🏆 Resource node: 78% of total reward
+    🏆 Resource node: 100% of total reward
     
-    🏆 Meta node: 2% of total reward
+    🏆 Meta node: 0% of total reward
     
-    🏆 Blockchain: 20% of total reward
+    🏆 Staking: 0% of total reward
 
 At the end of the incentive testnet, we will calculate the total TROS issued and convert it to mainnet STOS based on the ratio of TROS to Total Incentive STOS, which is 1,000,000 tokens. For example, during the incentive testnet there is a total of 2,000,000 TROS issued; this will make the TROS: STOS converting rate be 2:1, which means that every 2 TROS will withdraw 1 STOS from the mainnet STOS pool.
 
