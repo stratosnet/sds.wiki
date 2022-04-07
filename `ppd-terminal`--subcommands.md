@@ -7,7 +7,7 @@ Show all the commands' description
 
 help                                                            show all the commands
 wallets                                                         acquire all wallet wallets' address
-newwallet <walletName> ->password                      create new wallet, input password in prompt
+newwallet                                                       create new wallet, input password in prompt
 login <walletAddress> ->password                                unlock and log in wallet, input password in prompt
 registerpeer                                                    register peer to index node
 rp                                                              register peer to index node
@@ -31,6 +31,8 @@ ver                                                             version
 monitor                                                         show monitor
 stopmonitor                                                     stop monitor
 config  <key> <value>                                           set config key value
+getoz <walletAddress> ->password                                get current ozone balance
+status                                                          get current resource node status
 ```
 
 ## `config`
@@ -43,7 +45,7 @@ config <key> <value>
 Example:
 
 ```shell
->config WalletPassword "stratos"
+config WalletPassword "stratos"
 ```
 
 ## `rp` or `registerpeer`
@@ -52,7 +54,7 @@ Register a PP node to a SP(meta, or indexing) node
 Example:
 
 ```shell
->rp
+rp
 ```
 
 ## `activate`
@@ -70,7 +72,7 @@ activate <amount> <fee> <gas>
 Example:
 
 ```shell
->activate 1000000000 10000 1000000
+activate 1000000000 10000 1000000
 ```
 
 ## `startmining`
@@ -78,7 +80,7 @@ Start the resource node as a daemon in background without interactivity
 
 Example:
 ```shell
->startmining
+startmining
 ```
 
 ## `prepay`
@@ -94,7 +96,7 @@ prepay <purchaseAmount> <feeAmount> <gasAmount>
 Example:
 
 ```shell
->prepay 10000000000 10000 1000000
+prepay 10000000000 10000 1000000
 ```
 
 ## `put`
@@ -107,7 +109,7 @@ put FILE_PATH
 Example:
 
 ```shell
->put example/relayd2.yaml
+put example/relayd2.yaml
 ```
 
 
@@ -136,7 +138,7 @@ putstream FILE_PATH
 Example:
 
 ```shell
->putstream example_01.mp4
+putstream example_01.mp4
 ```
 
 ## `list`
@@ -150,7 +152,7 @@ list
 Example:
 
 ```shell
->list
+list
 ```
 
 ## `list FILE_NAME`
@@ -163,7 +165,7 @@ list FILE_NAME
 Example:
 
 ```shell
->list relayd2.yaml
+list relayd2.yaml
 ```
 
 
@@ -198,7 +200,7 @@ get sdm://WALLET_ADDRESS/FILE_HASH
 Example:
 
 ```shell
->get sdm://st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg/v05ahm54tomvrfp7ip9fn8tmvolj4glbvqg54l7o
+get sdm://st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg/v05ahm54tomvrfp7ip9fn8tmvolj4glbvqg54l7o
 ```
 
 ## `delete`
@@ -211,7 +213,7 @@ delete FILE_HASH
 Example:
 
 ```shell
->delete v05ahm51p91bf998i01k7o6u972t17uurhtnr2u8
+delete v05ahm51p91bf998i01k7o6u972t17uurhtnr2u8
 ```
 
 ## `sharefile`
@@ -227,7 +229,7 @@ sharefile FILE_HASH EXPIRY_TIME PRIVATE
 Example:
 
 ```shell
->sharefile v05ahm56kp204b14vjhqsvpl4vgub0d9e844dia0 0 0
+sharefile v05ahm56kp204b14vjhqsvpl4vgub0d9e844dia0 0 0
 ```
 
 ## `allshare`
@@ -236,7 +238,7 @@ List All Shared Files
 Example:
 
 ```shell
->allshare
+allshare
 ```
 
 ## `getsharefile`
@@ -252,7 +254,7 @@ getsharefile SHARE_LINK PASSWORD
 Example:
 
 ```shell
->getsharefile 2bQvnK_e649fa6300920e58
+getsharefile 2bQvnK_e649fa6300920e58
 ```
 
 ## `cancelshare`
@@ -266,12 +268,16 @@ cancelshare SHARE_ID
 Example:
 
 ```shell
->cancelshare e649fa6300920e58
+cancelshare e649fa6300920e58
 ```
 
 
 ## `monitor`
 View resource utilization
+
+```shell
+monitor
+```
 
 Example:
 
@@ -296,10 +302,8 @@ Example:
 ## `stopmonitor`
 Hide the resource utilization monitor
 
-Example:
-
 ```shell
->stopmonitor
+stopmonitor
 ```
 
 ## `updateStake`
@@ -318,7 +322,14 @@ Example:
 
 ```shell
 >updateStake 1000000000 10000 1000000 1
-
+Request Accepted
+>[INFO]2022/04/07 17:04:07 update_stake.go:24: Sending update stake message to SP! stsds1np4d8re98lpgrcdqcas8yt85gl3rvj268leg6v
+[INFO]2022/04/07 17:04:07 update_stake.go:37: get RspUpdateStakePP RES_SUCCESS 
+[INFO]2022/04/07 17:04:07 rest.go:266: {"height":"0","txhash":"D2AAD7F807FEAC5EC33FEA9862E09E9BEED336C44C77E0E7B04F2264F0763A33","raw_log":"[]"}
+[INFO]2022/04/07 17:04:07 update_stake.go:51: The UpdateStake transaction was broadcast
+[INFO]2022/04/07 17:04:09 peer_list.go:186: #pp_in_list:[0], #pp_connected:[0]
+[INFO]2022/04/07 17:04:13 update_stake.go:62: get RspUpdatedStakePP, StakeBalance: 3000000000, NodeTier: 1, Weight_Score: 5000
+[INFO]2022/04/07 17:04:14 peer_list.go:186: #pp_in_list:[0], #pp_connected:[0]
 ```
 The above command will increase 1000000000ustos to stake, use 10000ustos for tx fee and 1000000ustos for tx gas.
 
@@ -326,10 +337,16 @@ The above command will increase 1000000000ustos to stake, use 10000ustos for tx 
 ## `wallets`
 acquire all wallets' addresses
 
+```shell
+wallets
+```
+
 Example:
 
 ```shell
 >wallets
+
+[INFO]2022/04/07 17:11:39 account.go:109: st1ukwal2gq49kvr8vesnc0c9y6njhqjqcycgynaq
 ```
 
 ## `ver`
@@ -363,7 +380,7 @@ newwallet <walletName>
 Example:
 
 ```shell
->newwallet myWallet
+newwallet myWallet
 ```
 
 ## `login`
@@ -376,5 +393,42 @@ login <wallet-address>
 Example:
 
 ```shell
->login st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg
+>login st1ukwal2gq49kvr8vesnc0c9y6njhqjqcycgynaq
+password: 
+[INFO]2022/04/07 17:01:08 account.go:125: st1ukwal2gq49kvr8vesnc0c9y6njhqjqcycgynaq.json
+[INFO]2022/04/07 17:01:08 account.go:90: unlock wallet successfully  st1ukwal2gq49kvr8vesnc0c9y6njhqjqcycgynaq
+[INFO]2022/04/07 17:01:08 setting.go:260: finished changing configuration file  WalletAddress:  st1ukwal2gq49kvr8vesnc0c9y6njhqjqcycgynaq
+```
+
+## `getoz`
+Query ozone balance of a node's wallet
+
+```shell
+getoz <walletAddress>
+```
+
+Example:
+
+```shell
+>getoz st1ukwal2gq49kvr8vesnc0c9y6njhqjqcycgynaq
+Enter password: 
+[INFO]2022/04/07 16:59:37 terminal.go:86: find file: /home/hong/stratos/tropos/qb1094/devsds/sds/rsnode/accounts/st1ukwal2gq49kvr8vesnc0c9y6njhqjqcycgynaq.json
+[INFO]2022/04/07 16:59:37 get_wallet_oz.go:16: Querying current ozone balance of the wallet: st1ukwal2gq49kvr8vesnc0c9y6njhqjqcycgynaq
+Request Accepted
+>[INFO]2022/04/07 16:59:37 get_wallet_oz.go:27: get GetWalletOz RSP, the current ozone balance of st1ukwal2gq49kvr8vesnc0c9y6njhqjqcycgynaq = 8500528541226
+```
+
+## `status`
+Query the current status of a resource node
+
+```shell
+status
+```
+
+Example:
+```shell
+>status
+Request Accepted
+>[INFO]2022/04/07 17:00:08 get_pp_status.go:70: *** current node status ***
+Activation: Active | Mining: ONLINE | Initial tier: 1 | Ongoing tier: 1 | Weight score: 5000
 ```
