@@ -271,9 +271,9 @@ This process depends on your operating system.
           make build
           ```
           <br>
-      
+
         - <b>Installing the binary executable</b>
-      
+
           The binary can be installed to the default $GOPATH/bin folder by running:
 
           ```shell
@@ -1025,7 +1025,7 @@ This process depends on your operating system.
     ```shell
     git clone https://github.com/stratosnet/sds.git
     cd sds
-    git checkout v0.6.0
+    git checkout v0.6.2
     make build
     ```
   Then you will find the binary executable `ppd` under the folder `target`
@@ -1369,12 +1369,12 @@ This process depends on your operating system.
       # start the resource node
       ppd start
       ```
-      
+
       There are two cases when using `ppd start` to start a resource node:
       > First starting: if you did not `register` and `activate` your resource node yet, please follow the next `Start mining` section to `register` and `activate` your resource node first and then `startmining`
-      > 
-      > Re-starting: if you already `register` and `activate` your resource node before, just skip the next `Start mining` section. `ppd start` will use the current registered configurations to `startmining` automatically. 
-  
+      >
+      > Re-starting: if you already `register` and `activate` your resource node before, just skip the next `Start mining` section. `ppd start` will use the current registered configurations to `startmining` automatically.
+
   ##
 
   </details>
@@ -1403,7 +1403,7 @@ This process depends on your operating system.
   > 💡 `ppd terminal` needs to be executed in A NEW COMMAND-LINE TERMINAL(let call as `ppd terminal` command-line terminal).
   >
   > All `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) should be executed in this new command-line terminal.
-  
+
   Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) to communicate with the resource node, which should be executed in the new command-line terminal.
 
   ####
@@ -1455,9 +1455,9 @@ This process depends on your operating system.
 <details>
     <summary><b>Use other <code>ppd terminal</code> subcommands to operate this resource node</b></summary>
 
-  ####
+####
 
-  Here we introduce a few of these `ppd terminal` subcommands in brief that you can try in the `ppd terminal` command-line terminal.
+Here we introduce a few of these `ppd terminal` subcommands in brief that you can try in the `ppd terminal` command-line terminal.
 
 ###
 
@@ -1679,6 +1679,15 @@ This process depends on your operating system.
     ```
 ###
 
+- <b>Query the current status of a resource node</b>
+
+  ####
+
+    ```shell
+    status
+    ```
+###
+
 </details>
 
 <details>
@@ -1718,7 +1727,7 @@ You can input the following APIs in an explorer directly. We list some of them h
         https://rest-tropos.thestratos.org/register/staking/owner/<owner wallet address>
         ```    
       ###
-  
+
     - <b>Get info of a registered resource node</b>
 
       ####
@@ -1727,7 +1736,7 @@ You can input the following APIs in an explorer directly. We list some of them h
         https://rest-tropos.thestratos.org/register/resource-nodes/?network=<resource node network address>
         ```    
       ###
-  
+
     - <b>Get info of a registered meta node</b>
 
       ####
