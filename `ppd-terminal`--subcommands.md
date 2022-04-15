@@ -222,7 +222,7 @@ Share(public) an uploaded file
 ```shell
 sharefile FILE_HASH EXPIRY_TIME PRIVATE
 ```
-> `EXPIRY_TIME` is the period(in seconds) where the file share expires. Put `0` for unlimited time.
+> `EXPIRY_TIME` is the time period(in seconds) where the file share expires. Put `0` for unlimited time.
 >
 > `PRIVATE` is whether the file share should be protected by a password. Put `0` for no password, and `1` for a password.
 
