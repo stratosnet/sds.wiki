@@ -1025,7 +1025,7 @@ This process depends on your operating system.
     ```shell
     git clone https://github.com/stratosnet/sds.git
     cd sds
-    git checkout v0.6.2
+    git checkout v0.6.0
     make build
     ```
   Then you will find the binary executable `ppd` under the folder `target`
