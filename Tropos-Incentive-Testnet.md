@@ -1285,7 +1285,7 @@ This process depends on your operating system.
             make sure or change the SDS version section in the `configs/config.yaml` file as the following.
 
             ```shell
-            Version: 7
+            Version:
               AppVer: 7
               MinAppVer: 7
               Show: v0.7.0
