@@ -1311,7 +1311,7 @@ This process depends on your operating system.
             SPList:
             - P2PAddress: ""
               P2PPublicKey: ""
-              NetworkAddress: 13.58.35.167:8888
+              NetworkAddress: 18.223.175.117:8888
             ```
         <br>
 
