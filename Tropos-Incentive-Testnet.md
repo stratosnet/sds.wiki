@@ -1025,7 +1025,7 @@ This process depends on your operating system.
     ```shell
     git clone https://github.com/stratosnet/sds.git
     cd sds
-    git checkout v0.6.0
+    git checkout v0.7.0
     make build
     ```
   Then you will find the binary executable `ppd` under the folder `target`
@@ -1068,268 +1068,280 @@ This process depends on your operating system.
 
   ###
 
-- <b>Configuring SDS resource node</b>
+  - <b>Configuring SDS resource node</b>
 
-  ####
+    ####
 
-  Next, you need to generate the configuration file and its accounts of this resource node. The command `ppd config` will help you to generate necessary configurations.
-  ####
+    Next, you need to generate the configuration file and its accounts of this resource node. The command `ppd config` will help you to generate necessary configurations.
+    ####
 
-    - <b>Generate/Recover local wallet</b>
-      ###
+      - <b>Generate/Recover local wallet</b>
+        ###
 
-      The `ppd config` command consists of several flags or subcommand. Let take a look at its general definition using `ppd config -h`.
+        The `ppd config` command consists of several flags or subcommand. Let take a look at its general definition using `ppd config -h`.
 
-      ```shell
-      ppd config -h
+        ```shell
+        ppd config -h
       
-      create default configuration file
+        create default configuration file
     
-      Usage:
-        ppd config [flags]
-        ppd config [command]
+        Usage:
+          ppd config [flags]
+          ppd config [command]
     
-      Available Commands:
-        accounts    create accounts for the node
+        Available Commands:
+          accounts    create accounts for the node
     
-      Flags:
-        -p, --create-p2p-key   create p2p key with config file, need interactive input
-        -w, --create-wallet    create wallet with config file, need interactive input
-        -h, --help             help for config
+        Flags:
+          -p, --create-p2p-key   create p2p key with config file, need interactive input
+          -w, --create-wallet    create wallet with config file, need interactive input
+          -h, --help             help for config
     
-      Global Flags:
-        -c, --config string   configuration file path  (default "./configs/config.yaml")
-        -r, --home string     path for the node (default "<root directory of your resource node>")
+        Global Flags:
+          -c, --config string   configuration file path  (default "./configs/config.yaml")
+          -r, --home string     path for the node (default "<root directory of your resource node>")
 
-      Use "ppd config [command] --help" for more information about a command.
-      ```
+        Use "ppd config [command] --help" for more information about a command.
+        ```
 
-      If you already have an existing wallet account, you can use the same one here by entering its mnemonic phrase.
-      Otherwise, you can generate a new wallet account.
+        If you already have an existing wallet account, you can use the same one here by entering its mnemonic phrase.
+        Otherwise, you can generate a new wallet account.
 
-      There are two ways to get the configuration file and its accounts of this resource node.
+        There are two ways to get the configuration file and its accounts of this resource node.
 
-      ###
+        ###
 
-        - Option 1: Using <b><code>ppd config -w -p</code></b> command
-          > 💡 This command provides an interactive way to communicate with SDS and makes it possible to create the same wallet account for multiple resource nodes.
-          >
-          > When asking `input bip39 mnemonic`,
-          >
-          >> Inputting your mnemonic -> recovering an existing wallet account;
-          >>
-          >> keeping it blank -> generating a new wallet account
-          >
-          > Please refer to the following examples
+          - Option 1: Using <b><code>ppd config -w -p</code></b> command
+            >   💡 This command provides an interactive way to communicate with SDS and makes it possible to create the same wallet account for multiple resource nodes.
+            >
+            >   When asking `input bip39 mnemonic`,
+            >
+            >>   Input your mnemonic -> recovering an existing wallet account;
+            >>
+            >>   keep it blank -> generating a new wallet account
+          
+            Please refer to the following examples
 
-          ```shell
-          # Make sure we are inside the root directory of the resource node
-          cd rsnode
+            ```shell
+            # Make sure we are inside the root directory of the resource node
+            cd rsnode
       
-          # to create config with interactive key creation
-          ppd config -w -p
-          ```
+            # to create config with interactive key creation
+            ppd config -w -p
+            ```
 
             <details>
                 <summary><b>Example(recovering an existing wallet account)</b></summary>
 
-          ####    
-          You will get the same wallet account as your existing one
+            ####    
+            You will get the same wallet account as your existing one
 
-          ```shell
-          # Make sure we are inside the root directory of the resource node
-          cd rsnode
+            ```shell
+            # Make sure we are inside the root directory of the resource node
+            cd rsnode
           
-          ppd config -w -p
+            ppd config -w -p
 
-          [INFO]2022/02/22 11:25:19 setting.go:125: The config at location /home/hong/stratos/sds0113/sds/rsnode2/configs/config.yaml does not exist
-          generating default config file
-          [INFO]2022/02/22 11:25:19 node.go:67: No P2P key specified in config. Attempting to create one...
-          Enter password:               # enter your P2P key password
-          Enter password again:
-          [INFO]2022/02/22 11:25:21 setting.go:251: finished changing configuration file  P2PAddress:  stsdsp2p1arpvg0wthng0yty06ay0uup3vw7k3upm586few
-          No wallet key specified in config. Attempting to create one...
-          Enter wallet nickname: wallet1            # enter your wallet nickname
-          Enter password:                           # enter your wallet key password
-          Enter password again:
+            [INFO]2022/02/22 11:25:19 setting.go:125: The config at location /home/hong/stratos/sds0113/sds/rsnode2/configs/config.yaml does not exist
+            generating default config file
+            [INFO]2022/02/22 11:25:19 node.go:67: No P2P key specified in config. Attempting to create one...
+            Enter password:               # enter your P2P key password
+            Enter password again:
+            [INFO]2022/02/22 11:25:21 setting.go:251: finished changing configuration file  P2PAddress:  stsdsp2p1arpvg0wthng0yty06ay0uup3vw7k3upm586few
+            No wallet key specified in config. Attempting to create one...
+            Enter wallet nickname: wallet1            # enter your wallet nickname
+            Enter password:                           # enter your wallet key password
+            Enter password again:
           
-          # Inputting the mnemonic phrase here will recovering an existing wallet account(mnemonic will not show on the screen). 
-          input bip39 mnemonic (leave blank to generate a new one)   # It is better to use copy and paste for inputting. 
-          input hd-path for the account, default: "m/44'/606'/0'/0/0" :      # Make sure to use the default hd-path
-          [INFO] 2022/02/22 11:25:34 setting.go:251: finished changing configuration file  WalletAddress:  st10t5chdnhx6myggwwhfq7q39hnjhzapau9yy6tv
-          save wallet password to config file: Y(es)/N(o): Y        # please input Y or Yes
-          save the mnemonic phase properly for future recover:
-          =======================================================================  
-          climb work able lock find blind fire cement exotic outdoor eyebrow panther repeat veteran prosper speak identify wolf mind decorate genre arctic bean gauge
-          =======================================================================
-          ```
+            # Inputting the mnemonic phrase here will recovering an existing wallet account(mnemonic will not show on the screen). 
+            input bip39 mnemonic (leave blank to generate a new one)   # It is better to use copy and paste for inputting. 
+            input hd-path for the account, default: "m/44'/606'/0'/0/0" :      # Make sure to use the default hd-path
+            [INFO] 2022/02/22 11:25:34 setting.go:251: finished changing configuration file  WalletAddress:  st10t5chdnhx6myggwwhfq7q39hnjhzapau9yy6tv
+            save wallet password to config file: Y(es)/N(o): Y        # please input Y or Yes
+            save the mnemonic phase properly for future recover:
+            =======================================================================  
+            climb work able lock find blind fire cement exotic outdoor eyebrow panther repeat veteran prosper speak identify wolf mind decorate genre arctic bean gauge
+            =======================================================================
+            ```
 
-          </details>
+            </details>
 
-          <details>
-                <summary><b>Example(creating a new wallet account)</b></summary>
+            <details>
+                  <summary><b>Example(creating a new wallet account)</b></summary>
 
-          ####
-          You will get a new wallet account
+            ####
+            You will get a new wallet account
 
-          ```shell
-          # Make sure we are inside the root directory of the resource node
-          cd rsnode
+            ```shell
+            # Make sure we are inside the root directory of the resource node
+            cd rsnode
           
-          ppd config -w -p
-          [INFO]2022/02/14 10:19:09 setting.go:122: The config at location ./configs/config.yaml does not exist
-          generating default config file
-          [INFO]2022/02/14 10:19:09 node.go:67: No P2P key specified in config. Attempting to create one...
-          Enter password:                           # enter your P2P key password
-          Enter password again:
-          [INFO]2022/02/14 10:19:29 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p1k70qsfx70s2vkyn737hu3yj50ghrn5yz53dzwx
-          No wallet key specified in config. Attempting to create one...
-          Enter wallet nickname: wallet2            # enter your wallet nickname
-          Enter password:                           # enter your wallet key password
-          Enter password again:
+            ppd config -w -p
+            [INFO]2022/02/14 10:19:09 setting.go:122: The config at location ./configs/config.yaml does not exist
+            generating default config file
+            [INFO]2022/02/14 10:19:09 node.go:67: No P2P key specified in config. Attempting to create one...
+            Enter password:                           # enter your P2P key password
+            Enter password again:
+            [INFO]2022/02/14 10:19:29 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p1k70qsfx70s2vkyn737hu3yj50ghrn5yz53dzwx
+            No wallet key specified in config. Attempting to create one...
+            Enter wallet nickname: wallet2            # enter your wallet nickname
+            Enter password:                           # enter your wallet key password
+            Enter password again:
        
-          # Leaving the following blank will generate a new wallet account automatically.
-          input bip39 mnemonic (leave blank to generate a new one)  
-          generated mnemonic is :  
-          =======================================================================  
-          interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
-          =======================================================================
+            # Leaving the following blank will generate a new wallet account automatically.
+            input bip39 mnemonic (leave blank to generate a new one)  
+            generated mnemonic is :  
+            =======================================================================  
+            interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
+            =======================================================================
 
-          input hd-path for the account, default: "m/44'/606'/0'/0/0" :           # Make sure to use the default hd-path
-          [INFO]2022/02/14 10:19:48 setting.go:245: finished changing configuration file  WalletAddress:  st1cmu0e9qlypg6j2ck8v5gfty6sxj2jszz84h8gf
-          save wallet password to config file: Y(es)/N(o): Y                      # please input Y or Yes
-          save the mnemonic phase properly for future recover:
-          =======================================================================  
-          interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
-          =======================================================================
-          ```
+            input hd-path for the account, default: "m/44'/606'/0'/0/0" :           # Make sure to use the default hd-path
+            [INFO]2022/02/14 10:19:48 setting.go:245: finished changing configuration file  WalletAddress:  st1cmu0e9qlypg6j2ck8v5gfty6sxj2jszz84h8gf
+            save wallet password to config file: Y(es)/N(o): Y                      # please input Y or Yes
+            save the mnemonic phase properly for future recover:
+            =======================================================================  
+            interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
+            =======================================================================
+            ```
 
-          </details>
+            </details>
 
-          ###
+            ###
 
-        - Option 2: Using <b>`ppd config`</b> and <b>`ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s`</b> commands
+          - Option 2: Using <b>`ppd config`</b> and <b>`ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s`</b> commands
 
-          `ppd config`: generating a default config file
+            `ppd config`: generating a default config file
 
-          `ppd config accounts  -n <Wallet-Name> -p <Wallet-Password> -s`: adding wallet-name and password to the resource node, then save to configurations to`./configs/config.yaml`
+            `ppd config accounts  -n <Wallet-Name> -p <Wallet-Password> -s`: adding wallet-name and password to the resource node, then save to configurations to`./configs/config.yaml`
 
-          ```shell
-          # Make sure we are inside the root directory of the resource node
-          cd rsnode
+            ```shell
+            # Make sure we are inside the root directory of the resource node
+            cd rsnode
       
-          # to create config without interactive key creation
-          ppd config
+            # to create config without interactive key creation
+            ppd config
           
-          # to create wallet key and p2p key
-          ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s
-          ```
+            # to create wallet key and p2p key
+            ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s
+            ```
 
             <details>
                 <summary><b>Example</b></summary>
 
-          ```shell
-          ppd config
-          [INFO]2022/02/14 12:27:36 setting.go:122: The config at location ./configs/config.yaml does not exist
-          generating default config file
+            ```shell
+            ppd config
+            [INFO]2022/02/14 12:27:36 setting.go:122: The config at location ./configs/config.yaml does not exist
+            generating default config file
 
-          ppd config accounts  -n wallet2 -p 123 -s
-          generating new p2p key
-          [INFO]2022/02/14 12:38:17 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p10kxlukmq8a50erv8f5s3mfx8endrrnnseeljlq
-          generated mnemonic is :  
-          =======================================================================  
-          climb work able lock find blind fire cement exotic outdoor eyebrow panther repeat veteran prosper speak identify wolf mind decorate genre arctic bean gauge
-          =======================================================================
-          ```
+            ppd config accounts  -n wallet2 -p 123 -s
+            generating new p2p key
+            [INFO]2022/02/14 12:38:17 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p10kxlukmq8a50erv8f5s3mfx8endrrnnseeljlq
+            generated mnemonic is :  
+            =======================================================================  
+            climb work able lock find blind fire cement exotic outdoor eyebrow panther repeat veteran prosper speak identify wolf mind decorate genre arctic bean gauge
+            =======================================================================
+            ```
 
-          </details>
+            </details>
 
-      ###
+        ###
 
-    - <b>Directory structure</b>
+      - <b>Directory structure</b>
 
-      ####
+        ####
 
-      After the above command executed successfully, Your `rsnode` folder should include directories and files similar to the following.
-
-        ```shell
-        .
-        ├── accounts
-        │   ├── st1zqs0dgctktdpr2rt4t2qt72lgxvxweufa42m9f.json
-        │   └── stsdsp2p1luy4zsjgr02ee9y50mzaddhd7vwh8jglwxj6k7.json
-        ├── configs
-        │   └── config.yaml
-        └── tmp
-            └── logs
-                └── stdout.log
-        ```
-
-      > `accounts` folder keeps important account info, including the `Wallet Address`(starting with `st1`) and `P2P Address`(starting with `stsdsp2p1`) of your SDS resource node.
-      >
-      > `configs` folder includes all configurations for this SDS resource node. User may need to modify `configs/config.yaml` file to adapt to specific requirements for the Tropos Incentive Testnet
-      >
-      > `tmp` folder is hols the logs and outputs.
-
-    <br>
-
-    - <b>Configuration Modification</b>
-
-      ####
-
-      You will need to edit a few lines in `configs/config.yaml` to specify the blockchain you want to connect to.
-
-        - <b>Connect to the Stratos-chain testnet</b>
-
-          ####
-
-          Please make the following changes:
+        After the above command executed successfully, Your `rsnode` folder should include directories and files similar to the following.
 
           ```shell
-          StratosChainUrl: https://rest-tropos.thestratos.org:443
+          .
+          ├── accounts
+          │   ├── st1zqs0dgctktdpr2rt4t2qt72lgxvxweufa42m9f.json
+          │   └── stsdsp2p1luy4zsjgr02ee9y50mzaddhd7vwh8jglwxj6k7.json
+          ├── configs
+          │   └── config.yaml
+          └── tmp
+              └── logs
+                  └── stdout.log
           ```
-          > 💡 <b>You can also configure it to the rest server of your own Stratos-chain full-node. Please refer to [rest-server](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1)#rest-server) document for more details</b>.
 
-          <br>
+        >   `accounts` folder keeps important account info, including the `Wallet Address`(starting with `st1`) and `P2P Address`(starting with `stsdsp2p1`) of your SDS resource node.
+        >
+        >   `configs` folder includes all configurations for this SDS resource node. User may need to modify `configs/config.yaml` file to adapt to specific requirements for the Tropos Incentive Testnet
+        >
+        >   `tmp` folder is hols the logs and outputs.
 
-        - <b>Designate the indexing node list</b>
-
-          ####
-
-          ```shell
-          SPList:
-          - P2PAddress: ""
-            P2PPublicKey: ""
-            NetworkAddress: 13.58.35.167:8888
-          ```
       <br>
 
-        - <b>Change the value of `ChainId`</b>
+      - <b>Configuration Modification</b>
 
+        ####
+
+        You will need to edit a few lines in the file `configs/config.yaml` to specify the blockchain you want to connect to. Please make the following changes:
           ####
-
-          The value of `ChainId` is visible on [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
-          Currently, for the Tropos Incentive Testnet, set `ChainId` as:
-
-          ```shell
-           ChainId: tropos-3
-          ```
-          <br>
-
-        - <b>Set the value of `NetworkAddress`</b>
-
-          ####
-
-          Finally, make sure to set the `NetworkAddress` to your public IP address and port.
-          If your resource node is behind a router, you probably need to configure port forwarding on the router, like
+  
+          - <b>Make sure/Change the SDS version</b>
+            
+            ####
+            make sure or change the SDS version section in the `configs/config.yaml` file as the following.
 
             ```shell
-            # if your node is behind a router, you probably need to configure port forwarding on the router
-            Port: 18081
-            NetworkAddress: <your node external ip> 
+            Version: 7
+              AppVer: 7
+              MinAppVer: 7
+              Show: v0.7.0
             ```
-          > 💡 It is not the SPList's indexing node NetworkAddress
+            <br>
 
-  ##
+          - <b>Connect to the Stratos-chain testnet</b>
+
+            ####
+
+            ```shell
+            StratosChainUrl: https://rest-tropos.thestratos.org:443
+            ```
+            > 💡 You can also configure it to the rest server of your own Stratos-chain full-node. Please refer to [rest-server](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1)#rest-server) document for more details.
+
+            <br>
+         
+          - <b>Designate the indexing node list</b>
+
+            ####
+
+            ```shell
+            SPList:
+            - P2PAddress: ""
+              P2PPublicKey: ""
+              NetworkAddress: 13.58.35.167:8888
+            ```
+        <br>
+
+          - <b>Change the value of `ChainId`</b>
+
+            ####
+
+            The value of `ChainId` is visible on [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
+            Currently, for the Tropos Incentive Testnet, set `ChainId` as:
+
+            ```shell
+             ChainId: tropos-3
+            ```
+            <br>
+
+          - <b>Set the value of `NetworkAddress`</b>
+
+            ####
+
+            Finally, make sure to set the `NetworkAddress` to your public IP address and port.
+            If your resource node is behind a router, you probably need to configure port forwarding on the router, like
+
+              ```shell
+              # if your node is behind a router, you probably need to configure port forwarding on the router
+              Port: 18081
+              NetworkAddress: <your node external ip> 
+              ```
+            > 💡 It is not the SPList's indexing node NetworkAddress
+
+    ##
 
 </details>
 
@@ -1369,12 +1381,6 @@ This process depends on your operating system.
       # start the resource node
       ppd start
       ```
-
-      There are two cases when using `ppd start` to start a resource node:
-      > First starting: if you did not `register` and `activate` your resource node yet, please follow the next `Start mining` section to `register` and `activate` your resource node first and then `startmining`
-      >
-      > Re-starting: if you already `register` and `activate` your resource node before, just skip the next `Start mining` section. `ppd start` will use the current registered configurations to `startmining` automatically.
-
   ##
 
   </details>
@@ -1390,21 +1396,21 @@ This process depends on your operating system.
   ####
 
   In order to interact with the resource node, you need to open A NEW COMMAND-LINE TERMINAL, and enter the root directory of the same resource node.
-  Then, use `ppd terminal` command to start the interaction.
+  Then, use `ppd terminal` commands to start the interaction with resource node.
 
   ```shell
   # Open a new command-line terminal
-  # Make sure we are inside the root directory of the resource node
+  # Make sure we are inside the root directory of the same resource node
   cd rsnode
   # Interact with resource node through a set of "ppd terminal" subcommands
   ppd terminal
   ```
 
-  > 💡 `ppd terminal` needs to be executed in A NEW COMMAND-LINE TERMINAL(let call as `ppd terminal` command-line terminal).
+  > 💡 `ppd terminal` needs to be executed in A NEW COMMAND-LINE TERMINAL(called as `ppd terminal` terminal).
   >
-  > All `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) should be executed in this new command-line terminal.
+  > All `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) should be executed in this `ppd terminal` terminal.
 
-  Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) to communicate with the resource node, which should be executed in the new command-line terminal.
+  Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) to communicate with the resource node in the `ppd terminal` terminal.
 
   ####
 
@@ -1436,16 +1442,10 @@ This process depends on your operating system.
 
   Example:
     ```shell
-    activate 1000000000 10000 1000000
+    activate 10000000000 10000 1000000
     ```
 
-- <b>Starting to mine</b>
-
-  Use this subcommand to start mining. The resource node will start acting as an active resource node, receiving tasks from meta nodes and gaining mining rewards.
-    ```shell
-    startmining
-    ```
-  You can exit the `ppd terminal` command-line terminal by typing `exit` and leave the `ppd start` terminal to run the node in background.
+  Resource node will start to receive tasks from meta nodes and thus gain mining rewards automatically after it has been activated successfully.
 
 ##
 
@@ -1453,12 +1453,45 @@ This process depends on your operating system.
 
 
 <details>
-    <summary><b>Use other <code>ppd terminal</code> subcommands to operate this resource node</b></summary>
+    <summary><b>Use other <code>ppd terminal</code> subcommands to operate resource node</b></summary>
 
 ####
 
-Here we introduce a few of these `ppd terminal` subcommands in brief that you can try in the `ppd terminal` command-line terminal.
+Here we introduce a set of these `ppd terminal` subcommands in brief that you can try in the `ppd terminal` terminal.
+Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) for more details.
 
+###
+
+- <b>Check the current status of a resource node</b>
+
+  ####
+
+    ```shell
+    status
+    ```
+###
+
+- <b>Update stake of an active resource node</b>
+
+  ####
+
+    ```shell
+    updateStake <stakeDelta> <fee> <gas> <isIncrStake> 
+    ```
+    > `stakeDelta` is the absolute amount of difference between the original and the updated stake. It should be a positive integer, in the unit of `ustos`.
+    >
+    > `isIncrStake` is a flag with `0` for decreasing the original stake and `1` for increasing the original stake.
+    >
+    > The other two parameters are the same as above.
+    > 
+    > When a resource node is suspended, use this command to update its state and re-start mining by increasing its stake.
+
+  Example:
+    ```shell
+    updateStake 1000000000 10000 1000000 1
+    ```
+  The above command will increase 1000000000 ustos to stake, use 10000 ustos for tx fee and 1000000 ustos for tx gas.
+  
 ###
 
 - <b>Purchase `ozone`</b>
@@ -1477,9 +1510,16 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 
 ###
 
+- <b>Query ozone balance of a node's wallet</b>
+
+  ####
+
+    ```shell
+    getoz <walletAddress>
+    ```
+###
 
 - <b>Create a new wallet, input password after prompt</b>
-  > 💡 execution of this command will rewrite the existing wallet configuration in `configs/config.yml` imported with `ppd config -w -p` command.
   ###
 
     ```shell
@@ -1522,7 +1562,7 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
     ```
 
   ###
-  Then, back to the `ppd terminal` command-line terminal, use `putstream` command to upload a media file
+  Then, back to the `ppd terminal` terminal, use `putstream` command to upload a media file
 
     ```shell
     putstream FILE_PATH
@@ -1533,6 +1573,8 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
 ###
 
 - <b>List all uploaded files</b>
+
+  `list` or `ls`    
 
   ####
 
@@ -1598,9 +1640,11 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
     sharefile FILE_HASH EXPIRY_TIME PRIVATE
     ```
 
-  > `EXPIRY_TIME` is the unix timestamp where the file share expires. Put `0` for unlimited time.
+  > `EXPIRY_TIME` is the time period(in seconds) when the file share expires. Put `0` for unlimited time.
   >
   > `PRIVATE` is whether the file share should be protected by a password. Put `0` for no password, and `1` for a password.
+  >
+  > After this command has been executed successfully, SDS will provide a password to this shared file, like ` SharePassword 3gxw`. Please keep this password for future use.
 
 ####
 
@@ -1647,44 +1691,6 @@ Here we introduce a few of these `ppd terminal` subcommands in brief that you ca
     
     # hide the resource utilization monitor
     stopmonitor
-    ```
-###
-
-- <b>Update stake of active resource node</b>
-
-  ####
-
-    ```shell
-    updateStake <stakeDelta> <fee> <gas> <isIncrStake> 
-    ```
-  > `stakeDelta` is the absolute amount of difference between the original and the updated stake. It should be a positive integer, in the unit of `ustos`.
-  >
-  > `isIncrStake` is a flag with `0` for decreasing the original stake and `1` for increasing the original stake.
-  >
-  > The other two parameters are the same as above.
-
-  Example:
-    ```shell
-    updateStake 1000000000 10000 1000000 1
-    ```
-  The above command will increase 1000000000 ustos to stake, use 10000 ustos for tx fee and 1000000 ustos for tx gas.
-###
-
-- <b>Query ozone balance of a node's wallet</b>
-
-  ####
-
-    ```shell
-    getoz <walletAddress>
-    ```
-###
-
-- <b>Query the current status of a resource node</b>
-
-  ####
-
-    ```shell
-    status
     ```
 ###
 
@@ -1813,7 +1819,7 @@ You can input the following APIs in an explorer directly. We list some of them h
 <br>
 
 <details>
-    <summary><b><code>Stratos-chain</code> Command List</b></summary>
+    <summary><b><code>Stratos-chain</code> Commands</b></summary>
 
 <br>
 
@@ -1832,7 +1838,7 @@ You can input the following APIs in an explorer directly. We list some of them h
 <br>
 
 <details>
-    <summary><b><code>SDS</code> Command List</b></summary>
+    <summary><b><code>SDS</code> Commands</b></summary>
 
 
 <br>
