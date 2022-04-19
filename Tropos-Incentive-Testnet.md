@@ -1739,7 +1739,7 @@ You can input the following APIs in an explorer directly. We list some of them h
       ####
 
         ```shell
-        https://rest-tropos.thestratos.org/register/resource-nodes/?network=<resource node network address>
+        https://rest-tropos.thestratos.org/register/resource-nodes?network=<resource node network address>
         ```    
       ###
 
