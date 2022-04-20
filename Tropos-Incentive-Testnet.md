@@ -1061,6 +1061,7 @@ This process depends on your operating system.
 
     ```shell
     # create a new folder 
+    cd $HOME
     mkdir rsnode
     # Make sure we are inside the root directory of the resource node
     cd rsnode
