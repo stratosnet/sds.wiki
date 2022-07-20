@@ -208,18 +208,17 @@ This process depends on your operating system.
 
           ####
 
-          The following two binary executables `stchaincli` and `stchaind` have been built and ready to be downloaded directly.
+          The following binary `stchaind` has been built and ready to be downloaded directly.
 
           ```shell
             # Make sure we are inside the $HOME folder
             cd $HOME
-            wget https://github.com/stratosnet/stratos-chain/releases/download/v0.7.0/stchaincli
-            wget https://github.com/stratosnet/stratos-chain/releases/download/v0.7.0/stchaind
+            wget https://github.com/stratosnet/stratos-chain/releases/download/v0.8.0/stchaind
            ```
 
-          > 💡 These binary executables are built for Ubuntu 18.04+ amd64. if you have other Linux kernels, please follow Step 1.2 to build your own binaries.
+          > 💡 This binary is built for Ubuntu 18.04+ amd64. if you have other Linux kernels, please follow Step 1.2 to build your own binary with source code.
           >
-          > For ease of use, we recommend saving these binary executables in your `$HOME` folder. If you are not sure what is your `$HOME` folder, in terminal, use `echo $HOME` to check. In the following instruction, we assume you have entered the `$HOME` folder(use `cd $HOME`)
+          > For ease of use, we recommend saving this binary in your `$HOME` folder. If you are not sure what is your `$HOME` folder, in terminal, use `echo $HOME` to check. In the following instruction, we assume you have entered the `$HOME` folder(use `cd $HOME`)
 
             - <b>Check the granularity</b>
 
@@ -233,20 +232,18 @@ This process depends on your operating system.
               md5sum stchain*
 
               ## Expected output
-              ## 7d5fb6758f63c9c39ca2c336e25c759e  stchaincli
               ## fdb9277e456cd6f3880ff00a0baed876  stchaind
               ```
 
-            - <b>Add execute permission to these binary executables</b>
+            - <b>Add execute permission to this binary </b>
 
               ####
 
               ```shell
-              # Make sure files can be executed
-              chmod +x stchaincli
+              # Make sure the file can be executed
               chmod +x stchaind
               ```
-            - <b>Add the binary executables to the search path</b>
+            - <b>Add the binary to the search path</b>
 
               ####
 
@@ -267,7 +264,7 @@ This process depends on your operating system.
           ```shell
           git clone https://github.com/stratosnet/stratos-chain.git
           cd stratos-chain
-          git checkout v0.7.0
+          git checkout v0.8.0
           make build
           ```
           <br>
@@ -301,28 +298,462 @@ This process depends on your operating system.
 
       > 💡 You can choose any `your_node_moniker` you prefer. It will be saved in the `config.toml` under the `.stchaind/config/` directory.
 
-    - <b>Download the `genesis.json` and `config.toml` files</b>
+- <b>Download the `genesis.json` and `config.toml` files</b>
 
-      ####        
+  ####        
 
-      ```bash
-      wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/genesis.json
-      wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/config.toml
-      ```
+  ```bash
+  wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/genesis.json
+  wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/config.toml
+  ```
 
-      > Tips: use the following command to install `wget` when needed
-      >
-      > ```shell
-      > # Install wget
-      > sudo apt install wget
-      > ```
+    > 💡 We strongly recommend using this downloaded `config.toml` for v0.8.0, instead of the ones for previous versions to avoid any mismatching. A sample of `config.toml` can be found below
+        
+    <br>
+
+    <details>
+    <summary><b>Sample of config.toml</b></summary>
+            
+      # This is a TOML config file.
+      # For more information, see https://github.com/toml-lang/toml
+
+      # NOTE: Any path below can be absolute (e.g. "/var/myawesomeapp/data") or
+      # relative to the home directory (e.g. "data"). The home directory is
+      # "$HOME/.tendermint" by default, but could be changed via $TMHOME env variable
+      # or --home cmd flag.
+
+      #######################################################################
+      ###                   Main Base Config Options                      ###
+      #######################################################################
+            
+      # TCP or UNIX socket address of the ABCI application,
+      # or the name of an ABCI application compiled in with the Tendermint binary
+      proxy_app = "tcp://127.0.0.1:26658"
+            
+      # A custom human readable name for this node
+      moniker = "node"
+          
+      # If this node is many blocks behind the tip of the chain, FastSync
+      # allows them to catchup quickly by downloading blocks in parallel
+      # and verifying their commits
+      fast_sync = true
+            
+      # Database backend: goleveldb | cleveldb | boltdb | rocksdb | badgerdb
+      # * goleveldb (github.com/syndtr/goleveldb - most popular implementation)
+      #   - pure go
+      #   - stable
+      # * cleveldb (uses levigo wrapper)
+      #   - fast
+      #   - requires gcc
+      #   - use cleveldb build tag (go build -tags cleveldb)
+      # * boltdb (uses etcd's fork of bolt - github.com/etcd-io/bbolt)
+      #   - EXPERIMENTAL
+      #   - may be faster is some use-cases (random reads - indexer)
+      #   - use boltdb build tag (go build -tags boltdb)
+      # * rocksdb (uses github.com/tecbot/gorocksdb)
+      #   - EXPERIMENTAL
+      #   - requires gcc
+      #   - use rocksdb build tag (go build -tags rocksdb)
+      # * badgerdb (uses github.com/dgraph-io/badger)
+      #   - EXPERIMENTAL
+      #   - use badgerdb build tag (go build -tags badgerdb)
+      db_backend = "goleveldb"
+           
+      # Database directory
+      db_dir = "data"
+          
+      # Output level for logging, including package level options
+      log_level = "info"
+            
+      # Output format: 'plain' (colored text) or 'json'
+      log_format = "plain"
+           
+      ##### additional base config options #####
+            
+      # Path to the JSON file containing the initial validator set and other meta data
+      genesis_file = "config/genesis.json"
+           
+      # Path to the JSON file containing the private key to use as a validator in the consensus protocol
+      priv_validator_key_file = "config/priv_validator_key.json"
+           
+      # Path to the JSON file containing the last sign state of a validator
+      priv_validator_state_file = "data/priv_validator_state.json"
+            
+      # TCP or UNIX socket address for Tendermint to listen on for
+      # connections from an external PrivValidator process
+      priv_validator_laddr = ""
+            
+      # Path to the JSON file containing the private key to use for node authentication in the p2p protocol
+      node_key_file = "config/node_key.json"
+            
+      # Mechanism to connect to the ABCI application: socket | grpc
+      abci = "socket"
+            
+      # If true, query the ABCI app on connecting to a new peer
+      # so the app can decide if we should keep the connection or not
+      filter_peers = false
+            
+            
+      #######################################################################
+      ###                 Advanced Configuration Options                  ###
+      #######################################################################
+            
+      #######################################################
+      ###       RPC Server Configuration Options          ###
+      #######################################################
+      [rpc]
+            
+      # TCP or UNIX socket address for the RPC server to listen on
+      laddr = "tcp://127.0.0.1:26657"
+            
+      # A list of origins a cross-domain request can be executed from
+      # Default value '[]' disables cors support
+      # Use '["*"]' to allow any origin
+      cors_allowed_origins = []
+            
+      # A list of methods the client is allowed to use with cross-domain requests
+      cors_allowed_methods = ["HEAD", "GET", "POST", ]
+            
+      # A list of non simple headers the client is allowed to use with cross-domain requests
+      cors_allowed_headers = ["Origin", "Accept", "Content-Type", "X-Requested-With", "X-Server-Time", ]
+            
+      # TCP or UNIX socket address for the gRPC server to listen on
+      # NOTE: This server only supports /broadcast_tx_commit
+      grpc_laddr = ""
+            
+      # Maximum number of simultaneous connections.
+      # Does not include RPC (HTTP&WebSocket) connections. See max_open_connections
+      # If you want to accept a larger number than the default, make sure
+      # you increase your OS limits.
+      # 0 - unlimited.
+      # Should be < {ulimit -Sn} - {MaxNumInboundPeers} - {MaxNumOutboundPeers} - {N of wal, db and other open files}
+      # 1024 - 40 - 10 - 50 = 924 = ~900
+      grpc_max_open_connections = 900
+            
+      # Activate unsafe RPC commands like /dial_seeds and /unsafe_flush_mempool
+      unsafe = false
+            
+      # Maximum number of simultaneous connections (including WebSocket).
+      # Does not include gRPC connections. See grpc_max_open_connections
+      # If you want to accept a larger number than the default, make sure
+      # you increase your OS limits.
+      # 0 - unlimited.
+      # Should be < {ulimit -Sn} - {MaxNumInboundPeers} - {MaxNumOutboundPeers} - {N of wal, db and other open files}
+      # 1024 - 40 - 10 - 50 = 924 = ~900
+      max_open_connections = 900
+          
+      # Maximum number of unique clientIDs that can /subscribe
+      # If you're using /broadcast_tx_commit, set to the estimated maximum number
+      # of broadcast_tx_commit calls per block.
+      max_subscription_clients = 100
+            
+      # Maximum number of unique queries a given client can /subscribe to
+      # If you're using GRPC (or Local RPC client) and /broadcast_tx_commit, set to
+      # the estimated # maximum number of broadcast_tx_commit calls per block.
+      max_subscriptions_per_client = 5
+            
+      # Experimental parameter to specify the maximum number of events a node will
+      # buffer, per subscription, before returning an error and closing the
+      # subscription. Must be set to at least 100, but higher values will accommodate
+      # higher event throughput rates (and will use more memory).
+      experimental_subscription_buffer_size = 200
+            
+      # Experimental parameter to specify the maximum number of RPC responses that
+      # can be buffered per WebSocket client. If clients cannot read from the
+      # WebSocket endpoint fast enough, they will be disconnected, so increasing this
+      # parameter may reduce the chances of them being disconnected (but will cause
+      # the node to use more memory).
+      #
+      # Must be at least the same as "experimental_subscription_buffer_size",
+      # otherwise connections could be dropped unnecessarily. This value should
+      # ideally be somewhat higher than "experimental_subscription_buffer_size" to
+      # accommodate non-subscription-related RPC responses.
+      experimental_websocket_write_buffer_size = 200
+            
+      # If a WebSocket client cannot read fast enough, at present we may
+      # silently drop events instead of generating an error or disconnecting the
+      # client.
+      #
+      # Enabling this experimental parameter will cause the WebSocket connection to
+      # be closed instead if it cannot read fast enough, allowing for greater
+      # predictability in subscription behaviour.
+      experimental_close_on_slow_client = false
+            
+      # How long to wait for a tx to be committed during /broadcast_tx_commit.
+      # WARNING: Using a value larger than 10s will result in increasing the
+      # global HTTP write timeout, which applies to all connections and endpoints.
+      # See https://github.com/tendermint/tendermint/issues/3435
+      timeout_broadcast_tx_commit = "10s"
+            
+      # Maximum size of request body, in bytes
+      max_body_bytes = 1000000
+            
+      # Maximum size of request header, in bytes
+      max_header_bytes = 1048576
+            
+      # The path to a file containing certificate that is used to create the HTTPS server.
+      # Might be either absolute path or path related to Tendermint's config directory.
+      # If the certificate is signed by a certificate authority,
+      # the certFile should be the concatenation of the server's certificate, any intermediates,
+      # and the CA's certificate.
+      # NOTE: both tls_cert_file and tls_key_file must be present for Tendermint to create HTTPS server.
+      # Otherwise, HTTP server is run.
+      tls_cert_file = ""
+          
+      # The path to a file containing matching private key that is used to create the HTTPS server.
+      # Might be either absolute path or path related to Tendermint's config directory.
+      # NOTE: both tls-cert-file and tls-key-file must be present for Tendermint to create HTTPS server.
+      # Otherwise, HTTP server is run.
+      tls_key_file = ""
+            
+      # pprof listen address (https://golang.org/pkg/net/http/pprof)
+      pprof_laddr = "localhost:6060"
+            
+      #######################################################
+      ###           P2P Configuration Options             ###
+      #######################################################
+      [p2p]
+            
+      # Address to listen for incoming connections
+      laddr = "tcp://0.0.0.0:26656"
+            
+      # Address to advertise to peers for them to dial
+      # If empty, will use the same port as the laddr,
+      # and will introspect on the listener or use UPnP
+      # to figure out the address. ip and port are required
+      # example: 159.89.10.97:26656
+      external_address = ""
+            
+      # Comma separated list of seed nodes to connect to
+      seeds = ""
+          
+      # Comma separated list of nodes to keep persistent connections to
+      persistent_peers = ""
+            
+      # UPNP port forwarding
+      upnp = false
+            
+      # Path to address book
+      addr_book_file = "config/addrbook.json"
+            
+      # Set true for strict address routability rules
+      # Set false for private or local networks
+      addr_book_strict = true
+          
+      # Maximum number of inbound peers
+      max_num_inbound_peers = 40
+            
+      # Maximum number of outbound peers to connect to, excluding persistent peers
+      max_num_outbound_peers = 10
+            
+      # List of node IDs, to which a connection will be (re)established ignoring any existing limits
+      unconditional_peer_ids = ""
+            
+      # Maximum pause when redialing a persistent peer (if zero, exponential backoff is used)
+      persistent_peers_max_dial_period = "0s"
+           
+      # Time to wait before flushing messages out on the connection
+      flush_throttle_timeout = "100ms"
+            
+      # Maximum size of a message packet payload, in bytes
+      max_packet_msg_payload_size = 1024
+            
+      # Rate at which packets can be sent, in bytes/second
+      send_rate = 5120000
+            
+      # Rate at which packets can be received, in bytes/second
+      recv_rate = 5120000
+            
+      # Set true to enable the peer-exchange reactor
+      pex = true
+            
+      # Seed mode, in which node constantly crawls the network and looks for
+      # peers. If another node asks it for addresses, it responds and disconnects.
+      #
+      # Does not work if the peer-exchange reactor is disabled.
+      seed_mode = false
+            
+      # Comma separated list of peer IDs to keep private (will not be gossiped to other peers)
+      private_peer_ids = ""
+            
+      # Toggle to disable guard against peers connecting from the same ip.
+      allow_duplicate_ip = false
+            
+      # Peer connection configuration.
+      handshake_timeout = "20s"
+      dial_timeout = "3s"
+            
+      #######################################################
+      ###          Mempool Configuration Option          ###
+      #######################################################
+      [mempool]
+            
+      recheck = true
+      broadcast = true
+      wal_dir = ""
+            
+      # Maximum number of transactions in the mempool
+      size = 5000
+            
+      # Limit the total size of all txs in the mempool.
+      # This only accounts for raw transactions (e.g. given 1MB transactions and
+      # max_txs_bytes=5MB, mempool will only accept 5 transactions).
+      max_txs_bytes = 1073741824
+            
+      # Size of the cache (used to filter transactions we saw earlier) in transactions
+      cache_size = 10000
+            
+      # Do not remove invalid transactions from the cache (default: false)
+      # Set to true if it's not possible for any invalid transaction to become valid
+      # again in the future.
+      keep-invalid-txs-in-cache = false
+            
+      # Maximum size of a single transaction.
+      # NOTE: the max size of a tx transmitted over the network is {max_tx_bytes}.
+      max_tx_bytes = 1048576
+            
+      # Maximum size of a batch of transactions to send to a peer
+      # Including space needed by encoding (one varint per transaction).
+      # XXX: Unused due to https://github.com/tendermint/tendermint/issues/5796
+      max_batch_bytes = 0
+            
+      #######################################################
+      ###         State Sync Configuration Options        ###
+      #######################################################
+      [statesync]
+      # State sync rapidly bootstraps a new node by discovering, fetching, and restoring a state machine
+      # snapshot from peers instead of fetching and replaying historical blocks. Requires some peers in
+      # the network to take and serve state machine snapshots. State sync is not attempted if the node
+      # has any local state (LastBlockHeight > 0). The node will have a truncated block history,
+      # starting from the height of the snapshot.
+      enable = false
+            
+      # RPC servers (comma-separated) for light client verification of the synced state machine and
+      # retrieval of state data for node bootstrapping. Also needs a trusted height and corresponding
+      # header hash obtained from a trusted source, and a period during which validators can be trusted.
+      #
+      # For Cosmos SDK-based chains, trust_period should usually be about 2/3 of the unbonding time (~2
+      # weeks) during which they can be financially punished (slashed) for misbehavior.
+      rpc_servers = ""
+      trust_height = 0
+      trust_hash = ""
+      trust_period = "168h0m0s"
+            
+      # Time to spend discovering snapshots before initiating a restore.
+      discovery_time = "15s"
+            
+      # Temporary directory for state sync snapshot chunks, defaults to the OS tempdir (typically /tmp).
+      # Will create a new, randomly named directory within, and remove it when done.
+      temp_dir = ""
+            
+      # The timeout duration before re-requesting a chunk, possibly from a different
+      # peer (default: 1 minute).
+      chunk_request_timeout = "10s"
+            
+      # The number of concurrent chunk fetchers to run (default: 1).
+      chunk_fetchers = "4"
+            
+      #######################################################
+      ###       Fast Sync Configuration Connections       ###
+      #######################################################
+      [fastsync]
+            
+      # Fast Sync version to use:
+      #   1) "v0" (default) - the legacy fast sync implementation
+      #   2) "v1" - refactor of v0 version for better testability
+      #   2) "v2" - complete redesign of v0, optimized for testability & readability
+      version = "v0"
+            
+      #######################################################
+      ###         Consensus Configuration Options         ###
+      #######################################################
+      [consensus]
+            
+      wal_file = "data/cs.wal/wal"
+            
+      # How long we wait for a proposal block before prevoting nil
+      timeout_propose = "3s"
+      # How much timeout_propose increases with each round
+      timeout_propose_delta = "500ms"
+      # How long we wait after receiving +2/3 prevotes for “anything” (ie. not a single block or nil)
+      timeout_prevote = "1s"
+      # How much the timeout_prevote increases with each round
+      timeout_prevote_delta = "500ms"
+      # How long we wait after receiving +2/3 precommits for “anything” (ie. not a single block or nil)
+      timeout_precommit = "1s"
+      # How much the timeout_precommit increases with each round
+      timeout_precommit_delta = "500ms"
+      # How long we wait after committing a block, before starting on the new
+      # height (this gives us a chance to receive some more precommits, even
+      # though we already have +2/3).
+      timeout_commit = "5s"
+            
+      # How many blocks to look back to check existence of the node's consensus votes before joining consensus
+      # When non-zero, the node will panic upon restart
+      # if the same consensus key was used to sign {double_sign_check_height} last blocks.
+      # So, validators should stop the state machine, wait for some blocks, and then restart the state machine to avoid panic.
+      double_sign_check_height = 0
+            
+      # Make progress as soon as we have all the precommits (as if TimeoutCommit = 0)
+      skip_timeout_commit = false
+            
+      # EmptyBlocks mode and possible interval between empty blocks
+      create_empty_blocks = true
+      create_empty_blocks_interval = "0s"
+            
+      # Reactor sleep duration parameters
+      peer_gossip_sleep_duration = "100ms"
+      peer_query_maj23_sleep_duration = "2s"
+            
+      #######################################################
+      ###   Transaction Indexer Configuration Options     ###
+      #######################################################
+      [tx_index]
+            
+      # What indexer to use for transactions
+      #
+      # The application will set which txs to index. In some cases a node operator will be able
+      # to decide which txs to index based on configuration set in the application.
+      #
+      # Options:
+      #   1) "null"
+      #   2) "kv" (default) - the simplest possible indexer, backed by key-value storage (defaults to levelDB; see DBBackend).
+      # 		- When "kv" is chosen "tx.height" and "tx.hash" will always be indexed.
+      indexer = "kv"
+            
+      #######################################################
+      ###       Instrumentation Configuration Options     ###
+      #######################################################
+      [instrumentation]
+            
+      # When true, Prometheus metrics are served under /metrics on
+      # PrometheusListenAddr.
+      # Check out the documentation for the list of available metrics.
+      prometheus = false
+            
+      # Address to listen for Prometheus collector(s) connections
+      prometheus_listen_addr = ":26660"
+            
+      # Maximum number of simultaneous connections.
+      # If you want to accept a larger number than the default, make sure
+      # you increase your OS limits.
+      # 0 - unlimited.
+      max_open_connections = 3
+            
+      # Instrumentation namespace
+      namespace = "tendermint"
+
+            
+   </details>
+        
+   <br>
 
     - <b>Change `moniker` in the downloaded `config.toml` file</b>
 
       ####
 
-      Please change your node moniker by modifying the `config.toml` file. Open the `$HOME/.stchaind/config/config.toml` file with an editor,
-      at Line #16, there is a “moniker” field. Change it to any value you like. It’s your node name that will show on the network.
+      Please change your node moniker by modifying the `config.toml` file. Open this file with an editor,
+      search `moniker` (usually at Line #18) in the file to find the “moniker” field. Change it to any value you like. It’s your node name that will show on the network.
 
         ```shell
         # A custom human readable name for this node
@@ -346,27 +777,25 @@ This process depends on your operating system.
     <summary><b>Directory Structure</b></summary>
 
 <br>
-When you finished the above steps, Your `$HOME` folder should include the following directories and files.
+After you finished the above steps, your `$HOME` folder should include the following directories and files.
 
     ```
     .
     ├── ...
-    ├── stchaincli
     ├── .stchaind
     │   ├── config
-    │   │   ├── addrbook.json
     │   │   ├── app.toml
     │   │   ├── config.toml
     │   │   ├── genesis.json
     │   │   ├── node_key.json
     │   │   └── priv_validator_key.json
-    │   └── data
-    │       └── priv_validator_state.json 
-    ├── stchaind
+    │   ├── data
+    │   │    └── priv_validator_state.json 
+    │   └── keyring-test
     ├── ...
     ```
 
-> 💡 By default, the two binary executable files `stchaincli` and `stchaind` as well as the directory `.stchaind` have been saved or created in the `$HOME` folder. The `.stchaind` folder contains the node's configurations and data.
+> 💡 By default, directory `.stchaind` will be created in the `$HOME` folder. The `.stchaind` folder contains the node's configurations and data.
 
 #
 
@@ -443,7 +872,7 @@ There are three ways to run your Stratos-chain full-node. Please choose ONE of t
 
       > 💡 In the [service] section
       > - `User` is your system login username
-      > - `ExecStart` designates the absolute path to the binary executable `stchaind`
+      > - `ExecStart` designates the absolute path to the binary `stchaind`
       > - `--home` is the absolute path to your node folder.
       > - We used the default values for these variables. If you use a different username, group or folder to hold your node data instead of the default values, please modify these values according to your situations. Make sure the above values are correct.
 
@@ -502,7 +931,7 @@ Once you start your full-node, it will connect to the peers and start syncing. Y
 
 ```shell
 # Check the status of the node
-./stchaincli status
+./stchaind status
 
 # Or
 curl localhost:26657/status
@@ -511,17 +940,17 @@ curl localhost:26657/status
 The output will be similar to
 
 ```shell
-./stchaincli status
+./stchaind status
     {
       "node_info": {
         "protocol_version": {
-          "p2p": "7",
+          "p2p": "8",
           "block": "10",
           "app": "0"
         },
         "id": "e196bf5b3e3d583b48e214cf683b7763686187c8",
         "listen_addr": "tcp://0.0.0.0:26656",
-        "network": "tropos-3",
+        "network": "tropos-4",
         "version": "0.33.9",
         "channels": "4020212223303800",
         "moniker": "node0",
@@ -552,7 +981,7 @@ The output will be similar to
     }
 ```
 
-If the `catching_up` value is `false` under the `sync_info` section, it means that you are fully synced.
+If the `catching_up` value is `false` in the `sync_info` section, it means that you are fully synced.
 If it is `true`, it means your node is still syncing.
 
 #
@@ -574,7 +1003,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 
   ####
 
-  In order to hold the tokens that you will later delegate to your validator node, or pay staking for your SDS resource node, first you need to create a local wallet account.
+  In order to hold the tokens that you will later delegate to your validator node, or pay staking for your SDS resource node, first, you need to create a local wallet account.
 
   ###
 
@@ -585,7 +1014,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
       To create a new wallet account, type the following command
 
       ```shell
-      ./stchaincli keys add <your wallet name> --hd-path="m/44'/606'/0'/0/0" --keyring-backend=<keyring's backend>
+      ./stchaind keys add <your wallet name> --hd-path="m/44'/606'/0'/0/0" --keyring-backend=<keyring's backend>
       ```
 
       > 💡 In the testing phase, the `keyring's backend` is `test`, i.e., `--keyring-backend=test`
@@ -602,21 +1031,19 @@ Once the node finishes catch-up, you are ready to operate your node for various 
           <summary><b>Example</b></summary>
 
       ```shell
-      ./stchaincli keys add myWallet --hd-path="m/44'/606'/0'/0/0" --keyring-backend=test
-    
+      ./stchaind keys add myWallet --hd-path="m/44'/606'/0'/0/0" --keyring-backend=tes
+
       - name: myWallet
         type: local
-        address: st1wf4640x09xcpyd4j83gg4mgctrxfp0j53uecar
-        pubkey: stpub1addwnpepqdwas23dllhf73ds20fh6kp3zrk3s27xuux8nqfa7qmjq0aym7c3x53pm25
+        address: st1x2c6gy4vr8alsyzuqr2x8x8xxtvs97sk3jt6dp
+        pubkey: '{"@type":"/stratos.crypto.v1.ethsecp256k1.PubKey","key":"A7HCZTlHEarBPabkOgId5SlyQKdqEsbXJHit7y9LXRy+"}'
         mnemonic: ""
-        threshold: 0
-        pubkeys: []
-    
-    
+
+
       **Important** write this mnemonic phrase in a safe place.
       It is the only way to recover your account if you ever forget your password.
-    
-      enjoy mimic balcony sauce hard sentence breeze viable file wrong foil fork cannon liar fragile feature smooth age hobby warfare phone seminar concert people
+
+      venue chest pattern tool certain identify adult theme thing public foster promote pave topple thing uncle brisk suffer present popular envelope wrap holiday goddess
       ```
 
       </details>  
@@ -630,7 +1057,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
       If you already have a Stratos wallet account, you can recover it by typing the following command
 
       ```shell
-      ./stchaincli keys add <your wallet name> --recover --hd-path="m/44'/606'/0'/0/0" --keyring-backend=<keyring's backend> 
+      ./stchaind keys add <your wallet name> --recover --hd-path="m/44'/606'/0'/0/0" --keyring-backend=<keyring's backend> 
       ```
       > 💡 In the testing phase, `--keyring-backend=test`
 
@@ -638,17 +1065,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
           <summary><b>Example</b></summary>
 
       ```shell
-      ./stchaincli keys add myWallet1 --recover --hd-path="m/44'/606'/0'/0/0" --keyring-backend=test  
-      > Enter your bip39 mnemonic
-      enjoy mimic balcony sauce hard sentence breeze viable file wrong foil fork cannon liar fragile feature smooth age hobby warfare phone seminar concert people
-
-      - name: myWallet1
-        type: local
-        address: st1wf4640x09xcpyd4j83gg4mgctrxfp0j53uecar
-        pubkey: stpub1addwnpepqdwas23dllhf73ds20fh6kp3zrk3s27xuux8nqfa7qmjq0aym7c3x53pm25
-        mnemonic: ""
-        threshold: 0
-        pubkeys: []
+      ./stchaind keys add myWallet1 --recover --hd-path="m/44'/606'/0'/0/0" --keyring-backend=test  
       ```
 
         </details>
@@ -668,34 +1085,38 @@ Once the node finishes catch-up, you are ready to operate your node for various 
       ####
 
        ```shell
-       ./stchaincli keys list --keyring-backend=<keyring's backend> 
+       ./stchaind keys list --keyring-backend=<keyring's backend> 
        ```
        <details>
            <summary><b>Example</b></summary>
 
        ```shell
-       ./stchaincli keys list --keyring-backend=test
-       - name: myWallet1
-         type: local
-         address: st1wf4640x09xcpyd4j83gg4mgctrxfp0j53uecar
-         pubkey: stpub1addwnpepqdwas23dllhf73ds20fh6kp3zrk3s27xuux8nqfa7qmjq0aym7c3x53pm25
-         mnemonic: ""
-         threshold: 0
-         pubkeys: []
+       ./stchaind keys list --keyring-backend=test
        - name: user0
          type: local
-         address: st1esvz67n3vsu2rc009ad4wmnrwqchr9yta9j7un
-         pubkey: stpub1addwnpepq2rm0w8m3dpdpdazztgmld6gmyjdlq2mchwaw0vu9umjxvlngq47z5fg3vw
+         address: st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
+         pubkey: '{"@type":"/stratos.crypto.v1.ethsecp256k1.PubKey","key":"A/wF15Wd3ogCXstE7S4Zf3DA4KXb0W7exQhP004PLTi3"}'
          mnemonic: ""
-         threshold: 0
-         pubkeys: []
        - name: user1
          type: local
-         address: st1wss5jxtcd77z8258kzx0rehjy70g0kk9vqp0t6
-         pubkey: stpub1addwnpepqv0a4tzmzazx6vwg27pkv4q9mr5807uetpxer3mxf03u88swzun66c3gzd2
+         address: st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0
+         pubkey: '{"@type":"/stratos.crypto.v1.ethsecp256k1.PubKey","key":"AgnhB5EkHL8+jD0/zRDR11nIpfOirTRrjgCX6uibhmDW"}'
          mnemonic: ""
-         threshold: 0
-         pubkeys: []
+       - name: user10
+         type: local
+         address: st1lkcrz3ktt2p7ppu9arglpqcn94pcdd9a9pmatf
+         pubkey: '{"@type":"/stratos.crypto.v1.ethsecp256k1.PubKey","key":"A2sZ2Z9BU9oDELC06Gj8Lfc5UycxTaPux3sEIq8sIzSW"}'
+         mnemonic: ""
+       - name: user2
+         type: local
+         address: st16czjk2ym0prgvy4gl970t84vrp96s5kayfqmf2
+         pubkey: '{"@type":"/stratos.crypto.v1.ethsecp256k1.PubKey","key":"AwfcJTOVWdx6ai61cy8VGJ1SdWHzwm2CCmr/+PwSpFeR"}'
+         mnemonic: ""
+       - name: user3
+         type: local
+         address: st17patveqxcq42rguc7nayr2g3jtawpzvhfmmumt
+         pubkey: '{"@type":"/stratos.crypto.v1.ethsecp256k1.PubKey","key":"AtFxbuB4s+2SYzImGPIBwe0H0mKCXbIPu1T63OvbgE/3"}'
+         mnemonic: ""
        ```
       </details>
 
@@ -706,21 +1127,19 @@ Once the node finishes catch-up, you are ready to operate your node for various 
       ####
 
       ```shell
-      ./stchaincli keys show <your wallet name> --keyring-backend=<keyring's backend> 
+      ./stchaind keys show <your wallet name> --keyring-backend=<keyring's backend> 
       ```
 
       <details>
       <summary><b>Example</b></summary>
 
       ```shell
-      ./stchaincli keys show myWallet1 --keyring-backend=test
-      - name: myWallet1
-      type: local
-      address: st1wf4640x09xcpyd4j83gg4mgctrxfp0j53uecar
-      pubkey: stpub1addwnpepqdwas23dllhf73ds20fh6kp3zrk3s27xuux8nqfa7qmjq0aym7c3x53pm25
-      mnemonic: ""
-      threshold: 0
-      pubkeys: []
+      ./stchaind keys show myWallet1 --keyring-backend=test
+       - name: myWallet1
+         type: local
+         address: st16rzhy6wy2rupydps0gem69y2cnus2j09n42ksx
+         pubkey: '{"@type":"/stratos.crypto.v1.ethsecp256k1.PubKey","key":"A13YKi3/7p9FsFPTfVgxEO0YK8bnDHmBPfA3ID+k37ET"}'
+         mnemonic: "
       ```
 
       </details>
@@ -732,17 +1151,15 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 
   ####
 
-  After the above `keys add` command executed, a `.stchaincli` folder will be created under your node folder(`$HOME`), which contains your wallets' information with their addresses. The `.stchaincli` folder looks like
+  After the above `keys add` command executed, a `keyring-test` folder will be created which contains your wallets' information with their addresses. 
+  The `keyring-test` folder looks like
 
     ```shell
     .
-    └── keyring-test-cosmos
-        ├── myWallet1.info
-        ├── st1esvz67n3vsu2rc009ad4wmnrwqchr9yta9j7un.address
-        ├── st1wf4640x09xcpyd4j83gg4mgctrxfp0j53uecar.address
-        ├── st1wss5jxtcd77z8258kzx0rehjy70g0kk9vqp0t6.address
-        ├── user0.info
-        └── user1.info
+    ├── 32b1a412ac19fbf8105c00d46398e632d902fa16.address
+    ├── d0c57269c450f81234307a33bd148ac4f90549e5.address
+    ├── myWallet1.info
+    └── myWallet.info
     ```
 
   <br>
@@ -755,14 +1172,11 @@ Once the node finishes catch-up, you are ready to operate your node for various 
   Faucet will be available at https://faucet-tropos.thestratos.org/ to get test tokens into your wallet.
 
     ```shell
-    curl -X POST https://faucet-tropos.thestratos.org/faucet/<your wallet address>
+    // send request to faucet server
+    curl --header "Content-Type: application/json" --request POST --data '{"denom":"ustos","address":<your wallet address>} ' https://faucet-tropos.thestratos.org/faucet/credit
     ```
   > 💡
   > * 1 stos = 1,000,000,000 ustos
-  > * Faucet will send a certain amount of tokens(ustos) to the given wallet address
-  > * Maximum 3 faucet requests to arbitrary wallet address from a single IP within an hour
-  > * Maximum 1 faucet request to a fixed wallet address within an hour
-
 
 ###
 
@@ -771,26 +1185,44 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 
   ####
 
-  You can query your wallet balance using this command
+  You can query your account info using this command
     ```shell
-    ./stchaincli query account <your wallet address>
+    ./stchaind query account <your wallet address>
     ```
 
     <details>
     <summary><b>Example</b></summary>
 
     ```shell
-    ./stchaincli query account st1esvz67n3vsu2rc009ad4wmnrwqchr9yta9j7un
+    ./stchaind query account st1yl6hdjhmkf37639730gffanpzndzdpmhjjzmk7
     |
-    address: st1esvz67n3vsu2rc009ad4wmnrwqchr9yta9j7un
-    coins:
-    - denom: ustos
-    amount: "989500000000000"
-    - denom: utros
-    amount: "990000000000000"
-    public_key: stpub1addwnpepq2rm0w8m3dpdpdazztgmld6gmyjdlq2mchwaw0vu9umjxvlngq47z5fg3vw
-    account_number: 0
-    sequence: 1
+    '@type': /stratos.types.v1.EthAccount
+    base_account:
+    account_number: "1"
+    address: st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0
+    pub_key: null
+    sequence: "0"
+    code_hash: 0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470
+    ```
+
+    </details>
+
+  You can query your wallet balances using this command
+    ```shell
+    ./stchaind query account <your wallet address>
+    ```
+
+    <details>
+    <summary><b>Example</b></summary>
+
+    ```shell
+    ./stchaind query bank balances st16czjk2ym0prgvy4gl970t84vrp96s5kayfqmf2
+    |
+    balances:
+    - amount: "990000000000000"
+      denom: ustos
+    - amount: "990000000000000"
+      denom: utros
     ```
 
     </details>
@@ -804,7 +1236,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
   This tx command will send an amount of tokens from one wallet address to another
 
     ```shell
-    ./stchaincli tx send <from address> <to address> <amount> --keyring-backend=<keyring's backend> --chain-id=<current chain-id>
+    ./stchaind tx bank send <from address> <to address> <amount> --keyring-backend=<keyring's backend> --chain-id=<current chain-id>
     ```
   > 💡
   > * The current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
@@ -819,45 +1251,29 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 
   Let us assume:
 
-    * `from address`: st1esvz67n3vsu2rc009ad4wmnrwqchr9yta9j7un
+    * `from address`: st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0
 
-    * `to address`: st1wf4640x09xcpyd4j83gg4mgctrxfp0j53uecar
+    * `to address`: st123wun5lnwerdrt0mk2uxtusgawpfr228a0sseg
 
-    * `amount`: 1000000000ustos
+    * `amount`: 100000000ustos
 
       ```shell
-      ./stchaincli tx send st1esvz67n3vsu2rc009ad4wmnrwqchr9yta9j7un st1wf4640x09xcpyd4j83gg4mgctrxfp0j53uecar 1000000000ustos --keyring-backend=test --chain-id=test-chain --gas=auto
-      gas estimate: 342976
-      {"chain_id":"test-chain","account_number":"0","sequence":"1","fee":{"amount":[],"gas":"342976"},"msgs":[{"type":"cosmos-sdk/MsgSend","value":{"from_address":"st1esvz67n3vsu2rc009ad4wmnrwqchr9yta9j7un","to_address":"st1wf4640x09xcpyd4j83gg4mgctrxfp0j53uecar","amount":[{"denom":"ustos","amount":"1000000000"}]}}],"memo":""}
-      
-      confirm transaction before signing and broadcasting [y/N]: y
-      height: 0
-      txhash: 29A6A9C447769D4EEDF55FD0EED05DCBCA8096C40C229FE007DAB7543D98AB2A
-      codespace: ""
+      ./stchaind tx bank send  st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0 st123wun5lnwerdrt0mk2uxtusgawpfr228a0sseg 100000000ustos --chain-id=testchain_1-1  --keyring-backend=test --home=./node/stchaind --gas=auto -y
+      gas estimate: 443096
       code: 0
+      codespace: ""
       data: ""
-      rawlog: '[]'
-      logs: []
+      events: []
+      gas_used: "0"
+      gas_wanted: "0"
+      height: "0"
       info: ""
-      gaswanted: 0
-      gasused: 0
-      tx: null
+      logs: []
+      raw_log: '[]'
       timestamp: ""
+      tx: null
+      txhash: 7024851D3A38EC07C7E7A214BDA9244CEDBD06238E7645F8FA9B764CFF9D343
       ```
-
-      Check the `to address` wallet balance again to see if it receives the same amount of tokens
-      ```shell
-      ./stchaincli query account st1wf4640x09xcpyd4j83gg4mgctrxfp0j53uecar
-      |
-        address: st1wf4640x09xcpyd4j83gg4mgctrxfp0j53uecar
-        coins:
-        - denom: ustos
-          amount: "1000000000"
-        public_key: ""
-        account_number: 16
-        sequence: 0
-      ```
-
     </details>
 # 
 
@@ -1069,298 +1485,298 @@ This process depends on your operating system.
 
   ###
 
-  - <b>Configuring SDS resource node</b>
+    - <b>Configuring SDS resource node</b>
 
-    ####
+      ####
 
-    Next, you need to generate the configuration file and its accounts of this resource node. The command `ppd config` will help you to generate necessary configurations.
-    ####
+      Next, you need to generate the configuration file and its accounts of this resource node. The command `ppd config` will help you to generate necessary configurations.
+      ####
 
-      - <b>Generate/Recover local wallet</b>
-        ###
+        - <b>Generate/Recover local wallet</b>
+          ###
 
-        The `ppd config` command consists of several flags or subcommand. Let take a look at its general definition using `ppd config -h`.
-
-        ```shell
-        ppd config -h
-      
-        create default configuration file
-    
-        Usage:
-          ppd config [flags]
-          ppd config [command]
-    
-        Available Commands:
-          accounts    create accounts for the node
-    
-        Flags:
-          -p, --create-p2p-key   create p2p key with config file, need interactive input
-          -w, --create-wallet    create wallet with config file, need interactive input
-          -h, --help             help for config
-    
-        Global Flags:
-          -c, --config string   configuration file path  (default "./configs/config.yaml")
-          -r, --home string     path for the node (default "<root directory of your resource node>")
-
-        Use "ppd config [command] --help" for more information about a command.
-        ```
-
-        If you already have an existing wallet account, you can use the same one here by entering its mnemonic phrase.
-        Otherwise, you can generate a new wallet account.
-
-        There are two ways to get the configuration file and its accounts of this resource node.
-
-        ###
-
-          - Option 1: Using <b><code>ppd config -w -p</code></b> command
-            >   💡 This command provides an interactive way to communicate with SDS and makes it possible to create the same wallet account for multiple resource nodes.
-            >
-            >   When asking `input bip39 mnemonic`,
-            >
-            >>   Input your mnemonic -> recovering an existing wallet account;
-            >>
-            >>   keep it blank -> generating a new wallet account
-          
-            Please refer to the following examples
-
-            ```shell
-            # Make sure we are inside the root directory of the resource node
-            cd rsnode
-      
-            # to create config with interactive key creation
-            ppd config -w -p
-            ```
-
-            <details>
-                <summary><b>Example(recovering an existing wallet account)</b></summary>
-
-            ####    
-            You will get the same wallet account as your existing one
-
-            ```shell
-            # Make sure we are inside the root directory of the resource node
-            cd rsnode
-          
-            ppd config -w -p
-
-            [INFO]2022/02/22 11:25:19 setting.go:125: The config at location /home/hong/stratos/sds0113/sds/rsnode2/configs/config.yaml does not exist
-            generating default config file
-            [INFO]2022/02/22 11:25:19 node.go:67: No P2P key specified in config. Attempting to create one...
-            Enter password:               # enter your P2P key password
-            Enter password again:
-            [INFO]2022/02/22 11:25:21 setting.go:251: finished changing configuration file  P2PAddress:  stsdsp2p1arpvg0wthng0yty06ay0uup3vw7k3upm586few
-            No wallet key specified in config. Attempting to create one...
-            Enter wallet nickname: wallet1            # enter your wallet nickname
-            Enter password:                           # enter your wallet key password
-            Enter password again:
-          
-            # Inputting the mnemonic phrase here will recovering an existing wallet account(mnemonic will not show on the screen). 
-            input bip39 mnemonic (leave blank to generate a new one)   # It is better to use copy and paste for inputting. 
-            input hd-path for the account, default: "m/44'/606'/0'/0/0" :      # Make sure to use the default hd-path
-            [INFO] 2022/02/22 11:25:34 setting.go:251: finished changing configuration file  WalletAddress:  st10t5chdnhx6myggwwhfq7q39hnjhzapau9yy6tv
-            save wallet password to config file: Y(es)/N(o): Y        # please input Y or Yes
-            save the mnemonic phase properly for future recover:
-            =======================================================================  
-            climb work able lock find blind fire cement exotic outdoor eyebrow panther repeat veteran prosper speak identify wolf mind decorate genre arctic bean gauge
-            =======================================================================
-            ```
-
-            </details>
-
-            <details>
-                  <summary><b>Example(creating a new wallet account)</b></summary>
-
-            ####
-            You will get a new wallet account
-
-            ```shell
-            # Make sure we are inside the root directory of the resource node
-            cd rsnode
-          
-            ppd config -w -p
-            [INFO]2022/02/14 10:19:09 setting.go:122: The config at location ./configs/config.yaml does not exist
-            generating default config file
-            [INFO]2022/02/14 10:19:09 node.go:67: No P2P key specified in config. Attempting to create one...
-            Enter password:                           # enter your P2P key password
-            Enter password again:
-            [INFO]2022/02/14 10:19:29 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p1k70qsfx70s2vkyn737hu3yj50ghrn5yz53dzwx
-            No wallet key specified in config. Attempting to create one...
-            Enter wallet nickname: wallet2            # enter your wallet nickname
-            Enter password:                           # enter your wallet key password
-            Enter password again:
-       
-            # Leaving the following blank will generate a new wallet account automatically.
-            input bip39 mnemonic (leave blank to generate a new one)  
-            generated mnemonic is :  
-            =======================================================================  
-            interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
-            =======================================================================
-
-            input hd-path for the account, default: "m/44'/606'/0'/0/0" :           # Make sure to use the default hd-path
-            [INFO]2022/02/14 10:19:48 setting.go:245: finished changing configuration file  WalletAddress:  st1cmu0e9qlypg6j2ck8v5gfty6sxj2jszz84h8gf
-            save wallet password to config file: Y(es)/N(o): Y                      # please input Y or Yes
-            save the mnemonic phase properly for future recover:
-            =======================================================================  
-            interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
-            =======================================================================
-            ```
-
-            </details>
-
-            ###
-
-          - Option 2: Using <b>`ppd config`</b> and <b>`ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s`</b> commands
-
-            `ppd config`: generating a default config file
-
-            `ppd config accounts  -n <Wallet-Name> -p <Wallet-Password> -s`: adding wallet-name and password to the resource node, then save to configurations to`./configs/config.yaml`
-
-            ```shell
-            # Make sure we are inside the root directory of the resource node
-            cd rsnode
-      
-            # to create config without interactive key creation
-            ppd config
-          
-            # to create wallet key and p2p key
-            ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s
-            ```
-
-            <details>
-                <summary><b>Example</b></summary>
-
-            ```shell
-            ppd config
-            [INFO]2022/02/14 12:27:36 setting.go:122: The config at location ./configs/config.yaml does not exist
-            generating default config file
-
-            ppd config accounts  -n wallet2 -p 123 -s
-            generating new p2p key
-            [INFO]2022/02/14 12:38:17 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p10kxlukmq8a50erv8f5s3mfx8endrrnnseeljlq
-            generated mnemonic is :  
-            =======================================================================  
-            climb work able lock find blind fire cement exotic outdoor eyebrow panther repeat veteran prosper speak identify wolf mind decorate genre arctic bean gauge
-            =======================================================================
-            ```
-
-            </details>
-
-        ###
-
-      - <b>Directory structure</b>
-
-        ####
-
-        After the above command executed successfully, Your `rsnode` folder should include directories and files similar to the following.
+          The `ppd config` command consists of several flags or subcommand. Let take a look at its general definition using `ppd config -h`.
 
           ```shell
-          .
-          ├── accounts
-          │   ├── st1zqs0dgctktdpr2rt4t2qt72lgxvxweufa42m9f.json
-          │   └── stsdsp2p1luy4zsjgr02ee9y50mzaddhd7vwh8jglwxj6k7.json
-          ├── configs
-          │   └── config.yaml
-          └── tmp
-              └── logs
-                  └── stdout.log
+          ppd config -h
+        
+          create default configuration file
+      
+          Usage:
+            ppd config [flags]
+            ppd config [command]
+      
+          Available Commands:
+            accounts    create accounts for the node
+      
+          Flags:
+            -p, --create-p2p-key   create p2p key with config file, need interactive input
+            -w, --create-wallet    create wallet with config file, need interactive input
+            -h, --help             help for config
+      
+          Global Flags:
+            -c, --config string   configuration file path  (default "./configs/config.yaml")
+            -r, --home string     path for the node (default "<root directory of your resource node>")
+  
+          Use "ppd config [command] --help" for more information about a command.
           ```
 
-        >   `accounts` folder keeps important account info, including the `Wallet Address`(starting with `st1`) and `P2P Address`(starting with `stsdsp2p1`) of your SDS resource node.
-        >
-        >   `configs` folder includes all configurations for this SDS resource node. User may need to modify `configs/config.yaml` file to adapt to specific requirements for the Tropos Incentive Testnet
-        >
-        >   `tmp` folder is hols the logs and outputs.
+          If you already have an existing wallet account, you can use the same one here by entering its mnemonic phrase.
+          Otherwise, you can generate a new wallet account.
 
-      <br>
+          There are two ways to get the configuration file and its accounts of this resource node.
 
-      - <b>Configuration Modification</b>
+          ###
 
-        ####
+            - Option 1: Using <b><code>ppd config -w -p</code></b> command
+              >   💡 This command provides an interactive way to communicate with SDS and makes it possible to create the same wallet account for multiple resource nodes.
+              >
+              >   When asking `input bip39 mnemonic`,
+              >
+              >>   Input your mnemonic -> recovering an existing wallet account;
+              >>
+              >>   keep it blank -> generating a new wallet account
 
-        You will need to edit a few lines in the file `configs/config.yaml` to specify the blockchain you want to connect to. Please make the following changes:
-          ####
-  
-          - <b>Make sure/Change the SDS version</b>
-            
-            ####
-            make sure or change the SDS version section in the `configs/config.yaml` file as the following.
-
-            ```shell
-            Version:
-              AppVer: 7
-              MinAppVer: 7
-              Show: v0.7.0
-            ```
-            <br>
-
-          - <b>Connect to the Stratos-chain testnet</b>
-
-            ####
-
-            ```shell
-            StratosChainUrl: https://rest-tropos.thestratos.org:443
-            ```
-            > 💡 You can also configure it to the rest server of your own Stratos-chain full-node. Please refer to [rest-server](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1)#rest-server) document for more details.
-
-            <br>
-         
-          - <b>Designate the indexing node list</b>
-
-            ####
-
-            ```shell
-            SPList:
-            - P2PAddress: stsds1mr668mxu0lyfysypq88sffurm5skwjvjgxu2xt
-              P2PPublicKey: stsdspub1zcjduepq4v8yu6nzem787nfnwvzrfvpc5f7thktsqjts6xp4cy4a2j4rgm7sgdy4zy
-              NetworkAddress: 35.73.160.68:8888
-            - P2PAddress: stsds1ftcvm2h9rjtzlwauxmr67hd5r4hpxqucjawpz6
-              P2PPublicKey: stsdspub1zcjduepqq9rk5zwkzfnnszt5tqg524meeqd9zts0jrjtqk2ly2swm5phlc2qtrcgys
-              NetworkAddress: 46.51.251.196:8888
-            - P2PAddress: stsds12uufhp4wunhy2n8y5p07xsvy9htnp6zjr40tuw
-              P2PPublicKey: stsdspub1zcjduepqkst98p2642fv8eh8297ppx7xuzu7qjz67s9hjjhxjxs834md7e0s5rm3lf
-              NetworkAddress: 18.130.202.53:8888
-            - P2PAddress: stsds1wy6xupax33qksaguga60wcmxpk6uetxt3h5e3e
-              P2PPublicKey: stsdspub1zcjduepqyyfl7ljwc68jh2kuaqmy84hawfkak4fl2sjlpf8t3dd00ed2eqeqlm65ar
-              NetworkAddress: 35.74.33.155:8888
-            - P2PAddress: stsds1nds6cwl67pp7w4sa5ng5c4a5af9hsjknpcymxn
-              P2PPublicKey: stsdspub1zcjduepq6mz8w7dygzrsarhh76tnpz0hkqdq44u7usvtnt2qd9qgp8hs8wssl6ye0g
-              NetworkAddress: 52.13.28.64:8888
-            - P2PAddress: stsds1403qtm2t7xscav9vd3vhu0anfh9cg2dl6zx2wg
-              P2PPublicKey: stsdspub1zcjduepqzarvtl2ulqzw3t42dcxeryvlj6yf80jjchvsr3s8ljsn7c25y3hq2fv5qv
-              NetworkAddress: 3.9.152.251:8888
-            - P2PAddress: stsds1hv3qmnujlrug00frk86zxr0q23rnqcaquh62j2
-              P2PPublicKey: stsdspub1zcjduepqj69eeq07yfdgu4cdlupvga897zjqjakuru0qar5na7as4kjr7jgs0k7aln
-              NetworkAddress: 18.223.175.117:8888
-            ```
-        <br>
-
-          - <b>Change the value of `ChainId`</b>
-
-            ####
-
-            The value of `ChainId` is visible on [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
-            Currently, for the Tropos Incentive Testnet, set `ChainId` as:
-
-            ```shell
-             ChainId: tropos-3
-            ```
-            <br>
-
-          - <b>Set the value of `NetworkAddress`</b>
-
-            ####
-
-            Finally, make sure to set the `NetworkAddress` to your public IP address and port.
-            If your resource node is behind a router, you probably need to configure port forwarding on the router, like
+              Please refer to the following examples
 
               ```shell
-              # if your node is behind a router, you probably need to configure port forwarding on the router
-              Port: 18081
-              NetworkAddress: <your node external ip> 
+              # Make sure we are inside the root directory of the resource node
+              cd rsnode
+        
+              # to create config with interactive key creation
+              ppd config -w -p
               ```
-            > 💡 It is not the SPList's indexing node NetworkAddress
 
-             ##
+              <details>
+                  <summary><b>Example(recovering an existing wallet account)</b></summary>
+
+              ####    
+              You will get the same wallet account as your existing one
+
+              ```shell
+              # Make sure we are inside the root directory of the resource node
+              cd rsnode
+            
+              ppd config -w -p
+  
+              [INFO]2022/02/22 11:25:19 setting.go:125: The config at location /home/hong/stratos/sds0113/sds/rsnode2/configs/config.yaml does not exist
+              generating default config file
+              [INFO]2022/02/22 11:25:19 node.go:67: No P2P key specified in config. Attempting to create one...
+              Enter password:               # enter your P2P key password
+              Enter password again:
+              [INFO]2022/02/22 11:25:21 setting.go:251: finished changing configuration file  P2PAddress:  stsdsp2p1arpvg0wthng0yty06ay0uup3vw7k3upm586few
+              No wallet key specified in config. Attempting to create one...
+              Enter wallet nickname: wallet1            # enter your wallet nickname
+              Enter password:                           # enter your wallet key password
+              Enter password again:
+            
+              # Inputting the mnemonic phrase here will recovering an existing wallet account(mnemonic will not show on the screen). 
+              input bip39 mnemonic (leave blank to generate a new one)   # It is better to use copy and paste for inputting. 
+              input hd-path for the account, default: "m/44'/606'/0'/0/0" :      # Make sure to use the default hd-path
+              [INFO] 2022/02/22 11:25:34 setting.go:251: finished changing configuration file  WalletAddress:  st10t5chdnhx6myggwwhfq7q39hnjhzapau9yy6tv
+              save wallet password to config file: Y(es)/N(o): Y        # please input Y or Yes
+              save the mnemonic phase properly for future recover:
+              =======================================================================  
+              climb work able lock find blind fire cement exotic outdoor eyebrow panther repeat veteran prosper speak identify wolf mind decorate genre arctic bean gauge
+              =======================================================================
+              ```
+
+              </details>
+
+              <details>
+                    <summary><b>Example(creating a new wallet account)</b></summary>
+
+              ####
+              You will get a new wallet account
+
+              ```shell
+              # Make sure we are inside the root directory of the resource node
+              cd rsnode
+            
+              ppd config -w -p
+              [INFO]2022/02/14 10:19:09 setting.go:122: The config at location ./configs/config.yaml does not exist
+              generating default config file
+              [INFO]2022/02/14 10:19:09 node.go:67: No P2P key specified in config. Attempting to create one...
+              Enter password:                           # enter your P2P key password
+              Enter password again:
+              [INFO]2022/02/14 10:19:29 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p1k70qsfx70s2vkyn737hu3yj50ghrn5yz53dzwx
+              No wallet key specified in config. Attempting to create one...
+              Enter wallet nickname: wallet2            # enter your wallet nickname
+              Enter password:                           # enter your wallet key password
+              Enter password again:
+         
+              # Leaving the following blank will generate a new wallet account automatically.
+              input bip39 mnemonic (leave blank to generate a new one)  
+              generated mnemonic is :  
+              =======================================================================  
+              interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
+              =======================================================================
+  
+              input hd-path for the account, default: "m/44'/606'/0'/0/0" :           # Make sure to use the default hd-path
+              [INFO]2022/02/14 10:19:48 setting.go:245: finished changing configuration file  WalletAddress:  st1cmu0e9qlypg6j2ck8v5gfty6sxj2jszz84h8gf
+              save wallet password to config file: Y(es)/N(o): Y                      # please input Y or Yes
+              save the mnemonic phase properly for future recover:
+              =======================================================================  
+              interest liberty thrive maple trip fringe nurse deal fresh sport cool hip gate indoor brown mansion what table three wise design master warm apple
+              =======================================================================
+              ```
+
+              </details>
+
+              ###
+
+            - Option 2: Using <b>`ppd config`</b> and <b>`ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s`</b> commands
+
+              `ppd config`: generating a default config file
+
+              `ppd config accounts  -n <Wallet-Name> -p <Wallet-Password> -s`: adding wallet-name and password to the resource node, then save to configurations to`./configs/config.yaml`
+
+              ```shell
+              # Make sure we are inside the root directory of the resource node
+              cd rsnode
+        
+              # to create config without interactive key creation
+              ppd config
+            
+              # to create wallet key and p2p key
+              ppd config accounts -n <Wallet-Name> -p <Wallet-Password> -s
+              ```
+
+              <details>
+                  <summary><b>Example</b></summary>
+
+              ```shell
+              ppd config
+              [INFO]2022/02/14 12:27:36 setting.go:122: The config at location ./configs/config.yaml does not exist
+              generating default config file
+  
+              ppd config accounts  -n wallet2 -p 123 -s
+              generating new p2p key
+              [INFO]2022/02/14 12:38:17 setting.go:245: finished changing configuration file  P2PAddress:  stsdsp2p10kxlukmq8a50erv8f5s3mfx8endrrnnseeljlq
+              generated mnemonic is :  
+              =======================================================================  
+              climb work able lock find blind fire cement exotic outdoor eyebrow panther repeat veteran prosper speak identify wolf mind decorate genre arctic bean gauge
+              =======================================================================
+              ```
+
+              </details>
+
+          ###
+
+        - <b>Directory structure</b>
+
+          ####
+
+          After the above command executed successfully, Your `rsnode` folder should include directories and files similar to the following.
+
+            ```shell
+            .
+            ├── accounts
+            │   ├── st1zqs0dgctktdpr2rt4t2qt72lgxvxweufa42m9f.json
+            │   └── stsdsp2p1luy4zsjgr02ee9y50mzaddhd7vwh8jglwxj6k7.json
+            ├── configs
+            │   └── config.yaml
+            └── tmp
+                └── logs
+                    └── stdout.log
+            ```
+
+          >   `accounts` folder keeps important account info, including the `Wallet Address`(starting with `st1`) and `P2P Address`(starting with `stsdsp2p1`) of your SDS resource node.
+          >
+          >   `configs` folder includes all configurations for this SDS resource node. User may need to modify `configs/config.yaml` file to adapt to specific requirements for the Tropos Incentive Testnet
+          >
+          >   `tmp` folder is hols the logs and outputs.
+
+        <br>
+
+        - <b>Configuration Modification</b>
+
+          ####
+
+          You will need to edit a few lines in the file `configs/config.yaml` to specify the blockchain you want to connect to. Please make the following changes:
+          ####
+
+            - <b>Make sure/Change the SDS version</b>
+
+              ####
+              make sure or change the SDS version section in the `configs/config.yaml` file as the following.
+
+              ```shell
+              Version:
+                AppVer: 7
+                MinAppVer: 7
+                Show: v0.7.0
+              ```
+              <br>
+
+            - <b>Connect to the Stratos-chain testnet</b>
+
+              ####
+
+              ```shell
+              StratosChainUrl: https://rest-tropos.thestratos.org:443
+              ```
+              > 💡 You can also configure it to the rest server of your own Stratos-chain full-node. Please refer to [rest-server](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(Part1)#rest-server) document for more details.
+
+              <br>
+
+            - <b>Designate the indexing node list</b>
+
+              ####
+
+              ```shell
+              SPList:
+              - P2PAddress: stsds1mr668mxu0lyfysypq88sffurm5skwjvjgxu2xt
+                P2PPublicKey: stsdspub1zcjduepq4v8yu6nzem787nfnwvzrfvpc5f7thktsqjts6xp4cy4a2j4rgm7sgdy4zy
+                NetworkAddress: 35.73.160.68:8888
+              - P2PAddress: stsds1ftcvm2h9rjtzlwauxmr67hd5r4hpxqucjawpz6
+                P2PPublicKey: stsdspub1zcjduepqq9rk5zwkzfnnszt5tqg524meeqd9zts0jrjtqk2ly2swm5phlc2qtrcgys
+                NetworkAddress: 46.51.251.196:8888
+              - P2PAddress: stsds12uufhp4wunhy2n8y5p07xsvy9htnp6zjr40tuw
+                P2PPublicKey: stsdspub1zcjduepqkst98p2642fv8eh8297ppx7xuzu7qjz67s9hjjhxjxs834md7e0s5rm3lf
+                NetworkAddress: 18.130.202.53:8888
+              - P2PAddress: stsds1wy6xupax33qksaguga60wcmxpk6uetxt3h5e3e
+                P2PPublicKey: stsdspub1zcjduepqyyfl7ljwc68jh2kuaqmy84hawfkak4fl2sjlpf8t3dd00ed2eqeqlm65ar
+                NetworkAddress: 35.74.33.155:8888
+              - P2PAddress: stsds1nds6cwl67pp7w4sa5ng5c4a5af9hsjknpcymxn
+                P2PPublicKey: stsdspub1zcjduepq6mz8w7dygzrsarhh76tnpz0hkqdq44u7usvtnt2qd9qgp8hs8wssl6ye0g
+                NetworkAddress: 52.13.28.64:8888
+              - P2PAddress: stsds1403qtm2t7xscav9vd3vhu0anfh9cg2dl6zx2wg
+                P2PPublicKey: stsdspub1zcjduepqzarvtl2ulqzw3t42dcxeryvlj6yf80jjchvsr3s8ljsn7c25y3hq2fv5qv
+                NetworkAddress: 3.9.152.251:8888
+              - P2PAddress: stsds1hv3qmnujlrug00frk86zxr0q23rnqcaquh62j2
+                P2PPublicKey: stsdspub1zcjduepqj69eeq07yfdgu4cdlupvga897zjqjakuru0qar5na7as4kjr7jgs0k7aln
+                NetworkAddress: 18.223.175.117:8888
+              ```
+          <br>
+
+            - <b>Change the value of `ChainId`</b>
+
+              ####
+
+              The value of `ChainId` is visible on [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
+              Currently, for the Tropos Incentive Testnet, set `ChainId` as:
+
+              ```shell
+               ChainId: tropos-4
+              ```
+              <br>
+
+            - <b>Set the value of `NetworkAddress`</b>
+
+              ####
+
+              Finally, make sure to set the `NetworkAddress` to your public IP address and port.
+              If your resource node is behind a router, you probably need to configure port forwarding on the router, like
+
+                ```shell
+                # if your node is behind a router, you probably need to configure port forwarding on the router
+                Port: 18081
+                NetworkAddress: <your node external ip> 
+                ```
+              > 💡 It is not the SPList's indexing node NetworkAddress
+
+              ##
 
 </details>
 
@@ -1497,20 +1913,20 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
     ```shell
     updateStake <stakeDelta> <fee> <gas> <isIncrStake> 
     ```
-    > `stakeDelta` is the absolute amount of difference between the original and the updated stake. It should be a positive integer, in the unit of `ustos`.
-    >
-    > `isIncrStake` is a flag with `0` for decreasing the original stake and `1` for increasing the original stake.
-    >
-    > The other two parameters are the same as above.
-    > 
-    > When a resource node is suspended, use this command to update its state and re-start mining by increasing its stake.
+  > `stakeDelta` is the absolute amount of difference between the original and the updated stake. It should be a positive integer, in the unit of `ustos`.
+  >
+  > `isIncrStake` is a flag with `0` for decreasing the original stake and `1` for increasing the original stake.
+  >
+  > The other two parameters are the same as above.
+  >
+  > When a resource node is suspended, use this command to update its state and re-start mining by increasing its stake.
 
   Example:
     ```shell
     updateStake 1000000000 10000 1000000 1
     ```
   The above command will increase 1000000000 ustos to stake, use 10000 ustos for tx fee and 1000000 ustos for tx gas.
-  
+
 ###
 
 - <b>Purchase `ozone`</b>
@@ -1593,7 +2009,7 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
 
 - <b>List all uploaded files</b>
 
-  `list` or `ls`    
+  `list` or `ls`
 
   ####
 
@@ -1841,10 +2257,6 @@ You can input the following APIs in an explorer directly. We list some of them h
     <summary><b><code>Stratos-chain</code> Commands</b></summary>
 
 <br>
-
-* ['stchaincli' Commands(Part1)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1))
-
-* [stchaincli' Commands(Part2)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2))
 
 * ['stchaind' Commands](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands)
 
