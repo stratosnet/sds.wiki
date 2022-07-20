@@ -2167,7 +2167,7 @@ You can input the following APIs in an explorer directly. We list some of them h
 
       ####
 
-        ```http request
+        ```shell
         https://rest-tropos.thestratos.org/register/staking/owner/{owner wallet address}
         ```    
       ###
@@ -2176,7 +2176,7 @@ You can input the following APIs in an explorer directly. We list some of them h
 
       ####
 
-        ```http request
+        ```shell
         https://rest-tropos.thestratos.org/register/resource-node/{resource node network address}
         ```    
       ###
@@ -2185,7 +2185,7 @@ You can input the following APIs in an explorer directly. We list some of them h
 
       ####
 
-        ```http request
+        ```shell
         https://rest-tropos.thestratos.org/register/meta-node/{meta node network address}
         ```    
       ###
@@ -2194,7 +2194,7 @@ You can input the following APIs in an explorer directly. We list some of them h
 
       ####
 
-        ```http request
+        ```shell
         https://rest-tropos.thestratos.org/register/resource-count
         ```    
       ###
@@ -2203,7 +2203,7 @@ You can input the following APIs in an explorer directly. We list some of them h
 
       ####
 
-        ```http request
+        ```shell
         https://rest-tropos.thestratos.org/register/meta-count
         ```    
       ###
