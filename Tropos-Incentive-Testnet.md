@@ -1672,9 +1672,8 @@ This process depends on your operating system.
             ```shell
             .
             ├── accounts
-            │   ├── st1zqs0dgctktdpr2rt4t2qt72lgxvxweufa42m9f.json
-            │   └── stsdsp2p1luy4zsjgr02ee9y50mzaddhd7vwh8jglwxj6k7.json
-            ├── configs
+            │   ├── st10t5chdnhx6myggwwhfq7q39hnjhzapau9yy6tv.json
+            │   └── stsds1hez7aewx6srjtrw3064w3qy4dk22uv0cx7jxww.json
             │   └── config.toml
             └── tmp
                 └── logs
@@ -1702,10 +1701,10 @@ This process depends on your operating system.
               make sure or change the SDS version section in the `configs/config.toml` file as the following.
 
               ```shell
-              Version:
-                AppVer: 7
-                MinAppVer: 7
-                Show: v0.7.0
+              [version]
+                app_ver: 8
+                min_app_ver: 8
+                show: v0.8.0
               ```
               <br>
 
@@ -1714,39 +1713,43 @@ This process depends on your operating system.
               ####
 
               ```shell
-              StratosChainUrl: https://rest-tropos.thestratos.org:443
+              stratos_chain_url: https://rest-tropos.thestratos.org:443
               ```
-              > 💡 You can also configure it to the rest server of your own Stratos-chain full-node. Please refer to [rest-server](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#rest-server) document for more details.
-
               <br>
 
             - <b>Designate the indexing node list</b>
 
               ####
 
-              ```shell
-              SPList:
-              - P2PAddress: stsds1mr668mxu0lyfysypq88sffurm5skwjvjgxu2xt
-                P2PPublicKey: stsdspub1zcjduepq4v8yu6nzem787nfnwvzrfvpc5f7thktsqjts6xp4cy4a2j4rgm7sgdy4zy
-                NetworkAddress: 35.73.160.68:8888
-              - P2PAddress: stsds1ftcvm2h9rjtzlwauxmr67hd5r4hpxqucjawpz6
-                P2PPublicKey: stsdspub1zcjduepqq9rk5zwkzfnnszt5tqg524meeqd9zts0jrjtqk2ly2swm5phlc2qtrcgys
-                NetworkAddress: 46.51.251.196:8888
-              - P2PAddress: stsds12uufhp4wunhy2n8y5p07xsvy9htnp6zjr40tuw
-                P2PPublicKey: stsdspub1zcjduepqkst98p2642fv8eh8297ppx7xuzu7qjz67s9hjjhxjxs834md7e0s5rm3lf
-                NetworkAddress: 18.130.202.53:8888
-              - P2PAddress: stsds1wy6xupax33qksaguga60wcmxpk6uetxt3h5e3e
-                P2PPublicKey: stsdspub1zcjduepqyyfl7ljwc68jh2kuaqmy84hawfkak4fl2sjlpf8t3dd00ed2eqeqlm65ar
-                NetworkAddress: 35.74.33.155:8888
-              - P2PAddress: stsds1nds6cwl67pp7w4sa5ng5c4a5af9hsjknpcymxn
-                P2PPublicKey: stsdspub1zcjduepq6mz8w7dygzrsarhh76tnpz0hkqdq44u7usvtnt2qd9qgp8hs8wssl6ye0g
-                NetworkAddress: 52.13.28.64:8888
-              - P2PAddress: stsds1403qtm2t7xscav9vd3vhu0anfh9cg2dl6zx2wg
-                P2PPublicKey: stsdspub1zcjduepqzarvtl2ulqzw3t42dcxeryvlj6yf80jjchvsr3s8ljsn7c25y3hq2fv5qv
-                NetworkAddress: 3.9.152.251:8888
-              - P2PAddress: stsds1hv3qmnujlrug00frk86zxr0q23rnqcaquh62j2
-                P2PPublicKey: stsdspub1zcjduepqj69eeq07yfdgu4cdlupvga897zjqjakuru0qar5na7as4kjr7jgs0k7aln
-                NetworkAddress: 18.223.175.117:8888
+              ```toml
+              [[sp_list]]
+              p2p_address = 'stsds1mr668mxu0lyfysypq88sffurm5skwjvjgxu2xt'
+              p2p_public_key = 'stsdspub1zcjduepq4v8yu6nzem787nfnwvzrfvpc5f7thktsqjts6xp4cy4a2j4rgm7sgdy4zy'
+              network_address = '35.73.160.68:8888'
+              [[sp_list]]
+              p2p_address = 'stsds1ftcvm2h9rjtzlwauxmr67hd5r4hpxqucjawpz6'
+              p2p_public_key = 'tsdspub1zcjduepqq9rk5zwkzfnnszt5tqg524meeqd9zts0jrjtqk2ly2swm5phlc2qtrcgys'
+              network_address = '46.51.251.196:8888'
+              [[sp_list]]
+              p2p_address = 'stsds12uufhp4wunhy2n8y5p07xsvy9htnp6zjr40tuw'
+              p2p_public_key = 'stsdspub1zcjduepqkst98p2642fv8eh8297ppx7xuzu7qjz67s9hjjhxjxs834md7e0s5rm3lf'
+              network_address = '18.130.202.53:8888'
+              [[sp_list]]
+              p2p_address = 'stsds1wy6xupax33qksaguga60wcmxpk6uetxt3h5e3e'
+              p2p_public_key = 'stsdspub1zcjduepqyyfl7ljwc68jh2kuaqmy84hawfkak4fl2sjlpf8t3dd00ed2eqeqlm65ar'
+              network_address = '35.74.33.155:8888'
+              [[sp_list]]
+              p2p_address = 'stsds1nds6cwl67pp7w4sa5ng5c4a5af9hsjknpcymxn'
+              p2p_public_key = 'stsdspub1zcjduepq6mz8w7dygzrsarhh76tnpz0hkqdq44u7usvtnt2qd9qgp8hs8wssl6ye0g'
+              network_address = '52.13.28.64:8888'
+              [[sp_list]]
+              p2p_address = 'stsds1403qtm2t7xscav9vd3vhu0anfh9cg2dl6zx2wg'
+              p2p_public_key = 'stsdspub1zcjduepqzarvtl2ulqzw3t42dcxeryvlj6yf80jjchvsr3s8ljsn7c25y3hq2fv5qv'
+              network_address = '3.9.152.251:8888'
+              [[sp_list]]
+              p2p_address = 'stsds1hv3qmnujlrug00frk86zxr0q23rnqcaquh62j2'
+              p2p_public_key = 'stsdspub1zcjduepqj69eeq07yfdgu4cdlupvga897zjqjakuru0qar5na7as4kjr7jgs0k7aln'
+              network_address = '18.223.175.117:8888'
               ```
           <br>
 
@@ -1762,19 +1765,19 @@ This process depends on your operating system.
               ```
               <br>
 
-            - <b>Set the value of `NetworkAddress`</b>
+            - <b>Set the value of `network_address`</b>
 
               ####
 
-              Finally, make sure to set the `NetworkAddress` to your public IP address and port.
+              Finally, make sure to set the `network_address` to your public IP address and port.
               If your resource node is behind a router, you probably need to configure port forwarding on the router, like
 
                 ```shell
                 # if your node is behind a router, you probably need to configure port forwarding on the router
-                Port: 18081
-                NetworkAddress: <your node external ip> 
+                port = '18081'
+                network_address = 'your node external ip' 
                 ```
-              > 💡 It is not the SPList's indexing node NetworkAddress
+              > 💡 It is not the meta node network_address in [[sp_list]] section
 
               ##
 
@@ -1793,7 +1796,7 @@ This process depends on your operating system.
   You can get test tokens through the faucet API
 
   ```shell
-  curl -X POST https://faucet-tropos.thestratos.org/faucet/WALLET_ADDRESS
+  curl -X POST https://faucet-tropos.thestratos.org/wallet/WALLET_ADDRESS
   ```
 
     <br>
@@ -2164,8 +2167,8 @@ You can input the following APIs in an explorer directly. We list some of them h
 
       ####
 
-        ```shell
-        https://rest-tropos.thestratos.org/register/staking/owner/<owner wallet address>
+        ```http request
+        https://rest-tropos.thestratos.org/register/staking/owner/{owner wallet address}
         ```    
       ###
 
@@ -2173,8 +2176,8 @@ You can input the following APIs in an explorer directly. We list some of them h
 
       ####
 
-        ```shell
-        https://rest-tropos.thestratos.org/register/resource-nodes?network=<resource node network address>
+        ```http request
+        https://rest-tropos.thestratos.org/register/resource-node/{resource node network address}
         ```    
       ###
 
@@ -2182,8 +2185,8 @@ You can input the following APIs in an explorer directly. We list some of them h
 
       ####
 
-        ```shell
-        https://rest-tropos.thestratos.org/register/indexing-nodes/?network=<meta node network address>
+        ```http request
+        https://rest-tropos.thestratos.org/register/meta-node/{meta node network address}
         ```    
       ###
 
@@ -2195,7 +2198,7 @@ You can input the following APIs in an explorer directly. We list some of them h
       ####
 
         ```shell
-        https://rest-tropos.thestratos.org/pot/rewards/epoch/<epoch number>?wallet_address=<wallet address>
+        https://rest-tropos.thestratos.org/pot/rewards/epoch/{epoch}
         ```    
       ####
 
