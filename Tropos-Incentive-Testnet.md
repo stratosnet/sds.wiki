@@ -264,7 +264,7 @@ This process depends on your operating system.
           ```shell
           git clone https://github.com/stratosnet/stratos-chain.git
           cd stratos-chain
-          git checkout v0.8.0
+          git checkout tags/v0.8.0
           make build
           ```
           <br>
@@ -1441,7 +1441,7 @@ This process depends on your operating system.
     ```shell
     git clone https://github.com/stratosnet/sds.git
     cd sds
-    git checkout v0.7.0
+    git checkout v0.8.0
     make build
     ```
   Then you will find the binary executable `ppd` under the folder `target`
@@ -1515,7 +1515,7 @@ This process depends on your operating system.
             -h, --help             help for config
       
           Global Flags:
-            -c, --config string   configuration file path  (default "./configs/config.yaml")
+            -c, --config string   configuration file path  (default "./configs/config.toml")
             -r, --home string     path for the node (default "<root directory of your resource node>")
   
           Use "ppd config [command] --help" for more information about a command.
@@ -1559,7 +1559,7 @@ This process depends on your operating system.
             
               ppd config -w -p
   
-              [INFO]2022/02/22 11:25:19 setting.go:125: The config at location /home/hong/stratos/sds0113/sds/rsnode2/configs/config.yaml does not exist
+              [INFO]2022/02/22 11:25:19 setting.go:125: The config at location /home/hong/stratos/sds0113/sds/rsnode2/configs/config.toml does not exist
               generating default config file
               [INFO]2022/02/22 11:25:19 node.go:67: No P2P key specified in config. Attempting to create one...
               Enter password:               # enter your P2P key password
@@ -1594,7 +1594,7 @@ This process depends on your operating system.
               cd rsnode
             
               ppd config -w -p
-              [INFO]2022/02/14 10:19:09 setting.go:122: The config at location ./configs/config.yaml does not exist
+              [INFO]2022/02/14 10:19:09 setting.go:122: The config at location ./configs/config.toml does not exist
               generating default config file
               [INFO]2022/02/14 10:19:09 node.go:67: No P2P key specified in config. Attempting to create one...
               Enter password:                           # enter your P2P key password
@@ -1629,7 +1629,7 @@ This process depends on your operating system.
 
               `ppd config`: generating a default config file
 
-              `ppd config accounts  -n <Wallet-Name> -p <Wallet-Password> -s`: adding wallet-name and password to the resource node, then save to configurations to`./configs/config.yaml`
+              `ppd config accounts  -n <Wallet-Name> -p <Wallet-Password> -s`: adding wallet-name and password to the resource node, then save to configurations to`./configs/config.toml`
 
               ```shell
               # Make sure we are inside the root directory of the resource node
@@ -1647,7 +1647,7 @@ This process depends on your operating system.
 
               ```shell
               ppd config
-              [INFO]2022/02/14 12:27:36 setting.go:122: The config at location ./configs/config.yaml does not exist
+              [INFO]2022/02/14 12:27:36 setting.go:122: The config at location ./configs/config.toml does not exist
               generating default config file
   
               ppd config accounts  -n wallet2 -p 123 -s
@@ -1675,15 +1675,15 @@ This process depends on your operating system.
             │   ├── st1zqs0dgctktdpr2rt4t2qt72lgxvxweufa42m9f.json
             │   └── stsdsp2p1luy4zsjgr02ee9y50mzaddhd7vwh8jglwxj6k7.json
             ├── configs
-            │   └── config.yaml
+            │   └── config.toml
             └── tmp
                 └── logs
                     └── stdout.log
             ```
 
-          >   `accounts` folder keeps important account info, including the `Wallet Address`(starting with `st1`) and `P2P Address`(starting with `stsdsp2p1`) of your SDS resource node.
+          >   `accounts` folder keeps important account info, including the `Wallet Address`(starting with `st`) and `P2P Address`(starting with `stsds`) of your SDS resource node.
           >
-          >   `configs` folder includes all configurations for this SDS resource node. User may need to modify `configs/config.yaml` file to adapt to specific requirements for the Tropos Incentive Testnet
+          >   `configs` folder includes all configurations for this SDS resource node. User may need to modify `configs/config.toml` file to adapt to specific requirements for the Tropos Incentive Testnet
           >
           >   `tmp` folder is hols the logs and outputs.
 
@@ -1693,13 +1693,13 @@ This process depends on your operating system.
 
           ####
 
-          You will need to edit a few lines in the file `configs/config.yaml` to specify the blockchain you want to connect to. Please make the following changes:
+          You will need to edit a few lines in the file `configs/config.toml` to specify the blockchain you want to connect to. Please make the following changes:
           ####
 
             - <b>Make sure/Change the SDS version</b>
 
               ####
-              make sure or change the SDS version section in the `configs/config.yaml` file as the following.
+              make sure or change the SDS version section in the `configs/config.toml` file as the following.
 
               ```shell
               Version:
@@ -1716,7 +1716,7 @@ This process depends on your operating system.
               ```shell
               StratosChainUrl: https://rest-tropos.thestratos.org:443
               ```
-              > 💡 You can also configure it to the rest server of your own Stratos-chain full-node. Please refer to [rest-server](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(Part1)#rest-server) document for more details.
+              > 💡 You can also configure it to the rest server of your own Stratos-chain full-node. Please refer to [rest-server](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#rest-server) document for more details.
 
               <br>
 
@@ -2046,7 +2046,7 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
     │   ├── st1q26pj0hs7xf6s2l3mshlf2wyfl5282p68hjfm2.json
     │   └── stsdsp2p1dgwea3fxl22pleuuzfwg4ys7m6ur7j62fjlvck.json
     ├── configs
-    │   └── config.yaml
+    │   └── config.toml
     ├── download
     │   └── README.md     # downloaded file
     ├── peers
