@@ -1336,7 +1336,7 @@ There are some keywords that are widely used in SDS. We describe them as
 
 * `resource node`(`PP` node): Node that participates in the Stratos Resource Network by providing their disk/bandwidth/computation power to earn rewards in the Proof-of-Traffic(PoT) model.
 
-* `meta node`(`indexing node` or `SP` nodes): Node that manages the tasks in the Resource Network between resource nodes, including indexing all content, auditing the traffic report and communicating between Resource Network and Stratos-chain through a relay mechanism.
+* `meta node`(`SP` nodes): Node that manages the tasks in the Resource Network between resource nodes, including indexing all content, auditing the traffic report and communicating between Resource Network and Stratos-chain through a relay mechanism.
 
 * `active resource node`: A resource node that has been activated by depositing to the Stratos-chain and registering to a meta node. It is ready to receive tasks assigned by the meta node.
 
@@ -1717,7 +1717,7 @@ This process depends on your operating system.
               ```
               <br>
 
-            - <b>Designate the indexing node list</b>
+            - <b>Designate the meta node list</b>
 
               ####
 
@@ -2145,7 +2145,7 @@ You can input the following APIs in an explorer directly. We list some of them h
 - Check node registration status(`register` module)
   ####
 
-    - <b>Query total staking state of all registered resource nodes and indexing nodes</b>
+    - <b>Query total staking state of all registered resource nodes and meta nodes</b>
 
       ####
 
@@ -2190,6 +2190,24 @@ You can input the following APIs in an explorer directly. We list some of them h
         ```    
       ###
 
+    - <b>Get total number of registered resource nodes</b>
+
+      ####
+
+        ```http request
+        https://rest-tropos.thestratos.org/register/resource-count
+        ```    
+      ###
+  
+    - <b>Get total number of registered meta nodes</b>
+
+      ####
+
+        ```http request
+        https://rest-tropos.thestratos.org/register/meta-count
+        ```    
+      ###
+
 - Check PoT rewards(`PoT` module)
   ####
 
@@ -2198,7 +2216,7 @@ You can input the following APIs in an explorer directly. We list some of them h
       ####
 
         ```shell
-        https://rest-tropos.thestratos.org/pot/rewards/epoch/{epoch}
+        https://rest-tropos.thestratos.org/pot/rewards/wallet/{wallet_address}?epoch={epoch}
         ```    
       ####
 
@@ -2207,7 +2225,16 @@ You can input the following APIs in an explorer directly. We list some of them h
       ####
 
         ```shell
-        https://rest-tropos.thestratos.org/pot/rewards/wallet/<wallet address>
+        https://rest-tropos.thestratos.org/pot/rewards/wallet/{wallet_address}
+        ```  
+      ####
+
+    - <b>Query owner's Pot slashing info at a specific height</b>
+
+      ####
+
+        ```shell
+        https://rest-tropos.thestratos.org/pot/slashing/{wallet_adress}?height={height}
         ```  
       ####
 
