@@ -203,7 +203,7 @@ put FILE_PATH
 Example:
 
 ```shell
-put example/relayd2.yaml
+put example/relayd2.toml
 ```
 
 
@@ -258,7 +258,7 @@ Example:
 >ls
 Request Accepted
 >[INFO]2022/04/17 13:47:13 find_file.go:56: _______________________________
-[INFO]2022/04/17 13:47:13 find_file.go:61: File name: relayd1.yaml
+[INFO]2022/04/17 13:47:13 find_file.go:61: File name: relayd1.toml
 [INFO]2022/04/17 13:47:13 find_file.go:62: File hash: v05ahm53r94dpsj7o4na8qdj86ek8bpdvp7iab4o
 [INFO]2022/04/17 13:47:13 find_file.go:64: CreateTime : 1650217623
 ```
@@ -273,10 +273,10 @@ ls FILE_NAME
 Example:
 
 ```shell
->ls relayd1.yaml
+>ls relayd1.toml
 Request Accepted
 >[INFO]2022/04/17 13:48:38 find_file.go:56: _______________________________
-[INFO]2022/04/17 13:48:38 find_file.go:61: File name: relayd1.yaml
+[INFO]2022/04/17 13:48:38 find_file.go:61: File name: relayd1.toml
 [INFO]2022/04/17 13:48:38 find_file.go:62: File hash: v05ahm53r94dpsj7o4na8qdj86ek8bpdvp7iab4o
 [INFO]2022/04/17 13:48:38 find_file.go:64: CreateTime : 1650217623
 ```
@@ -300,7 +300,7 @@ get sdm://WALLET_ADDRESS/FILE_HASH
 │   ├── st1q26pj0hs7xf6s2l3mshlf2wyfl5282p68hjfm2.json
 │   └── stsdsp2p1dgwea3fxl22pleuuzfwg4ys7m6ur7j62fjlvck.json
 ├── configs
-│   └── config.yaml
+│   └── config.toml
 ├── download
 │   └── README.md     # downloaded file
 ├── peers
@@ -310,7 +310,7 @@ get sdm://WALLET_ADDRESS/FILE_HASH
 
 ```
 
-> The `download` folder is defined by `DownloadPath` in the file `configs/config.yaml` under the root directory of your resource node.
+> The `download` folder is defined by `DownloadPath` in the file `configs/config.toml` under the root directory of your resource node.
 
 Example:
 
@@ -367,7 +367,7 @@ Example:
 >allshare
 Request Accepted
 >[INFO]2022/04/18 10:42:44 share.go:62: _______________________________
-[INFO]2022/04/18 10:42:44 share.go:63: file_name: relayd2.yaml
+[INFO]2022/04/18 10:42:44 share.go:63: file_name: relayd2.toml
 [INFO]2022/04/18 10:42:44 share.go:64: file_hash: v05ahm50kbfha74f8lnk8s262msir1jjo5s4r140
 [INFO]2022/04/18 10:42:44 share.go:65: file_size: 517
 [INFO]2022/04/18 10:42:44 share.go:66: link_time: 1649986367
@@ -375,7 +375,7 @@ Request Accepted
 [INFO]2022/04/18 10:42:44 share.go:68: ShareId: af1cd5df0f67b826
 [INFO]2022/04/18 10:42:44 share.go:69: ShareLink: rEs40y_af1cd5df0f67b826
 [INFO]2022/04/18 10:42:44 share.go:62: _______________________________
-[INFO]2022/04/18 10:42:44 share.go:63: file_name: relayd1_copy.yaml
+[INFO]2022/04/18 10:42:44 share.go:63: file_name: relayd1_copy.toml
 [INFO]2022/04/18 10:42:44 share.go:64: file_hash: v05ahm53rvlvavfj404ngc6q47uecv3n8nvjmas0
 [INFO]2022/04/18 10:42:44 share.go:65: file_size: 478
 [INFO]2022/04/18 10:42:44 share.go:66: link_time: 1649986770
@@ -402,7 +402,7 @@ Example:
 >getsharefile T5Nunp_70abaac12d873bac
 Request Accepted
 >[INFO]2022/04/18 10:47:11 share.go:160: get RspGetShareFile RES_SUCCESS request success
-[INFO]2022/04/18 10:47:11 share.go:165: FileInfo: [file_size:517  file_hash:"v05ahm51i7l9ja80kcl69h6vllf8ikfeq3olfqk0"  file_name:"relayd3.yaml"  create_time:1650029808  owner_wallet_address:"st1jw73xjh9h9la95dnautnqq9rdm6k4d3jl3rpz5"  share_link:"T5Nunp_70abaac12d873bac"]
+[INFO]2022/04/18 10:47:11 share.go:165: FileInfo: [file_size:517  file_hash:"v05ahm51i7l9ja80kcl69h6vllf8ikfeq3olfqk0"  file_name:"relayd3.toml"  create_time:1650029808  owner_wallet_address:"st1jw73xjh9h9la95dnautnqq9rdm6k4d3jl3rpz5"  share_link:"T5Nunp_70abaac12d873bac"]
 [INFO]2022/04/18 10:47:12 query_file_info.go:213: get，RspFileStorageInfo
 [INFO]2022/04/18 10:47:12 query_file_info.go:218: download starts: 
 [INFO]2022/04/18 10:47:13 client.go:52: connect success
@@ -540,7 +540,7 @@ password:
 
 ## `config`
 
-Set config key value pairs in the file `configs/config.yaml`, separated by one space(note: no quotes for string input).
+Set config key value pairs in the file `configs/config.toml`, separated by one space(note: no quotes for string input).
 
 ```shell
 config <key> <value>
