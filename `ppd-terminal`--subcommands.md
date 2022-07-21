@@ -540,7 +540,7 @@ password:
 
 ## `config`
 
-Set config key value pairs in the file `configs/config.yaml`, separated by one space(note: no quote for string input).
+Set config key value pairs in the file `configs/config.yaml`, separated by one space(note: no quotes for string input).
 
 ```shell
 config <key> <value>
