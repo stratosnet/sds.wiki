@@ -310,7 +310,7 @@ get sdm://WALLET_ADDRESS/FILE_HASH
 
 ```
 
-> The `download` folder is defined by `DownloadPath` in the file `configs/config.toml` under the root directory of your resource node.
+> The `download` folder is defined by `download_path` in the file `configs/config.toml` under the root directory of your resource node.
 
 Example:
 
@@ -518,7 +518,7 @@ save the mnemonic phase properly for future recovery:
 possible wrap snake retreat offer tuna soon rug skull behave inch table galaxy eyebrow people mansion obscure swallow motion record hen mom sample energy
 ======================================================================= 
 
-[INFO]2022/04/18 10:50:02 config.go:186: Wallet st1z0aa7a8t8hyul843h4dtpaaz06ss7zq5wmlrtr has been generated successfull
+[INFO]2022/04/18 10:50:02 config.go:186: Wallet st1z0aa7a8t8hyul843h4dtpaaz06ss7zq5wmlrtr has been generated successful
 ```
 
 ## `login`
