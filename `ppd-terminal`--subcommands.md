@@ -297,11 +297,11 @@ get sdm://WALLET_ADDRESS/FILE_HASH
 ```shell
 .
 ├── accounts
-│   ├── st1q26pj0hs7xf6s2l3mshlf2wyfl5282p68hjfm2.json
-│   └── stsdsp2p1dgwea3fxl22pleuuzfwg4ys7m6ur7j62fjlvck.json
+│   ├── st1la7aj36gk88puz3026t3mkqfeu4q8paj3rs4gk.json
+│   └── stsds1x5cse46ru8phd0435ncm04vh4mzj8ntp8rtpu4.json
 ├── configs
 │   └── config.toml
-├── download
+├── download                # default downloading dir
 │   └── README.md     # downloaded file
 ├── peers
 │   └── pp-list
@@ -481,7 +481,7 @@ Example:
 
 ```shell
 >ver
-version: v0.7.0
+version: v0.8.0
 ```
 
 ## `deactivate`
