@@ -501,7 +501,7 @@ Example:
 create a new wallet or recover an existing wallet, input password after prompt
 
 ```shell
-newwallet <walletName>
+newwallet <wallet_name>
 ```
 
 Example:
@@ -525,7 +525,7 @@ possible wrap snake retreat offer tuna soon rug skull behave inch table galaxy e
 unlock and log in wallet, input password in prompt
 
 ```shell
-login <wallet-address>
+login <wallet_address>
 ```
 
 Example:
@@ -540,7 +540,7 @@ password:
 
 ## `config`
 
-Set config key value pairs in the file `configs/config.yaml`, separated by one space.
+Set config key value pairs in the file `configs/config.yaml`, separated by one space(note: no quote for string input).
 
 ```shell
 config <key> <value>
@@ -548,5 +548,5 @@ config <key> <value>
 Example:
 
 ```shell
-config WalletPassword "stratos"
+config wallet_password stratos
 ```
