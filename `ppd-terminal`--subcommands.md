@@ -22,9 +22,9 @@ putstream <filepath>                                            upload video fil
 list <filename>                                                 query uploaded file by self
 list                                                            query all files
 delete <filehash>                                               delete file
-get <sdm://account/filehash>                                    download file, need to consume ozone
+get <sdm://account/filehash> <saveAs>                           download file, need to consume ozone
         e.g: get sdm://st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg/e2ba7fd2390aad9213f2c60854e2b7728c6217309fcc421de5aacc7d4019a4fe
-sharefile <filehash> <expiry> <private>                         share an uploaded file
+sharefile <filehash> <duration> <is_private>                    share an uploaded file
 allshare                                                        list all shared files
 getsharefile <sharelink> <password>                             download a shared file, need to consume ozone
 cancelshare <shareID>                                           cancel a shared file
@@ -44,15 +44,15 @@ Example:
 ```shell
 >rp
 Request Accepted
->[INFO]2022/04/17 10:06:14 register_new_pp.go:25: get RspRegisterNewPP
-[INFO]2022/04/17 10:06:14 register_new_pp.go:31: get RspRegisterNewPP RES_SUCCESS 
-[INFO]2022/04/17 10:06:14 register_new_pp.go:39: registered as PP successfully, you can deposit by `activate`
+
+...
+
 ```
 
 > 💡 After receiving the response `registered as PP successfully, you can deposit by activate`, you can execute the next `activate` command to activate your resource node.
-> 
+>
 > `rp` or `registerpeer` command may raise an error because of its CPU chips which are not supported by SDS currently. e.g.,
-> 
+>
 ```shell
 # Run on Macs with an Arm-based M1 chip
 
@@ -80,33 +80,21 @@ Example:
 ```shell
 >activate 10000000000 10000 1000000
 Request Accepted
->[INFO]2022/04/17 13:11:45 activate.go:49: Sending activate message to SP: 34.218.184.132:8888, from: stsds16yqtx05m5m8f3u7rm703qxqty48gd8wev2hht8
-[INFO]2022/04/17 13:11:45 activate.go:62: get RspActivatePP RES_SUCCESS 
-[INFO]2022/04/17 13:11:49 rest.go:265: {"height":"261210","txhash":"3B51B7C868BFA365C4D48EDB5C022287DA1B0D005002522427516D8579953EF2","raw_log":"[{\"msg_index\":0,\"log\":\"\",\"events\":[{\"type\":\"create_resource_node\",\"attributes\":[{\"key\":\"sender\",\"value\":\"st14fhdl3ql7jdf87vhv5m4h89zu0y73456dy2fpa\"},{\"key\":\"network_address\",\"value\":\"stsds16yqtx05m5m8f3u7rm703qxqty48gd8wev2hht8\"},{\"key\":\"pub_key\",\"value\":\"1624de6420e29af4f41ae8a0e600fd2848777e9eb0c709b2211c77fe7776a319080374cd31\"},{\"key\":\"ozone_limit_changes\",\"value\":\"10000000000000\"},{\"key\":\"initial_stake\",\"value\":\"10000000000\"}]},{\"type\":\"message\",\"attributes\":[{\"key\":\"action\",\"value\":\"create_resource_node\"},{\"key\":\"module\",\"value\":\"register\"},{\"key\":\"sender\",\"value\":\"st14fhdl3ql7jdf87vhv5m4h89zu0y73456dy2fpa\"}]}]}]","logs":[{"msg_index":0,"log":"","events":[{"type":"create_resource_node","attributes":[{"key":"sender","value":"st14fhdl3ql7jdf87vhv5m4h89zu0y73456dy2fpa"},{"key":"network_address","value":"stsds16yqtx05m5m8f3u7rm703qxqty48gd8wev2hht8"},{"key":"pub_key","value":"1624de6420e29af4f41ae8a0e600fd2848777e9eb0c709b2211c77fe7776a319080374cd31"},{"key":"ozone_limit_changes","value":"10000000000000"},{"key":"initial_stake","value":"10000000000"}]},{"type":"message","attributes":[{"key":"action","value":"create_resource_node"},{"key":"module","value":"register"},{"key":"sender","value":"st14fhdl3ql7jdf87vhv5m4h89zu0y73456dy2fpa"}]}]}],"gas_wanted":"1000000","gas_used":"89758"}
-[INFO]2022/04/17 13:11:49 activate.go:79: The activation transaction was broadcast
-[INFO]2022/04/17 13:11:54 activate.go:95: get RspActivatedPP RES_SUCCESS 
-[INFO]2022/04/17 13:11:54 activate.go:98: `This PP node is now active`
-[INFO]2022/04/17 13:11:54 start.go:39: SendMessage(conn, req, header.ReqRegister) to SP
-[INFO]2022/04/17 13:11:55 register_to_sp.go:58: get RspRegister &{34.218.184.132:8888 {0xbdeb40 0xbdf000 0xbdec40 0xbdebc0 100 false true true 7} 0 0xc000592c40 0xc0004968a0 0xc0004968c0 0xc00023cde0 0xc00023ce40 {0 0} 34.218.184.132:8888 [] 0xc000498140 0x5088a0 [0xc000cb0230 0xc000cb02a0] 74 0 0xc000496840 0xc000496848 0 0xc000496860 0 0xc000496868 863 0xc000496880 1284 0xc000496888 false}
-[INFO]2022/04/17 13:11:55 register_to_sp.go:63: target.RspRegister stsds16yqtx05m5m8f3u7rm703qxqty48gd8wev2hht8
-[INFO]2022/04/17 13:11:55 register_to_sp.go:70: get RspRegister  RES_SUCCESS 
-[INFO]2022/04/17 13:11:55 register_to_sp.go:78: Register successful 
-[INFO]2022/04/17 13:11:56 register_to_sp.go:100: This node is suspended. A request to unsuspend has been sent. The node will start mining automatically if the request is successful.
-[INFO]2022/04/17 13:12:08 register_to_sp.go:104: `start mining`
-[INFO]2022/04/17 13:12:08 pp.go:39: StartListenServer!!!  18097
+>[INFO]2022/07/20 16:58:13 activate.go:49: Sending activate message to SP: 127.0.0.1:38888, from: stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv
+[INFO]2022/07/20 16:58:13 activate.go:62: get RspActivatePP RES_SUCCESS
 ...
 
 ```
 > The response `This PP node is now active` means that the resource node has been activated successfully.
-> 
-> After the resource node has been activated, it is initially suspended and a request will be sent automatically to unsuspend it. 
+>
+> After the resource node has been activated, it is initially suspended and a request will be sent automatically to unsuspend it.
 > Just wait for a second to get the response `start mining`
-> 
+>
 > The response `start mining` indicates that the resource node has started to mining.
 
 ## `startmining`(deprecated)
 Resource node will start to receive tasks from meta nodes and thus gain mining rewards.
-From SDS v0.7.0, user does not need to use this command any more since resource node will start mining automatically when the status of a resource node is `Mining: ONLINE`.   
+From SDS v0.7.0, user does not need to use this command any more since resource node will start mining automatically when the status of a resource node is `Mining: ONLINE`.
 
 Example:
 ```shell
@@ -124,13 +112,13 @@ Example:
 ```shell
 >status
 Request Accepted
->[INFO]2022/04/07 17:00:08 get_pp_status.go:70: *** current node status ***
-Activation: Active | Mining: ONLINE | Initial tier: 1 | Ongoing tier: 1 | Weight score: 5000
+>[INFO]2022/07/20 18:14:08 get_pp_status.go:68: *** current node status ***
+Activation: Active | Mining: ONLINE | Initial tier: 2 | Ongoing tier: 2 | Weight score: 5000
 ```
-> 💡 `Activation` indicates the activation state of a resource node, including `Active`, `Inactive` and `Unbonding`. 
-> 
-> `Mining` indicates the mining state of a resource node, including `ONLINE`, `OFFLINE` and `SUSPEND`. 
-> 
+> 💡 `Activation` indicates the activation state of a resource node, including `Active`, `Inactive` and `Unbonding`.
+>
+> `Mining` indicates the mining state of a resource node, including `ONLINE`, `OFFLINE` and `SUSPEND`.
+>
 > When a resource node becomes `Mining: SUSPEND` due to its poor performance, user may use `updateStake` command to update its state and re-start mining by increasing its stake.
 
 
@@ -152,55 +140,23 @@ The following command will increase 1000000000ustos to stake, use 10000ustos for
 
 ```shell
 >updateStake 1000000000 10000 1000000 1
-[INFO]2022/04/18 10:38:02 update_stake.go:24: Sending update stake message to SP! stsds1h77uqmj2snxcx27jrefjm4lp4tuug2k8mw888f
-[INFO]2022/04/18 10:38:02 client.go:52: connect success
 Request Accepted
->[INFO]2022/04/18 10:38:02 update_stake.go:37: get RspUpdateStakePP RES_SUCCESS 
-[INFO]2022/04/18 10:38:02 rest.go:265: {"height":"0","txhash":"0D27BB7E5B5E34FA2E0DE0853FED8235FBC36F817521E2EA6280A7327D1705FC","raw_log":"[]"}
-[INFO]2022/04/18 10:38:02 update_stake.go:51: The UpdateStake transaction was broadcast
-[INFO]2022/04/18 10:38:04 update_stake.go:62: get RspUpdatedStakePP, StakeBalance: 15940073499, NodeTier: 2, Weight_Score: 5000
+>[INFO]2022/07/20 18:15:33 update_stake.go:24: Sending update stake message to SP! stsds15j54vexnus888ns58veetjwey8s8vn2cc3zkkz
+[INFO]2022/07/20 18:15:33 update_stake.go:37: get RspUpdateStakePP RES_SUCCESS 
+
+...
+
+[INFO]2022/07/20 18:15:34 update_stake.go:51: The UpdateStake transaction was broadcast
+[INFO]2022/07/20 18:15:34 update_stake.go:62: get RspUpdatedStakePP, StakeBalance: 11000000000, NodeTier: 2, Weight_Score: 5000
 ```
 
-> 💡 When a resource node is `Mining: SUSPEND` due to poor performance(e.g., frequently offline, task uncompleted, unstable connection, unreachable node, etc.), 
-> use this command to update its state and re-start mining by increasing its stake. 
+> 💡 When a resource node is `Mining: SUSPEND` due to poor performance(e.g., frequently offline, task uncompleted, unstable connection, unreachable node, etc.),
+> use this command to update its state and re-start mining by increasing its stake.
 
-Example:
-
-```shell
-[INFO]2022/04/18 10:31:59 register_to_sp.go:100: This node is suspended due to bad performance, cannot start mining
->updateStake 1000000000 10000 1000000 1
-[INFO]2022/04/18 10:38:02 update_stake.go:24: Sending update stake message to SP! stsds1h77uqmj2snxcx27jrefjm4lp4tuug2k8mw888f
-[INFO]2022/04/18 10:38:02 client.go:52: connect success
-Request Accepted
->[INFO]2022/04/18 10:38:02 update_stake.go:37: get RspUpdateStakePP RES_SUCCESS 
-[INFO]2022/04/18 10:38:02 rest.go:265: {"height":"0","txhash":"0D27BB7E5B5E34FA2E0DE0853FED8235FBC36F817521E2EA6280A7327D1705FC","raw_log":"[]"}
-[INFO]2022/04/18 10:38:02 update_stake.go:51: The UpdateStake transaction was broadcast
-[INFO]2022/04/18 10:38:04 update_stake.go:62: get RspUpdatedStakePP, StakeBalance: 15940073499, NodeTier: 2, Weight_Score: 5000
->status
-Request Accepted
->[INFO]2022/04/18 10:38:18 get_pp_status.go:70: *** current node status ***
-Activation: Active | Mining: SUSPEND | Initial tier: 2 | Ongoing tier: 2 | Weight score: 5000
-[INFO]2022/04/18 10:38:20 client.go:52: connect success
-[INFO]2022/04/18 10:38:20 start.go:39: SendMessage(conn, req, header.ReqRegister) to SP
-[INFO]2022/04/18 10:38:20 register_to_sp.go:58: get RspRegister &{54.212.112.93:8888 {0xbdeb40 0xbdf000 0xbdec40 0xbdebc0 100 false true true 7} 0 0xc000010008 0xc0010fe0d0 0xc0010fe0e0 0xc00110c120 0xc00110c180 {0 0} 54.212.112.93:8888 [] 0xc000e28080 0x5088a0 [0xc000c40a80 0xc000c40c40] 74 0 0xc0010fe0a0 0xc0010fe0a8 460 0xc0010fe0b0 0 0xc0010fe0b8 0 0xc0010fe0c0 0 0xc0010fe0c8 false}
-[INFO]2022/04/18 10:38:20 register_to_sp.go:63: target.RspRegister stsds1h77uqmj2snxcx27jrefjm4lp4tuug2k8mw888f
-[INFO]2022/04/18 10:38:20 register_to_sp.go:70: get RspRegister  RES_SUCCESS 
-[INFO]2022/04/18 10:38:20 register_to_sp.go:78: Register successful 
-[INFO]2022/04/18 10:38:21 register_to_sp.go:100: This node is suspended. A request to unsuspend has been sent. The node will start mining automatically if the request is successful.
-[INFO]2022/04/18 10:38:32 register_to_sp.go:104: start mining
-[INFO]2022/04/18 10:38:33 register_to_sp.go:104: start mining
-[INFO]2022/04/18 10:38:35 peer_list.go:186: #pp_in_list:[0], #pp_connected:[0]
-[INFO]2022/04/18 10:38:36 peer_list.go:186: #pp_in_list:[0], #pp_connected:[0]
->status
-Request Accepted
->[INFO]2022/04/18 10:38:42 get_pp_status.go:70: *** current node status ***
-Activation: Active | Mining: ONLINE | Initial tier: 2 | Ongoing tier: 2 | Weight score: 5000
-
-```
 
 ## `prepay`
 Ozone is the unit of traffic used by SDS. Operations involving network traffic require ozone to be executed.
-User can always `prepay` stos to get Ozone any time before uploading/downloading files. 
+User can always `prepay` stos to get Ozone any time before uploading/downloading files.
 
 ```shell
 prepay <purchaseAmount> <feeAmount> <gasAmount>
@@ -213,11 +169,9 @@ Example:
 
 ```shell
 >prepay 10000000000 10000 1000000
-[INFO]2022/04/17 13:40:35 prepay.go:22: Sending prepay message to SP! st14fhdl3ql7jdf87vhv5m4h89zu0y73456dy2fpa
 Request Accepted
->[INFO]2022/04/17 13:40:35 prepay.go:35: get RspPrepay RES_SUCCESS 
-[INFO]2022/04/17 13:40:35 rest.go:265: {"height":"0","txhash":"D8E873542EC2AB6FD723BCC816C922D18B413BCE02991DA6EE83E1ED505B1BEA","raw_log":"[]"}
-[INFO]2022/04/17 13:40:35 prepay.go:44: The prepay transaction was broadcast
+>[INFO]2022/07/20 18:18:57 prepay.go:22: Sending prepay message to SP! st10t5chdnhx6myggwwhfq7q39hnjhzapau9yy6tv
+[INFO]2022/07/20 18:18:57 prepay.go:35: get RspPrepay RES_SUCCESS
 ```
 
 ## `getoz`
@@ -386,8 +340,8 @@ sharefile FILE_HASH EXPIRY_TIME PRIVATE
 > `EXPIRY_TIME` is time period(in seconds) when the file share expires. Put `0` for unlimited time.
 >
 > `PRIVATE` is whether the file share should be protected by a password. Put `0` for no password, and `1` for a password.
-> 
-> After this command has been executed successfully, SDS will provide a password to this shared file, like ` SharePassword 3gxw`. 
+>
+> After this command has been executed successfully, SDS will provide a password to this shared file, like ` SharePassword 3gxw`.
 > Please keep this password for future use.
 
 Example:
@@ -439,7 +393,7 @@ getsharefile ShareLink PASSWORD
 > Leave the `PASSWORD` blank if it's a public shared file.
 >
 > `ShareLink` could be found when your use `allshare` to list all available shared files.
-> 
+>
 > The downloaded files will be saved into the folder `download` by default under the root directory of your resource node.
 
 Example:
