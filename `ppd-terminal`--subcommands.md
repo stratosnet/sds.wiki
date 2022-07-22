@@ -37,7 +37,7 @@ status                                                          get current reso
 ```
 
 ## `rp` or `registerpeer`
-Register a PP node to an SP(meta, or indexing) node.
+Register a PP node to an SP(meta) node.
 
 Example:
 
