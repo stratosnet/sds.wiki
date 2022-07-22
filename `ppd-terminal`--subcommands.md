@@ -184,13 +184,13 @@ getoz <walletAddress>
 Example:
 
 ```shell
->getoz st1jw73xjh9h9la95dnautnqq9rdm6k4d3jl3rpz5
+>getoz st14d6vt45ws2fz9kgma5wlcfc283xr6pqgp3sklu
 input password
 password: 
-[INFO]2022/04/18 10:51:33 terminal_cmd.go:50: find file: /home/hong/stratos/tropos/qb1094/devsds/sds/rsnode-dev/accounts/st1jw73xjh9h9la95dnautnqq9rdm6k4d3jl3rpz5.json
+[INFO]2022/07/21 16:59:20 terminal_cmd.go:50: find file: /Users/jialbai/GolandProjects/sds/example/network/appendnode/accounts/st14d6vt45ws2fz9kgma5wlcfc283xr6pqgp3sklu.json
+[INFO]2022/07/21 16:59:20 get_wallet_oz.go:16: Querying current ozone balance of the wallet: st14d6vt45ws2fz9kgma5wlcfc283xr6pqgp3sklu
 Request Accepted
->[INFO]2022/04/18 10:51:33 get_wallet_oz.go:16: Querying current ozone balance of the wallet: st1jw73xjh9h9la95dnautnqq9rdm6k4d3jl3rpz5
-[INFO]2022/04/18 10:51:33 get_wallet_oz.go:32: get GetWalletOz RSP, the current ozone balance of st1jw73xjh9h9la95dnautnqq9rdm6k4d3jl3rpz5 = 10011337510779
+[INFO]2022/07/21 16:59:20 get_wallet_oz.go:32: get GetWalletOz RSP, the current ozone balance of st14d6vt45ws2fz9kgma5wlcfc283xr6pqgp3sklu = 20646766169154
 ```
 
 ## `put`
