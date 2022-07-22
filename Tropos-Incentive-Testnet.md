@@ -2041,6 +2041,8 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
   >
   > You can view the file hash for each of your files when your `list` your uploaded files.
   >
+  > You can use an optional parameter `SAVE_AS` to rename the file after downloading
+  > 
   > The downloaded file will be saved into `download` folder by default under the root directory of the SDS resource node, like
 
   ```shell
