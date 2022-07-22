@@ -1241,7 +1241,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
   > 💡
   > * The current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
   > * In the testing phase, `--keyring-backend=test`
-  > * Make sure your `from address` wallet has enough tokens
+  > * Make sure your `<from address>` has enough tokens
   > * Please wait for around 7 seconds for block generation after a transaction.
 
   <details>
@@ -1258,7 +1258,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
     * `amount`: 100000000ustos
 
       ```shell
-      ./stchaind tx bank send  st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0 st123wun5lnwerdrt0mk2uxtusgawpfr228a0sseg 100000000ustos --chain-id=testchain_1-1  --keyring-backend=test --home=./node/stchaind --gas=auto -y
+      ./stchaind tx bank send st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0 st123wun5lnwerdrt0mk2uxtusgawpfr228a0sseg 100000000ustos --chain-id=tropos-4  --keyring-backend=test --gas=auto -y
       gas estimate: 443096
       code: 0
       codespace: ""
@@ -1441,7 +1441,7 @@ This process depends on your operating system.
     ```shell
     git clone https://github.com/stratosnet/sds.git
     cd sds
-    git checkout v0.8.0
+    git checkout tags/v0.8.0
     make build
     ```
   Then you will find the binary executable `ppd` under the folder `target`
