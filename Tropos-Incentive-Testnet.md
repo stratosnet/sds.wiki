@@ -1712,8 +1712,8 @@ This process depends on your operating system.
 
               ####
 
-              ```shell
-              stratos_chain_url: https://rest-tropos.thestratos.org:443
+              ```toml
+              stratos_chain_url = 'https://rest-tropos.thestratos.org:443' 
               ```
               <br>
 
