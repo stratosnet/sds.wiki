@@ -312,7 +312,7 @@ This process depends on your operating system.
     <br>
 
     <details>
-    <summary><b>Sample of config.toml</b></summary>
+    <summary><b>Example of config.toml</b></summary>
             
       # This is a TOML config file.
       # For more information, see https://github.com/toml-lang/toml
