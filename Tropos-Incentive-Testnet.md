@@ -1700,11 +1700,11 @@ This process depends on your operating system.
               ####
               make sure or change the SDS version section in the `configs/config.toml` file as the following.
 
-              ```shell
+              ```toml
               [version]
-                app_ver: 8
-                min_app_ver: 8
-                show: v0.8.0
+                app_ver = 8
+                min_app_ver = 8
+                show = 'v0.8.0'
               ```
               <br>
 
@@ -1753,15 +1753,15 @@ This process depends on your operating system.
               ```
           <br>
 
-            - <b>Change the value of `ChainId`</b>
+            - <b>Change the value of `chain_id`</b>
 
               ####
 
-              The value of `ChainId` is visible on [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
-              Currently, for the Tropos Incentive Testnet, set `ChainId` as:
+              The value of `chain_id` is visible on [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
+              Currently, for the Tropos Incentive Testnet, set `chain_id` as:
 
               ```shell
-               ChainId: tropos-4
+               chain_id = tropos-4
               ```
               <br>
 
@@ -1772,7 +1772,7 @@ This process depends on your operating system.
               Finally, make sure to set the `network_address` to your public IP address and port.
               If your resource node is behind a router, you probably need to configure port forwarding on the router, like
 
-                ```shell
+                ```toml
                 # if your node is behind a router, you probably need to configure port forwarding on the router
                 port = '18081'
                 network_address = 'your node external ip' 
@@ -2075,12 +2075,12 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
   ####
 
     ```shell
-    sharefile FILE_HASH EXPIRY_TIME PRIVATE
+    sharefile FILE_HASH DURATION IS_PRIVATE
     ```
 
-  > `EXPIRY_TIME` is the time period(in seconds) when the file share expires. Put `0` for unlimited time.
+  > `DURATION` is the time period(in seconds) when the file share expires. Put `0` for unlimited time.
   >
-  > `PRIVATE` is whether the file share should be protected by a password. Put `0` for no password, and `1` for a password.
+  > `IS_PRIVATE` is whether the file shared should be protected by a password. Put `0` for no password, and `1` for a password.
   >
   > After this command has been executed successfully, SDS will provide a password to this shared file, like ` SharePassword 3gxw`. Please keep this password for future use.
 
