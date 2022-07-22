@@ -2035,7 +2035,7 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
   ####
 
     ```shell
-    get sdm://WALLET_ADDRESS/FILE_HASH
+    get sdm://WALLET_ADDRESS/FILE_HASH SAVE_AS
     ```
   > 💡 Every file uploaded to SDS is attributed with a unique file hash.
   >
@@ -2050,7 +2050,7 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
     │   └── stsdsp2p1dgwea3fxl22pleuuzfwg4ys7m6ur7j62fjlvck.json
     ├── configs
     │   └── config.toml
-    ├── download
+    ├── download          # default downloading dir  
     │   └── README.md     # downloaded file
     ├── peers
     │   └── pp-list
