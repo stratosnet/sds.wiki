@@ -1761,7 +1761,7 @@ This process depends on your operating system.
               Currently, for the Tropos Incentive Testnet, set `chain_id` as:
 
               ```shell
-               chain_id = tropos-4
+               chain_id = 'tropos-4'
               ```
               <br>
 
