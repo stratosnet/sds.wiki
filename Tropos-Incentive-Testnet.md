@@ -232,7 +232,7 @@ This process depends on your operating system.
               md5sum stchain*
 
               ## Expected output
-              ## fdb9277e456cd6f3880ff00a0baed876  stchaind
+              ## 834c713f15752e9f68489a43bac6a180  stchaind
               ```
 
             - <b>Add execute permission to this binary </b>
