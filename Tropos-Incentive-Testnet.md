@@ -2039,7 +2039,7 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
     ```
   > 💡 Every file uploaded to SDS is attributed with a unique file hash.
   >
-  > You can view the file hash for each of your files when your `list` your uploaded files.
+  > You can view the file hash for each of your files when you `list` your uploaded files.
   >
   > You can use an optional parameter `SAVE_AS` to rename the file after downloading
   > 
