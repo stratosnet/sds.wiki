@@ -753,7 +753,7 @@ This process depends on your operating system.
       ####
 
       Please change your node moniker by modifying the `config.toml` file. Open this file with an editor,
-      search `moniker` (usually at Line #18) in the file to find the “moniker” field. Change it to any value you like. It’s your node name that will show on the network.
+      search `moniker` (usually at Line #16) in the file to find the “moniker” field. Change it to any value you like. It’s your node name that will show on the network.
 
         ```shell
         # A custom human readable name for this node
