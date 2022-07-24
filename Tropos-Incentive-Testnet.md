@@ -1777,7 +1777,7 @@ This process depends on your operating system.
                 port = '18081'
                 network_address = 'your node external ip' 
                 ```
-              > 💡 It is not the meta node network_address in [[sp_list]] section
+              > 💡 It is not the meta node network_address in `[[sp_list]]` section
 
               ##
 
