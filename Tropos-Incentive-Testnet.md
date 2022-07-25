@@ -1173,7 +1173,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 
     ```shell
     // send request to faucet server
-    curl --header "Content-Type: application/json" --request POST --data '{"denom":"ustos","address":<your wallet address>} ' https://faucet-tropos.thestratos.org/faucet/credit
+    curl --header "Content-Type: application/json" --request POST --data '{"denom":"ustos","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
     ```
   > 💡
   > * 1 stos = 1,000,000,000 ustos
@@ -1796,7 +1796,7 @@ This process depends on your operating system.
   You can get test tokens through the faucet API
 
   ```shell
-  curl -X POST https://faucet-tropos.thestratos.org/wallet/WALLET_ADDRESS
+  curl --header "Content-Type: application/json" --request POST --data '{"denom":"ustos","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
   ```
 
     <br>
