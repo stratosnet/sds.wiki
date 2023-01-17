@@ -49,7 +49,7 @@ Stratos-chain and SDS documents
 
 <br>
 
-* [Tropos Incentive Testnet Explorer](https://explorer-test.thestratos.org)
+* [Tropos Incentive Testnet Explorer](https://explorer-tropos.thestratos.org)
 
 </details>
 
