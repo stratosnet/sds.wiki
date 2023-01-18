@@ -53,7 +53,7 @@ Example:
 ...
 
 
-> After receiving the response `registered as PP successfully, you can deposit by activate`, you can execute the next `activate` command to activate your resource node.
+> 💡 After receiving the response `registered as PP successfully, you can deposit by activate`, you can execute the next `activate` command to activate your resource node.
 >
 > `rp` or `registerpeer` command may raise an error because of its CPU chips which are not supported by SDS currently. For instance
 >
@@ -129,7 +129,7 @@ Update stake of an active resource node.
 updateStake <stakeDelta> <fee> [gas] <isIncrStake> 
 ```
 > 💡 `stakeDelta` is the absolute amount of difference between the original and the updated stake. It should be a positive valid
-coin, in the unit of `stos`/`gwei`/`wei`.
+token, in the unit of `stos`/`gwei`/`wei`.
 >
 > `isIncrStake` is a boolean flag with `false` for decreasing the original stake and `true` for increasing the original stake.
 >
