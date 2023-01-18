@@ -65,6 +65,395 @@ This guide contains information about the following topics:
 
 <br>
 <details>
+    <summary><b>Highlight Changes in `tropos-5`</b></summary><blockquote>
+  
+<br>
+
+After testing and building the binaries v0.9.0, we release the latest version of Stratos-Testnet, with a new chain-id `tropos-5`.
+
+This version covers several breakthrough improvements and significant performance enhancements.
+we will highlight the major exciting updates in this section.
+
+<br>
+
+<details>
+    <summary><b>New Changes</b></summary>
+
+
+- EVM Module
+
+  The integration of EVM module makes Stratos chain compatible with both Ethereum and Cosmos-based ecosystems,
+  facilitating Stratos to apply a variety of DApps and introduce more features.
+
+###
+
+- Accounts
+
+  To compatible with various existing Ethereum DApps, the `address` and `type`(from `secp256k1` to `ethsecp256k1`)
+  for account have been changed.
+
+  For example, when checking an account, you will find the differences in `address` and `pub_key`.
+  
+  Before:
+  
+  ```
+  ./stchaind query account st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg
+  |
+  '@type': /cosmos.auth.v1beta1.BaseAccount
+  account_number: "4"
+  address: st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg
+  pub_key:
+    "@type":"/cosmos.crypto.secp256k1.PubKey"
+    key: AmPEqFHLzLPORjHpTCG/Q6SPYnRae7ehf7cKuzvfRs8v
+  sequence: "3"
+  ```
+  
+  
+  `tropos-5`:
+  
+  ```
+  ./stchaind query account st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4
+  |
+  '@type': /cosmos.auth.v1beta1.BaseAccount
+  account_number: "5"
+  address: st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4
+  pub_key:
+    '@type': /stratos.crypto.v1.ethsecp256k1.PubKey
+    key: AmPEqFHLzLPORjHpTCG/Q6SPYnRae7ehf7cKuzvfRs8v
+  sequence: "1"
+  ```
+  
+  From `tropos-5` on, all the accounts will be identified by `ethsecp256k1`, while the `secp256k1` will be unavailable.
+
+###
+
+- Token Denom and Decimal
+
+  Most Existing Ethereum DApps have 18 decimals, e.g., 1 ETH is represented by 10e18 of its natural unit
+  ( 1Ether = 1,000,000,000,000,000,000wei ). Similarly, most ERC-20 tokens simply follow this standard.
+  
+  In order to get much greater precision and be consistent with this rule, the previous token denom `ustos`
+  (9 decimals) is NOT in use anymore. Instead, a serial of new denominations `stos`(18 decimals), `gwei`(9 decimals)
+  and `wei` have been brought into effect. That is,
+  
+  ```
+  1stos = 1,000,000,000,000,000,000wei
+  1stos = 1,000,000,000gwei
+  1gwei = 1,000,000,000wei
+  ```
+  
+  For simplicity, token amount can be easily represented as `value`+`denom`. In practice, you can enter
+  `1stos`, or `1000000000gwei`, or `1000000000000000000wei` to indicate the same amount of tokens.
+  
+  In `tropos-5`, we keep the same reward issued to Resource Node previously. `utros`(9 decimals) is still the
+  only valid denom for incentive reward as before. i.e.,
+  
+  ```
+  1tros = 1,000,000,000utros
+  ```
+  
+###
+
+- Software Upgrade
+
+  To avoid two critical vulnerabilities in the Cosmos-SDK ( [Dragonberry](https://forum.cosmos.network/t/ibc-security-advisory-dragonberry/7702)
+  and [Elderflower](https://forum.cosmos.network/t/cosmos-sdk-security-advisory-elderflower/8584), discovered in October 2022),
+  we have upgraded Cosmos-SDK to v0.45.9.
+  
+  Correspondingly, if you prefer to build and compile the binary from source code,
+  you need to have [`Go 1.18+`](https://golang.org/doc/install) installed, rather than the former `Go 1.16+`.
+
+
+###
+
+- SDS Resource Node Maintenance
+
+  Resource Node participates in Stratos Decentralized Storage(SDS) activities and thus earns rewards by providing its
+  disk/bandwidth/computation power. It is expected to maintain regular hardware/software updates to prevent from
+  unexpected misbehaves like node crashing, loosing connectivity or getting attacks.
+  
+  In `tropos-5`, `maintenance` functionality has been implemented for users to claim when a maintenance is required, without any worry
+  being slashed.
+  
+    * `maintenance start <duration>` command starts a maintenance activity and switches the node into `maintenance` mode
+    for the requested duration (in seconds);
+    * While a Resource Node is in `maintenance` mode, it will be opt-out from any download/upload/backup tasks;
+    * While a Resource Node is in `maintenance` mode, it will NOT be slashed for its off-line;
+    * The maintenance allowance is maxed out after reach 1% up-time per year(around 87h). Then, any maintenance request
+      will be rejected;
+    * The maintenance allowance will be tracked and be reset every calendar year for all nodes;
+    * When using the `maintenance stop` to stop the current maintenance, or the maintenance period is over,
+      the node status reverts to `offline` and is ready to restart mining. It acts as usual to earn rewards or be slashed.
+  
+###
+
+- Restriction of Transaction Fees
+
+  Before `tropos-5`, transaction fees are not strictly required. To reflect scenarios on mainnet, in `tropos-5`,
+  transaction fees become a required parameter(s) in each transaction command.
+  
+  Transaction fees in `tropos-5` follows cosmos-SDK gas calculating rule `fees = gas * gas-prices`. As a result, there are
+  two options to add up transaction fees to a command,
+  
+  * use `--fees=<fees amount>`. e.g., `--fees=10000gwei`.
+  
+  Or
+  * use `--gas=<gas amount>/auto --gas-prices=<gas price>`. e.g., `--gas=100000 --gas-prices=0.1gwei`
+  
+  Or
+  `--gas=auto --gas-prices=0.01gwei`(to use the estimated amount of gas)
+  
+  In `tropos-5`, a `minimum-gas-prices` is defined by default in `config/app.toml` under the node folder:
+  
+  ```
+  minimum-gas-prices = "1000000000wei"
+  ```
+  
+  Indeed, users can determine their own customized value of `gas-prices` when starting a full node, like
+  ```
+  ./stchaind start --minimum-gas-prices=0.1gwei
+  ```
+  
+  Note: the value of `minimum-gas-prices` should be always greater than `10,000,000wei`(`0.01gwei`).  When the given 
+  `--minimum-gas-prices` is less than this threshold, `10,000,000wei` will be taken instead.
+
+</details>
+
+
+<br>
+
+<details>
+    <summary><b>Migrate Mature Reward to `tropos-5`</b></summary>
+
+####
+
+* For newcomers, just skip this section and follow the instructions in the rest of this guide to set up `tropos-5`.
+
+####
+
+* For existing users, the incentive reward issued previously will be kept with the same private/public key combination.
+  However, as mentioned above, the account address will be changed in `tropos-5`.
+
+  The balance in the new `ethsecp256k1` account address will keep the same as that in the old `secp256k1` account address.
+  If it is impossible to retrieve the old `secp256k1` account info, resulting in the new `ethsecp256k1` account
+  cannot be generated based on the old one, the balance will be transferred to the `mature reward` of the old `secp256k1` account.
+  In this case, you need to migrate the reward to your new `ethsecp256k1` account.
+
+  Do not worry about the balance. The only thing you need to do is to check your incentive reward of the old `secp256k1` account
+  and withdraw it to the new `ethsecp256k1` account.
+
+  Let's break down this task step by step with an example.
+  
+  ####
+  Suppose you have an existing `secp256k1` account. It was created as
+  ```
+  name: cosmosUser0
+  address: st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg
+  pubkey: '{"@type":"/cosmos.crypto.secp256k1.PubKey","key":"AmPEqFHLzLPORjHpTCG/Q6SPYnRae7ehf7cKuzvfRs8v"}'
+  mnemonic: "ocean jar useless fame slice history retreat banana life wing lesson work amount adult tray zone
+  payment window since dash immune grunt army deer"
+  ```
+  
+  ####
+
+  - Move the previous `secp256k1` account files
+
+    By default, under the node folder `$HOME/.stchaind`, there is `keyring-test` folder which holds the accounts' info.
+    It looks like
+      ```
+      .
+      ├── b37acf3e6daa547c8034d27893720a9fcf3eea44.address
+      └── cosmosUser0.info
+      ```
+    Move all these files out of this folder to a secure place.
+
+  ####
+
+  - Download the binary and config files for `tropos-5`. Follow the instructions in the next sections
+
+    until the `Setup a wallet and faucet` step. Next, you need to create an `ethsecp256k1` account based on
+    your old `secp256k1` account.
+
+  ####
+
+  - Create(Recover) a new corresponding `ethsecp256k1` account using the same mnemonic
+     ```
+      ./stchaind keys add ethUser0 --recover --chain-id=tropos-5 --keyring-backend=test --hd-path="m/44'/606'/0'/0/0"
+       > Enter your bip39 mnemonic
+       ocean jar useless fame slice history retreat banana life wing lesson work amount adult tray zone payment window since dash immune grunt army deer
+
+      - name: ethUser0
+       address: st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4
+       pubkey: '{"@type":"/stratos.crypto.v1.ethsecp256k1.PubKey","key":"AmPEqFHLzLPORjHpTCG/Q6SPYnRae7ehf7cKuzvfRs8v"}'
+       mnemonic: ""
+     ```
+
+  ####
+
+  - Acquire `stos` tokens to activate the newly created `ethUser0` account
+
+    For example, you can `faucet` your account (please replace the value of `address` with your real account address)
+      ```http request
+       curl --header "Content-Type: application/json" --request POST --data '{"denom":"wei","address":"st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4"}' https://faucet-tropos.thestratos.org/credit
+      ```
+
+  ####
+
+  - Start the chain and wait for full synchronization
+      ```
+       ./stchaind start
+      ```
+
+  ####
+
+  - Check the balance in the new `ethsecp256k1` account
+    ```
+      ./stchaind query bank balances <your new `ethsecp256k1` account address>
+    ```
+    The response to this command determines if your account has been migrated automatically. For example,
+
+    1. With a balance of `utros`
+      ```
+      ./stchaind query bank balances st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4
+      balances:
+      - amount: "233606"
+        denom: utros
+      - amount: "10000000000000000000"
+        denom: wei
+        pagination:
+        next_key: null
+        total: "0"
+     ``` 
+    In the above example, the balance includes `233606 utros`. It indicates your account has been migrated automatically.
+    Please skip the following steps, and you can operate the same as before.
+
+    2. Without a balance of `utros`
+      ```
+      ./stchaind query bank balances st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4
+      balances:
+      - amount: "10000000000000000000"
+        denom: wei
+      pagination:
+      next_key: null
+      total: "0"
+     ``` 
+    If the response does not have a `utros` balance, you need to follow the next steps to migrate the incentive reward
+    to the new `ethsecp256k1` account manually.
+
+    ####
+
+  - Check the rewards in the old `secp256k1` account
+      ```http request
+       https://rest-tropos.thestratos.org/pot/rewards/wallet/st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg
+      ```
+    Response Example:
+      ```json
+      {
+          "height": "1826",
+          "result": {
+              "wallet_address": "st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg",
+              "MatureTotalReward": [
+                  {
+                      "denom": "utros",
+                      "amount": "1696408013053"
+                  },
+                  {
+                      "denom": "wei",
+                      "amount": "3576778"
+                  }
+              ],
+              "ImmatureTotalReward": [
+                  {
+                      "denom": "utros",
+                      "amount": "872451398"
+                  },
+                  {
+                      "denom": "wei",
+                      "amount": "278865"
+                  }
+              ]
+          }
+      }
+     ```
+    The above response shows that there are `1696408013053utros` of mature reward held in your old `secp256k1`
+    account. Next we will withdraw `100ustros` to the new `ethUser0` account for instance.
+
+    ####
+
+  - Withdraw mature reward from `secp256k1` account to the new corresponding `ethsecp256k1`
+    account using `legacy-withdraw` command
+      ```
+        ./stchaind tx pot legacy-withdraw --target-address=st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4 --from=st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4 --amount=100utros --chain-id=tropos-5 --keyring-backend=test --gas=1000000 --gas-prices=1000000000wei -y
+      ```
+
+    ####
+
+  - Check the balance in the new `ethsecp256k1` account again
+     ```
+       ./stchaind query bank balances st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4
+        balances:
+         - amount: "100"
+           denom: utros
+         - amount: "9999000000000000000"
+           denom: wei
+       pagination:
+       next_key: null
+       total: "0"
+     ```
+    An amount of `100ustros` mature reward has been transferred to the new account.
+
+  ####
+
+  - Check the balance in the old `secp256k1` account again
+     ```http request
+       https://rest-tropos.thestratos.org/pot/rewards/wallet/st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg
+      ```
+    Response Example:
+     ```json
+      {
+          "height": "1937",
+          "result": {
+              "wallet_address": "st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg",
+              "MatureTotalReward": [
+                  {
+                      "denom": "utros",
+                      "amount": "1696408012953"
+                  },
+                  {
+                      "denom": "wei",
+                      "amount": "3576778"
+                  }
+              ],
+              "ImmatureTotalReward": [
+                  {
+                      "denom": "utros",
+                      "amount": "872451398"
+                  },
+                  {
+                      "denom": "wei",
+                      "amount": "278865"
+                  }
+              ]
+          }
+      }
+     ```
+    Correspondingly, an amount of `100ustros` mature reward has been withdrawn from the old account.
+
+    Similarly, you can withdraw all the mature rewards to the new `ethsecp256k1` account using
+    `legacy-withdraw` command. Note that only mature reward can be withdrawn immediately.
+
+    You have migrated to `tropos-5` successfully.
+
+
+
+</details>
+
+
+</blockquote></details>
+
+<br>
+
+<details>
     <summary><b>Setup and Run a Stratos-chain Full-node</b></summary><blockquote>
 
 <br>
@@ -98,7 +487,7 @@ Here are the recommended hardware/software to run a Stratos-chain full-node
 - <b>Software(tested version)</b>
 
         * Ubuntu 18.04+
-        * Go 1.16+ linux/amd64
+        * Go 1.18+ linux/amd64
 
 #
 
@@ -109,7 +498,7 @@ Here are the recommended hardware/software to run a Stratos-chain full-node
 
 <br>
 
-In order to run a Stratos-chain full-node, you may need to build `stratos-chain` source code yourself which requires `Go 1.16+`, `git`, `curl` and `make` installed.
+In order to run a Stratos-chain full-node, you may need to build `stratos-chain` source code yourself which requires `Go 1.18+`, `git`, `curl` and `make` installed.
 
 This process depends on your operating system.
 
@@ -128,7 +517,7 @@ This process depends on your operating system.
     # Install git, snap and make(you can also install them separately as your needs)
     sudo apt install git build-essential curl snapd --yes
         
-    # Install Go 1.16+ with Snap and export environment variables(You can also install Go 1.16+ in your way)
+    # Install Go 1.18+ with Snap and export environment variables(You can also install Go 1.18+ in your way)
     sudo snap install go --classic
     echo 'export GOPATH="$HOME/go"' >> ~/.profile
     echo 'export GOBIN="$GOPATH/bin"' >> ~/.profile
@@ -213,7 +602,7 @@ This process depends on your operating system.
           ```shell
             # Make sure we are inside the $HOME folder
             cd $HOME
-            wget https://github.com/stratosnet/stratos-chain/releases/download/v0.8.0/stchaind
+            wget https://github.com/stratosnet/stratos-chain/releases/download/v0.9.0/stchaind
            ```
 
           > 💡 This binary is built for Ubuntu 18.04+ amd64. if you have other Linux kernels, please follow Step 1.2 to build your own binary with source code.
@@ -232,7 +621,7 @@ This process depends on your operating system.
               md5sum stchain*
 
               ## Expected output
-              ## 834c713f15752e9f68489a43bac6a180  stchaind
+              ## 1843b162a7d2b1f4363938fc73d421e8  stchaind
               ```
 
             - <b>Add execute permission to this binary </b>
@@ -257,14 +646,14 @@ This process depends on your operating system.
 
       ####
 
-      Before the following steps, please make sure you have `Go 1.16+` installed [link](https://golang.org/doc/install).
+      Before the following steps, please make sure you have `Go 1.18+` installed [link](https://golang.org/doc/install).
 
         - <b>Build the extracted source code</b>
 
           ```shell
           git clone https://github.com/stratosnet/stratos-chain.git
           cd stratos-chain
-          git checkout tags/v0.8.0
+          git checkout tags/v0.9.0
           make build
           ```
           <br>
@@ -307,7 +696,7 @@ This process depends on your operating system.
   wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/config.toml
   ```
 
-    > 💡 We strongly recommend using this downloaded `config.toml` for v0.8.0, instead of the ones for previous versions to avoid any mismatching. A sample of `config.toml` can be found below
+    > 💡 We strongly recommend using this downloaded `config.toml` for v0.9.0, instead of the ones for previous versions to avoid any mismatching. A sample of `config.toml` can be found below
         
     <br>
 
@@ -932,53 +1321,50 @@ Once you start your full-node, it will connect to the peers and start syncing. Y
 ```shell
 # Check the status of the node
 ./stchaind status
-
-# Or
-curl localhost:26657/status
 ```
 
 The output will be similar to
 
 ```shell
 ./stchaind status
-    {
-      "node_info": {
+{
+    "NodeInfo": {
         "protocol_version": {
-          "p2p": "8",
-          "block": "10",
-          "app": "0"
+            "p2p": "8",
+            "block": "11",
+            "app": "0"
         },
-        "id": "e196bf5b3e3d583b48e214cf683b7763686187c8",
+        "id": "16a0758d175cbf5c08d41dffa73eb5c0190869ed",
         "listen_addr": "tcp://0.0.0.0:26656",
-        "network": "tropos-4",
-        "version": "0.33.9",
-        "channels": "4020212223303800",
-        "moniker": "node0",
+        "network": "test-chain",
+        "version": "0.34.21",
+        "channels": "40202122233038606100",
+        "moniker": "node",
         "other": {
-          "tx_index": "on",
-          "rpc_address": "tcp://127.0.0.1:26657"
+            "tx_index": "on",
+            "rpc_address": "tcp://127.0.0.1:26657"
         }
-      },
-      "sync_info": {
-        "latest_block_hash": "8CA3467E3BF22E17A1649BBA30AC27BC133F7C4E5E085FDEEAAA06D91F2C8A64",
-        "latest_app_hash": "7554B2BF2D51F090109EA1DAB447E44EB43984CC2AE1E7A949A00363BDF148C7",
-        "latest_block_height": "3898",
-        "latest_block_time": "2021-07-24T04:08:54.426398218Z",
-        "earliest_block_hash": "8B0BB90BAFA8FC9478782C4CFB71E4A7064E1ACF0AA01D5454716BCC41774761",
-        "earliest_app_hash": "",
+    },
+    "SyncInfo": {
+        "latest_block_hash": "697A2DB243E5191C6D85285A2ADD4924526924969C6C70FE71827C9FE41D4373",
+        "latest_app_hash": "E978F87BB23D351B853F5F0CF9FBBBA4464FF5D7CE3746BF3E2357F28CBCE041",
+        "latest_block_height": "497",
+        "latest_block_time": "2023-01-11T01:10:37.562405326Z",
+        "earliest_block_hash": "139676534FECFA507D56A06B03BD528E70ACA6D4DB6560219707011966613DE4",
+        "earliest_app_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
         "earliest_block_height": "1",
-        "earliest_block_time": "2021-06-30T15:20:12.852765697Z",
+        "earliest_block_time": "2023-01-09T17:08:58.4890503Z",
         "catching_up": false
-      },
-      "validator_info": {
-        "address": "8768780A615692B07081314B502B3C18340244EB",
-        "pub_key": {
-          "type": "tendermint/PubKeyEd25519",
-          "value": "hN3zeGx6LkZcq9lKL+YlakpZLPfGHLPJo2SgrQgDFcs="
+    },
+    "ValidatorInfo": {
+        "Address": "18A7169C1B427D994133F7B3D4504E92789DB37C",
+        "PubKey": {
+            "type": "tendermint/PubKeyEd25519",
+            "value": "69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="
         },
-        "voting_power": "100"
-      }
+        "VotingPower": "500000"
     }
+}
 ```
 
 If the `catching_up` value is `false` in the `sync_info` section, it means that you are fully synced.
@@ -996,7 +1382,7 @@ If it is `true`, it means your node is still syncing.
 
 Once the node finishes catch-up, you are ready to operate your node for various transactions(tx) and queries.
 
-> 💡 By default, the following commands are operated in the node folder(`$HOME`) directory.
+> 💡 By default, the following commands can be applied in the node folder(`$HOME`) directory.
 
 
 - <b>Create a wallet account</b>
@@ -1031,7 +1417,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
           <summary><b>Example</b></summary>
 
       ```shell
-      ./stchaind keys add myWallet --hd-path="m/44'/606'/0'/0/0" --keyring-backend=tes
+      ./stchaind keys add myWallet --hd-path="m/44'/606'/0'/0/0" --keyring-backend=test
 
       - name: myWallet
         type: local
@@ -1173,11 +1559,10 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 
     ```shell
     // send request to faucet server
-    curl --header "Content-Type: application/json" --request POST --data '{"denom":"ustos","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
+    curl --header "Content-Type: application/json" --request POST --data '{"denom":"wei","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
     ```
   > 💡
-  > * 1 stos = 1,000,000,000 ustos
-
+  > * 1stos = 1,000,000,000gwei = 1,000,000,000,000,000,000wei
 ###
 
 
@@ -1194,15 +1579,13 @@ Once the node finishes catch-up, you are ready to operate your node for various 
     <summary><b>Example</b></summary>
 
     ```shell
-    ./stchaind query account st1yl6hdjhmkf37639730gffanpzndzdpmhjjzmk7
+    ./stchaind query account st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx
     |
-    '@type': /stratos.types.v1.EthAccount
-    base_account:
+    '@type': /cosmos.auth.v1beta1.BaseAccount
     account_number: "1"
-    address: st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0
+    address: st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx
     pub_key: null
     sequence: "0"
-    code_hash: 0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470
     ```
 
     </details>
@@ -1216,13 +1599,16 @@ Once the node finishes catch-up, you are ready to operate your node for various 
     <summary><b>Example</b></summary>
 
     ```shell
-    ./stchaind query bank balances st16czjk2ym0prgvy4gl970t84vrp96s5kayfqmf2
+    ./stc./stchaind query bank balances st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4
     |
     balances:
-    - amount: "990000000000000"
-      denom: ustos
-    - amount: "990000000000000"
+    - amount: "200"
       denom: utros
+    - amount: "9998000000000000000"
+      denom: wei
+    pagination:
+    next_key: null
+    total: "0
     ```
 
     </details>
@@ -1236,7 +1622,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
   This tx command will send an amount of tokens from one wallet address to another
 
     ```shell
-    ./stchaind tx bank send <from address> <to address> <amount> --keyring-backend=<keyring's backend> --chain-id=<current chain-id>
+    ./stchaind tx bank send <from address> <to address> <amount> --keyring-backend=<keyring's backend> --chain-id=<current chain-id> --gas=auto --gas-prices=1000000000wei
     ```
   > 💡
   > * The current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
@@ -1255,11 +1641,10 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 
     * `to address`: st123wun5lnwerdrt0mk2uxtusgawpfr228a0sseg
 
-    * `amount`: 100000000ustos
+    * `amount`: 10stos
 
       ```shell
-      ./stchaind tx bank send st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0 st123wun5lnwerdrt0mk2uxtusgawpfr228a0sseg 100000000ustos --chain-id=tropos-4  --keyring-backend=test --gas=auto -y
-      gas estimate: 443096
+       ./stchaind tx bank send user0 st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4 10stos --chain-id=tropos-5  --keyring-backend=test --gas=100000 --gas-prices=1000000000wei -y
       code: 0
       codespace: ""
       data: ""
@@ -1272,7 +1657,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
       raw_log: '[]'
       timestamp: ""
       tx: null
-      txhash: 7024851D3A38EC07C7E7A214BDA9244CEDBD06238E7645F8FA9B764CFF9D343
+      txhash: BA96CF87646592487ABB9DDDE8FA86FE71441226281B04E15C5C66EDE415FBC6
       ```
     </details>
 # 
@@ -1296,7 +1681,7 @@ The Stratos Decentralized Storage (SDS) network is a scalable, reliable, self-ba
 
 SDS is composed of many Resource Nodes that store data, and a few Meta Nodes that coordinate with each other.
 
-Node that provides their resource(disk/bandwidth/computation power) for SDS is called Resource Node.
+Note that provides their resource(disk/bandwidth/computation power) for SDS is called Resource Node.
 
 ###
 
@@ -1321,7 +1706,7 @@ Unlike other projects, Stratos does not require expensive GPUs and high wattage 
 - <b>Software(tested version)</b>
 
     * Ubuntu 18.04+
-    * Go 1.16+ linux/amd64
+    * Go 1.18+ linux/amd64
 
 ###
 
@@ -1361,7 +1746,7 @@ There are some keywords that are widely used in SDS. We describe them as
 
 <br>
 
-In order to run a SDS resource node, you need to build SDS source code which requires `Go 1.16+`, `git`, `curl` and `make` installed.
+In order to run a SDS resource node, you need to build SDS source code which requires `Go 1.18+`, `git`, `curl` and `make` installed.
 If you have installed them previously, just skip this section. Otherwise, please install them as the following
 
 This process depends on your operating system.
@@ -1381,7 +1766,7 @@ This process depends on your operating system.
     # Install git, snap and make(you can also install them separately as your needs)
     sudo apt install git build-essential curl snapd --yes
         
-    # Install Go 1.16+ with Snap and export environment variables(You can also install Go 1.16+ in your way)
+    # Install Go 1.18+ with Snap and export environment variables(You can also install Go 1.18+ in your way)
     sudo snap install go --classic
     echo 'export GOPATH="$HOME/go"' >> ~/.profile
     echo 'export GOBIN="$GOPATH/bin"' >> ~/.profile
@@ -1436,12 +1821,12 @@ This process depends on your operating system.
 
   ####
 
-  Before the following steps, please make sure you have `Go 1.16+` installed ([link](https://golang.org/doc/install)).
+  Before the following steps, please make sure you have `Go 1.18+` installed ([link](https://golang.org/doc/install)).
 
     ```shell
     git clone https://github.com/stratosnet/sds.git
     cd sds
-    git checkout tags/v0.8.1
+    git checkout tags/v0.9.0
     make build
     ```
   Then you will find the binary executable `ppd` under the folder `target`
@@ -1702,9 +2087,9 @@ This process depends on your operating system.
 
               ```toml
               [version]
-                app_ver = 8
-                min_app_ver = 8
-                show = 'v0.8.1'
+                app_ver = 9
+                min_app_ver = 9
+                show = 'v0.9.0'
               ```
               <br>
 
@@ -1761,7 +2146,7 @@ This process depends on your operating system.
               Currently, for the Tropos Incentive Testnet, set `chain_id` as:
 
               ```shell
-               chain_id = 'tropos-4'
+               chain_id = 'tropos-5'
               ```
               <br>
 
@@ -1796,7 +2181,7 @@ This process depends on your operating system.
   You can get test tokens through the faucet API
 
   ```shell
-  curl --header "Content-Type: application/json" --request POST --data '{"denom":"ustos","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
+  curl --header "Content-Type: application/json" --request POST --data '{"denom":"wei","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
   ```
 
     <br>
@@ -1844,7 +2229,7 @@ This process depends on your operating system.
   ppd terminal
   ```
 
-  > 💡 `ppd terminal` needs to be executed in A NEW COMMAND-LINE TERMINAL(called as `ppd terminal` terminal).
+  > `ppd terminal` needs to be executed in A NEW COMMAND-LINE TERMINAL(called as `ppd terminal` terminal).
   >
   > All `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) should be executed in this `ppd terminal` terminal.
 
@@ -1870,17 +2255,17 @@ This process depends on your operating system.
   Next, activate your resource node using the following subcommand
 
     ```shell
-    activate <stakingAmount> <feeAmount> <gasAmount>
+    activate <amount> <fee> [gas] 
     ```
-  > `stakingAmount` is the amount of uSTOS you want to stake for traffic mining. A basic amount would be 1000000000.
+  > `amount` is the amount of tokens you want to stake. 1stos = 10^9gwei = 10^18wei.
   >
-  > `feeAmount` is the amount of uSTOS to pay as a fee for the activation transaction. 10000 would work. it will use default number if not provide.
+  > `fee` is the amount of tokens to pay as a fee for the activation transaction. 10000wei would work. it will use default value if not provide.
   >
-  > `gasAmount` is the amount of gas to pay for the activation transaction. 1000000 would be a safe number. it will use default number if not provide.
+  > `gas` is the amount of gas to pay for the transaction. 1000000 would be a safe number. it will use default value if not provide.
 
   Example:
     ```shell
-    activate 10000000000 10000 1000000
+    >activate 2stos 0.01stos 1000000
     ```
 
   Resource node will start to receive tasks from meta nodes and thus gain mining rewards automatically after it has been activated successfully.
@@ -1896,7 +2281,7 @@ This process depends on your operating system.
 ####
 
 Here we introduce a set of these `ppd terminal` subcommands in brief that you can try in the `ppd terminal` terminal.
-Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) for more details.
+Please refer to [ppd terminal subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) for more details.
 
 ###
 
@@ -1914,21 +2299,20 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
   ####
 
     ```shell
-    updateStake <stakeDelta> <fee> <gas> <isIncrStake> 
+    updateStake <stakeDelta> <fee> [gas] <isIncrStake>  
     ```
-  > `stakeDelta` is the absolute amount of difference between the original and the updated stake. It should be a positive integer, in the unit of `ustos`.
+  > `stakeDelta` is the absolute amount of difference between the original and the updated stake. It should be a positive valid
+  token, in the unit of `stos`/`gwei`/`wei`.
   >
-  > `isIncrStake` is a flag with `0` for decreasing the original stake and `1` for increasing the original stake.
-  >
-  > The other two parameters are the same as above.
+  > `isIncrStake` is a boolean flag with `false` for decreasing the original stake and `true` for increasing the original stake.
   >
   > When a resource node is suspended, use this command to update its state and re-start mining by increasing its stake.
 
   Example:
     ```shell
-    updateStake 1000000000 10000 1000000 1
+    updateStake 1stos 1000000gwei 1000000 true
     ```
-  The above command will increase 1000000000 ustos to stake, use 10000 ustos for tx fee and 1000000 ustos for tx gas.
+  The above command will increase 1stos to stake, use 1000000gwei for tx fee and 1000000 for tx gas.
 
 ###
 
@@ -1940,9 +2324,9 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
   You can purchase ozone with the following command
 
     ```shell
-    prepay <purchaseAmount> <feeAmount> <gasAmount>
+    prepay <amount> <fee> [gas]
     ```
-  > `purchaseAmount` is the amount of uSTOS you want to spend to purchase ozone.
+  > `amount` is the amount of tokens you want to spend to purchase ozone.
   >
   > The other two parameters are the same as above.
 
@@ -1971,9 +2355,9 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
   ###
 
     ```shell
-    put FILE_PATH
+    put <filepath>
     ```
-
+  > `filepath` is the location of the file to upload, starting from your resource node folder. It is better to be an absolute path.
 ###
 
 - <b>Upload a media file for streaming</b>
@@ -2003,10 +2387,10 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
   Then, back to the `ppd terminal` terminal, use `putstream` command to upload a media file
 
     ```shell
-    putstream FILE_PATH
+    putstream <filepath>
     ```
 
-  > `FILE_PATH` is the absolute path of the file to be uploaded, or a relative path starting from the root directory of the resource node.
+  > `filepath` is the absolute path of the file to be uploaded, or a relative path starting from the root directory of the resource node.
 
 ###
 
@@ -2017,48 +2401,26 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
   ####
 
     ```shell
-    list
+    ls
     ```
 ###
 
-- <b>Query a specific uploaded file by name</b>
-
-  ####
-
-    ```shell
-    list FILE_NAME
-    ```
-###
 
 - <b>Download an uploaded file</b>
 
   ####
 
     ```shell
-    get sdm://WALLET_ADDRESS/FILE_HASH SAVE_AS
+    get <sdm://account/filehash> [saveAs]
     ```
   > 💡 Every file uploaded to SDS is attributed with a unique file hash.
   >
   > You can view the file hash for each of your files when you `list` your uploaded files.
   >
-  > You can use an optional parameter `SAVE_AS` to rename the file after downloading
+  > Use the optional parameter `saveAs` to rename the file
   > 
-  > The downloaded file will be saved into `download` folder by default under the root directory of the SDS resource node, like
+  > The downloaded file will be saved into `download` folder by default under the root directory of the SDS resource node.
 
-  ```shell
-    .
-    ├── accounts
-    │   ├── st1q26pj0hs7xf6s2l3mshlf2wyfl5282p68hjfm2.json
-    │   └── stsdsp2p1dgwea3fxl22pleuuzfwg4ys7m6ur7j62fjlvck.json
-    ├── configs
-    │   └── config.toml
-    ├── download          # default downloading dir  
-    │   └── README.md     # downloaded file
-    ├── peers
-    │   └── pp-list
-    └── tmp
-        └── logs
-  ```
 
 ###
 
@@ -2067,7 +2429,7 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
   ####
 
     ```shell
-    delete FILE_HASH
+    delete <filehash>
     ```
 
 ###
@@ -2077,14 +2439,14 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
   ####
 
     ```shell
-    sharefile FILE_HASH DURATION IS_PRIVATE
+    sharefile <filehash> <duration> <is_private>
     ```
 
-  > `DURATION` is the time period(in seconds) when the file share expires. Put `0` for unlimited time.
-  >
-  > `IS_PRIVATE` is whether the file shared should be protected by a password. Put `0` for no password, and `1` for a password.
-  >
-  > After this command has been executed successfully, SDS will provide a password to this shared file, like ` SharePassword 3gxw`. Please keep this password for future use.
+> `duration` is time period(in seconds) when the file share expires. Put `0` for unlimited time.
+>
+> `is_private` is whether the file share should be protected by a password. Put `0` for public file without password, and `1` for private file with a password.
+>
+> After this command has been executed successfully, SDS will provide a password to this shared file, like `m216`. Please keep this password for future use.
 
 ####
 
@@ -2102,11 +2464,14 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
   ####
 
     ```shell
-    getsharefile SHARE_LINK PASSWORD
+    getsharefile <sharelink> [password]
     ```
-  > Leave the `PASSWORD` blank if it's a public shared file.
-  >
-  > `SHARE_LINK` could be found when your use `allshare` to list all available shared files
+> Leave the `password` blank if it's a public shared file.
+>
+> `sharelink` could be found when your use `allshare` to list all available shared files.
+>
+> The downloaded files will be saved into the folder `download` by default under the root directory of your resource node.
+
 
 ###
 
@@ -2115,9 +2480,9 @@ Please refer to [ppd terminal](https://github.com/stratosnet/sds/wiki/%60ppd-ter
   ####
 
     ```shell
-    cancelshare SHARE_ID
+    cancelshare <shareID> 
     ```
-  > `SHARE_ID` could be found when your use `allshare` to list all available shared files
+  > `shareID` could be found when your use `allshare` to list all available shared files
 
 ###
 
@@ -2248,25 +2613,25 @@ You can input the following APIs in an explorer directly. We list some of them h
       ####
 
         ```shell
-        https://rest-tropos.thestratos.org/sds/simulatePrepay/<amount of `ustos` to prepay>
+        https://rest-tropos.thestratos.org/sds/simulatePrepay/<amount of `wei` to prepay>
         ```    
       ####   
 
-    - <b>Get current uozPrice</b>
+    - <b>Get current nozPrice</b>
 
       ####
 
       ```shell
-      https://rest-tropos.thestratos.org/sds/uozPrice
+      https://rest-tropos.thestratos.org/sds/nozPrice
       ```    
       #### 
 
-    - <b>Get current uozSupply</b>
+    - <b>Get current nozSupply</b>
 
       ####
 
       ```shell
-      https://rest-tropos.thestratos.org/sds/uozSupply
+      https://rest-tropos.thestratos.org/sds/nozSupply
       ```    
       #### 
 
@@ -2365,7 +2730,7 @@ Please make sure your contributions adhere to our coding guidelines:
 
 # License
 
-Copyright 2022 Stratos
+Copyright 2023 Stratos
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
