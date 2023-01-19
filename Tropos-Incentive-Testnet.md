@@ -276,42 +276,6 @@ we will highlight the major exciting updates in this section.
 
   ####
 
-  - Check the rewards in the old `secp256k1` account
-      ```
-       https://rest-tropos.thestratos.org/pot/rewards/wallet/st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg
-      ```
-    Response Example:
-      ```json
-      {
-          "height": "1826",
-          "result": {
-              "wallet_address": "st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg",
-              "MatureTotalReward": [
-                  {
-                      "denom": "utros",
-                      "amount": "1696408013053"
-                  },
-                  {
-                      "denom": "wei",
-                      "amount": "3576778"
-                  }
-              ],
-              "ImmatureTotalReward": [
-                  {
-                      "denom": "utros",
-                      "amount": "872451398"
-                  },
-                  {
-                      "denom": "wei",
-                      "amount": "278865"
-                  }
-              ]
-          }
-      }
-     ```
-    The above response shows that there are `1696408013053utros` of mature reward held in your old `secp256k1`
-    account. 
-
   - Create(Recover) a new corresponding `ethsecp256k1` account 
     - Using the same mnemonic(recommended)
     
@@ -430,11 +394,46 @@ we will highlight the major exciting updates in this section.
 
     ####
 
+  - Check the rewards in the old `secp256k1` account
+      ```
+       https://rest-tropos.thestratos.org/pot/rewards/wallet/st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg
+      ```
+    Response Example:
+      ```json
+      {
+          "height": "1826",
+          "result": {
+              "wallet_address": "st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg",
+              "MatureTotalReward": [
+                  {
+                      "denom": "utros",
+                      "amount": "1696408013053"
+                  },
+                  {
+                      "denom": "wei",
+                      "amount": "3576778"
+                  }
+              ],
+              "ImmatureTotalReward": [
+                  {
+                      "denom": "utros",
+                      "amount": "872451398"
+                  },
+                  {
+                      "denom": "wei",
+                      "amount": "278865"
+                  }
+              ]
+          }
+      }
+     ```
+    The above response shows that there are `1696408013053utros` of mature reward held in your old `secp256k1`
+    account. Next we will withdraw `100ustros` to the new `ethUser0` account for instance.
+
+    ####
+
   - Withdraw mature reward from `secp256k1` account to the new corresponding `ethsecp256k1`
     account using `legacy-withdraw` command
-
-    Next, we will withdraw `100ustros` to the new `ethUser0` account for instance.
-
       ```
         ./stchaind tx pot legacy-withdraw --target-address=st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4 --from=st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4 --amount=100utros --chain-id=tropos-5 --keyring-backend=test --gas=1000000 --gas-prices=1000000000wei -y
       ```
@@ -2234,7 +2233,7 @@ This process depends on your operating system.
   You can get test tokens through the faucet API
 
   ```shell
-  curl --header "Content-Type: application/json" --request POST --data '{"denom":"stos","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
+  curl --header "Content-Type: application/json" --request POST --data '{"denom":"wei","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
   ```
 
     <br>
