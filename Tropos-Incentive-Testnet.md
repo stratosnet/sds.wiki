@@ -389,8 +389,9 @@ we will highlight the major exciting updates in this section.
       next_key: null
       total: "0"
      ``` 
-    If the response does not have a `utros` balance, but you actually had a `utros` balance in the old `secp256k1` account.
-    You need to follow the next steps to migrate the incentive reward to the new `ethsecp256k1` account manually.
+    The response does not include a `utros` balance, while you actually had it in the old `secp256k1` account. 
+    In another word, if you find your `utros` balance is missing, please follow the next steps to migrate the incentive 
+    reward to the new `ethsecp256k1` account manually.
 
     ####
 
@@ -1725,7 +1726,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 <br>
 
 <details>
-    <summary><b>Setup and Run a SDS Resource Node</b></summary><blockquote>
+    <summary><b>Setup and Run SDS Resource Node</b></summary><blockquote>
 
 <br>
 
@@ -1798,7 +1799,7 @@ There are some keywords that are widely used in SDS. We describe them as
 
 <br>
 
-In order to run a SDS resource node, you need to build SDS source code which requires `Go 1.18+`, `git`, `curl` and `make` installed.
+In order to run an SDS resource node, you need to build SDS source code which requires `Go 1.18+`, `git`, `curl` and `make` installed.
 If you have installed them previously, just skip this section. Otherwise, please install them as the following
 
 This process depends on your operating system.
@@ -1865,7 +1866,7 @@ This process depends on your operating system.
 
 
 <details>
-    <summary><b>Setup a SDS resource node</b></summary>
+    <summary><b>Setup SDS resource node</b></summary>
 
 <br>
 
@@ -1900,7 +1901,7 @@ This process depends on your operating system.
   </details>
 
 <details>
-    <summary><b>Create a SDS resource node</b></summary>
+    <summary><b>Create SDS resource node</b></summary>
 
 ###
 
@@ -2221,7 +2222,7 @@ This process depends on your operating system.
 </details>
 
 <details> 
-    <summary><b>Run a SDS resource node</b></summary>
+    <summary><b>Run SDS resource node</b></summary>
 
 <br>
 
@@ -2233,7 +2234,7 @@ This process depends on your operating system.
   You can get test tokens through the faucet API
 
   ```shell
-  curl --header "Content-Type: application/json" --request POST --data '{"denom":"wei","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
+  curl --header "Content-Type: application/json" --request POST --data '{"denom":"stos","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
   ```
 
     <br>
