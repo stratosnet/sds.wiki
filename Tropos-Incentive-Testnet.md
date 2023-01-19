@@ -235,7 +235,7 @@ we will highlight the major exciting updates in this section.
   However, as mentioned above, the account address will be changed in `tropos-5`.
 
   The balance in the new `ethsecp256k1` account address will keep the same as that in the old `secp256k1` account address.
-  If it is impossible to retrieve the old `secp256k1` account info, resulting in the new `ethsecp256k1` account
+  If it is impossible to retrieve the old secp256k1 account public key, resulting in the new `ethsecp256k1` account
   cannot be generated based on the old one, the balance will be transferred to the `mature reward` of the old `secp256k1` account.
   In this case, you need to migrate the reward to your new `ethsecp256k1` account.
 
@@ -256,7 +256,7 @@ we will highlight the major exciting updates in this section.
   
   ####
 
-  - Move the previous `secp256k1` account files
+  - Backup the previous `secp256k1` account files
 
     By default, under the node folder `$HOME/.stchaind`, there is `keyring-test` folder which holds the accounts' info.
     It looks like
@@ -265,7 +265,7 @@ we will highlight the major exciting updates in this section.
       ├── b37acf3e6daa547c8034d27893720a9fcf3eea44.address
       └── cosmosUser0.info
       ```
-    Move all these files out of this folder to a secure place.
+    Copy this `keyring-test` folder to a secure place.
 
   ####
 
@@ -276,7 +276,12 @@ we will highlight the major exciting updates in this section.
 
   ####
 
-  - Create(Recover) a new corresponding `ethsecp256k1` account using the same mnemonic
+  - Create(Recover) a new corresponding `ethsecp256k1` account 
+    - Using the same mnemonic(recommended)
+    
+      1. Remove all the files in `keyring-test` folder 
+      2. Recover your account with the same mnemonic, i.e.,
+
      ```
       ./stchaind keys add ethUser0 --recover --chain-id=tropos-5 --keyring-backend=test --hd-path="m/44'/606'/0'/0/0"
        > Enter your bip39 mnemonic
@@ -287,14 +292,57 @@ we will highlight the major exciting updates in this section.
        pubkey: '{"@type":"/stratos.crypto.v1.ethsecp256k1.PubKey","key":"AmPEqFHLzLPORjHpTCG/Q6SPYnRae7ehf7cKuzvfRs8v"}'
        mnemonic: ""
      ```
+   
+    - Using `stchaind keys` commands
+    
+      This method uses `stchaind keys` commands to convert your old `secp256k1` account into a 
+      new `ethsecp256k1` account in case you don't have the mnemonic words saved. It is an unsafe method  because 
+      your private/public key is explicitly print out in the terminal. Please do this on your own hardware machine instead of cloud server. 
+      
+      1. Keep all the files in `keyring-test` folder
+      2. Export `cosmosUser0`
+    
+      ```
+        ./stchaind keys export cosmosUser0 --keyring-backend=test --unsafe --unarmored-hex
+      
+        WARNING: The private key will be exported as an unarmored hexadecimal string. USE AT YOUR OWN RISK. Continue? [y/N]: y
+        18132eae6f96851959d2787aab9f018d9cfe977c619ee951490c6a1c692f2783          ## exported-key-hex
+      ```
+      3. Delete the old `cosmosUser0` account
+      
+      ```
+         ./stchaind keys delete cosmosUser0 --keyring-backend=test 
+      ```
 
+      4. Unsafe-import-eth-key `ethUser0`
+      
+       ```
+         ./stchaind keys unsafe-import-eth-key ethUser0 18132eae6f96851959d2787aab9f018d9cfe977c619ee951490c6a1c692f2783 --keyring-backend=test
+      
+         Enter passphrase to encrypt your key:   ## if you are using `--keyring-backend=test` in your command, use `12345678` as the passphrase
+       ```
+       💡 You should use default passphrase `12345678` if you are using `--keyring-backend=test`. 
+          You can use your own if you are not using the `test` keyring-backend.
+    
+       5. Confirm account conversion
+
+       ```
+         ./stchaind keys list --keyring-backend=test
+      
+         - name: ethUser0
+           type: local
+           address: st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4
+           pubkey: '{"@type":"/stratos.crypto.v1.ethsecp256k1.PubKey","key":"AmPEqFHLzLPORjHpTCG/Q6SPYnRae7ehf7cKuzvfRs8v"}'
+           mnemonic: ""                                       
+       ```
+  
   ####
 
   - Acquire `stos` tokens to activate the newly created `ethUser0` account
 
     For example, you can `faucet` your account (please replace the value of `address` with your real account address)
-      ```http request
-       curl --header "Content-Type: application/json" --request POST --data '{"denom":"wei","address":"st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4"}' https://faucet-tropos.thestratos.org/credit
+      ```
+       curl --header "Content-Type: application/json" --request POST --data '{"denom":"stos","address":"st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4"}' https://faucet-tropos.thestratos.org/credit
       ```
 
   ####
@@ -313,6 +361,7 @@ we will highlight the major exciting updates in this section.
     The response to this command determines if your account has been migrated automatically. For example,
 
     1. With a balance of `utros`
+    
       ```
       ./stchaind query bank balances st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4
       balances:
@@ -324,10 +373,13 @@ we will highlight the major exciting updates in this section.
         next_key: null
         total: "0"
      ``` 
-    In the above example, the balance includes `233606 utros`. It indicates your account has been migrated automatically.
-    Please skip the following steps, and you can operate the same as before.
+     ```http request
+      💡 In the above example, the balance includes `233606 utros`. It indicates your account has been migrated automatically. 
+         Please skip the following steps, and you can operate the same as before.
+     ```
 
     2. Without a balance of `utros`
+    
       ```
       ./stchaind query bank balances st1d3qtsjyypa639q9kf0wmuf2dn4a7zrnujw84q4
       balances:
@@ -337,13 +389,13 @@ we will highlight the major exciting updates in this section.
       next_key: null
       total: "0"
      ``` 
-    If the response does not have a `utros` balance, you need to follow the next steps to migrate the incentive reward
-    to the new `ethsecp256k1` account manually.
+    If the response does not have a `utros` balance, but you actually had a `utros` balance in the old `secp256k1` account.
+    You need to follow the next steps to migrate the incentive reward to the new `ethsecp256k1` account manually.
 
     ####
 
   - Check the rewards in the old `secp256k1` account
-      ```http request
+      ```
        https://rest-tropos.thestratos.org/pot/rewards/wallet/st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg
       ```
     Response Example:
@@ -405,7 +457,7 @@ we will highlight the major exciting updates in this section.
   ####
 
   - Check the balance in the old `secp256k1` account again
-     ```http request
+     ```
        https://rest-tropos.thestratos.org/pot/rewards/wallet/st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg
       ```
     Response Example:
@@ -442,7 +494,7 @@ we will highlight the major exciting updates in this section.
     Similarly, you can withdraw all the mature rewards to the new `ethsecp256k1` account using
     `legacy-withdraw` command. Note that only mature reward can be withdrawn immediately.
 
-    You have migrated to `tropos-5` successfully.
+    You have migrated your TROS reward to tropos-5 successfully.
 
 
 
@@ -1559,7 +1611,7 @@ Once the node finishes catch-up, you are ready to operate your node for various 
 
     ```shell
     // send request to faucet server
-    curl --header "Content-Type: application/json" --request POST --data '{"denom":"wei","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
+    curl --header "Content-Type: application/json" --request POST --data '{"denom":"stos","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
     ```
   > 💡
   > * 1stos = 1,000,000,000gwei = 1,000,000,000,000,000,000wei
@@ -2181,7 +2233,7 @@ This process depends on your operating system.
   You can get test tokens through the faucet API
 
   ```shell
-  curl --header "Content-Type: application/json" --request POST --data '{"denom":"wei","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
+  curl --header "Content-Type: application/json" --request POST --data '{"denom":"stos","address":"your wallet address"} ' https://faucet-tropos.thestratos.org/credit
   ```
 
     <br>
