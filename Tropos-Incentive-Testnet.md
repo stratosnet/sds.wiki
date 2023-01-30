@@ -2263,11 +2263,11 @@ This process depends on your operating system.
 
 
 <details>
-    <summary><b>Start mining</b></summary>
+    <summary><b>Interact with SDS resource node</b></summary>
 
 ###
 
-- <b>Interacting with resource node</b>
+- <b>Interactive operation via `ppd terminal`</b>
 
   ####
 
@@ -2286,13 +2286,14 @@ This process depends on your operating system.
   >
   > All `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) should be executed in this `ppd terminal` terminal.
 
-  Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) to communicate with the resource node in the `ppd terminal` terminal.
+  Hereafter, we will use a set of `ppd terminal` [subcommands](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands) 
+  to communicate with the resource node in `ppd terminal`.
 
   ####
 
 - <b>Registering the resource node to a meta node</b>
   The resource node(PP) should be registered to a meta node(SP) before doing anything else.
-  Following the `ppd terminal` command, input one of the two following identical subcommands
+  In `ppd terminal`, input one of the two following identical subcommands
 
     ```shell
     rp
@@ -2300,12 +2301,36 @@ This process depends on your operating system.
     #or
     registerpeer
     ```
+  ####
 
-- <b>Activating the resource node by staking</b>
+  There are two options to upload/download files: WITH or WITHOUT staking.
+
+- <b>Uploading/Downloading files without staking</b>
+
+  ####
+  
+  After registering your resource node(`rp` subcommand), you can execute uploading/downloading tasks without staking. 
+  First of all, purchase enough `ozone` using the `prepay` subcommand. Then, use `put` or `get` subcommands to upload/download files.
+
+    ```shell
+    prepay <amount> <fee> [gas]     # prepay 1stos 6000000gwei 6000000 
+    ```
+  
+    ```shell
+    put <filepath>     # put config.toml 
+    
+    get <sdm://account/filehash> [saveAs]  # get sdm://st172v4u8ysfgaphjs8uyy0svvc6d6tzl6gp07kn4/v05ahm51l6v6tm2vqc682b9sicom61fgkoqdl0pg
+    ```
+  This is a quick way for users to upload/download their files. Resource node can go offline at any time without being punished.
+  On the other hand, since the resource node is not activated with staking, users will not receive mining rewards(`utros`).
+
+###
+
+- <b>Activating the resource node with staking</b>
 
   ####
 
-  Next, activate your resource node using the following subcommand
+  After registering your resource node(`rp` subcommand), activate your resource node by staking an amount of tokens
 
     ```shell
     activate <amount> <fee> [gas] 
@@ -2321,7 +2346,7 @@ This process depends on your operating system.
     >activate 2stos 0.01stos 1000000
     ```
 
-  Resource node will start to receive tasks from meta nodes and thus gain mining rewards automatically after it has been activated successfully.
+  Resource node will start to receive tasks from meta nodes and thus gaining mining rewards automatically after it has been activated successfully.
 
 ##
 
@@ -2380,10 +2405,9 @@ Please refer to [ppd terminal subcommands](https://github.com/stratosnet/sds/wik
     prepay <amount> <fee> [gas]
     ```
   > `amount` is the amount of tokens you want to spend to purchase ozone.
-  >
-  > The other two parameters are the same as above.
 
 ###
+
 
 - <b>Query ozone balance of a node's wallet</b>
 
