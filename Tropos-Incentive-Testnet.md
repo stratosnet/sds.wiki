@@ -2303,14 +2303,14 @@ This process depends on your operating system.
     ```
   ####
 
-  There are two options to upload/download files: WITH or WITHOUT staking.
-
+  
 - <b>Uploading/Downloading files without staking</b>
 
   ####
-  
-  After registering your resource node(`rp` subcommand), you can execute uploading/downloading tasks without staking. 
-  First of all, purchase enough `ozone` using the `prepay` subcommand. Then, use `put` or `get` subcommands to upload/download files.
+
+  You do not need to stake anything if you just want to upload/download files. 
+  After registering your resource node(`rp` subcommand), purchase enough `ozone` using the `prepay` subcommand. 
+  Then, use `put` or `get` subcommands to upload/download files.
 
     ```shell
     prepay <amount> <fee> [gas]     # prepay 1stos 6000000gwei 6000000 
@@ -2322,7 +2322,7 @@ This process depends on your operating system.
     get <sdm://account/filehash> [saveAs]  # get sdm://st172v4u8ysfgaphjs8uyy0svvc6d6tzl6gp07kn4/v05ahm51l6v6tm2vqc682b9sicom61fgkoqdl0pg
     ```
   This is a quick way for users to upload/download their files. Resource node can go offline at any time without being punished.
-  On the other hand, since the resource node is not activated with staking, users will not receive mining rewards(`utros`).
+  On the other hand, since the resource node is not activated, users will not receive mining rewards(`utros`).
 
 ###
 
@@ -2330,7 +2330,8 @@ This process depends on your operating system.
 
   ####
 
-  After registering your resource node(`rp` subcommand), activate your resource node by staking an amount of tokens
+  You can activate your resource node by staking an amount of tokens. After it is activated successfully,
+  your resource node starts to receive tasks from meta nodes and thus gaining mining rewards automatically.
 
     ```shell
     activate <amount> <fee> [gas] 
@@ -2345,8 +2346,6 @@ This process depends on your operating system.
     ```shell
     >activate 2stos 0.01stos 1000000
     ```
-
-  Resource node will start to receive tasks from meta nodes and thus gaining mining rewards automatically after it has been activated successfully.
 
 ##
 
