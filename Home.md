@@ -42,7 +42,16 @@ Stratos-chain and SDS documents
 * [RPC API for File Operations](https://github.com/stratosnet/sds/wiki/RPC-API-for-File-Operations)
 
 </details>
+<br>
 
+<details>
+    <summary><b><code>SDS</code> RPC</b></summary>
+
+<br>
+
+* [RPC API for File Operations](https://github.com/stratosnet/sds/wiki/RPC-API-for-File-Operations)
+
+</details>
 <br>
 
 <details>
