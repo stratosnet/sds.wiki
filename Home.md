@@ -39,6 +39,7 @@ Stratos-chain and SDS documents
 
 * [`ppd terminal` subcommand](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands)
 
+* [RPC API for File Operations](https://github.com/stratosnet/sds/wiki/RPC-API-for-File-Operations)
 
 </details>
 
