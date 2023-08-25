@@ -68,7 +68,7 @@ Stratos-chain and SDS documents
 <br>
 
 <details>
-    <summary><b>Technical Support</b></summary><blockquote>
+    <summary><b>Technical Support.</b></summary><blockquote>
 
 <br>
 
