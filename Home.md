@@ -1,79 +1,59 @@
-### Welcome to Stratos SDS
+# Introduction
 
-<br>
+- The Stratos Decentralized Storage (SDS) network is a scalable, reliable, self-balancing elastic acceleration network. We can simply take it as a decentralized file system suitable for running on general-purpose hardware.
 
-Stratos-chain and SDS documents
+- SDS is composed of many Resource Nodes that store data, and a few Meta Nodes that coordinate with each other.
 
-<br>
+---
 
-<details>
-    <summary><b>Reference Information</b></summary><blockquote>
+# Installation
 
-<br>
+A system that provides its resources (disk, bandwidth, computation power) for SDS is called a Resource Node.
 
-<details>
-    <summary><b><code>Stratos-chain</code> Command List</b></summary>
+Resource nodes generate revenue by receiving 60% out of the mining rewards pool, complying with the Proof-of-Traffic consensus.
 
-<br>
+The following document contains the prerequisites and instructions for creating and running a Resource Node. 
 
-* ['stchaind' Commands(part1)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1))
+[HowTo Setup a SDS Resource Node](https://docs.thestratos.org/docs-resource-node/setup-and-run-a-sds-resource-node/)
 
-* [stchaind' Commands(part2)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part2))
+---
 
-* [gRPC Queries](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-gRPC-Queries)
+# Operating
 
-* [REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
+## ppd Commands List
 
-* [How to become a validator](https://github.com/stratosnet/stratos-chain/wiki/How-to-Become-a-Validator)
+The following documents explain in detail each command that can be used with the `ppd` binary, with examples.
 
-</details>
+[ppd Commands List](https://docs.thestratos.org/docs-resource-node/ppd-terminal-subcommands/)
 
-<br>
+---
 
-<details>
-    <summary><b><code>SDS</code> Command List</b></summary>
+## SDS RPC
 
-<br>
+The API is based on JSON-RPC 2.0 specs. The user works as a client and a resource node provides service as a server.
 
-* [Tropos-Incentive-Testnet](https://github.com/stratosnet/sds/wiki/Tropos-Incentive-Testnet)
+[SDS RPC for File Operations](https://docs.thestratos.org/docs-resource-node/sds-rpc-for-file-operation/)
 
-* [`ppd terminal` subcommand](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands)
+---
 
-* [SDS RPC for File Operations](https://github.com/stratosnet/sds/wiki/SDS-RPC-for-File-Operation)
+## IFPS Migration
 
-</details>
-<br>
+The ppd ipfs command launches an RPC-style API over HTTP client to allow user interact with a SDS Network. 
 
-<details>
-    <summary><b><code>SDS</code> RPC</b></summary>
+The API aligns with the Kubo RPC API of IPFS so that any application that supports IPFS Kubo RPC API could be updated to support SDS network with little effort. 
 
-<br>
+The client needs to communicate with a SDS resource node to interact with the network.
 
-* [SDS RPC for File Operations](https://github.com/stratosnet/sds/wiki/SDS-RPC-for-File-Operation)
+[SDS IPFS Handbook](https://docs.thestratos.org/docs-resource-node/sds-ipfs-handbook/)
 
-</details>
-<br>
+---
 
-<details>
-    <summary><b><code>Stratos-chain</code> Explorers</b></summary>
+## Video Streaming over SDS
 
-<br>
+Streaming is the continuous transmission of audio or video files(media files) from a server to a client.
 
-* [Tropos Incentive Testnet Explorer](https://explorer-tropos.thestratos.org)
+SDS supports uploading mp4 video file in Apple’s HLS (Http live streaming) format and can be later streamed back to the video player.
 
-</details>
+[SDS Video Streaming Handbook](https://docs.thestratos.org/docs-resource-node/sds-video-streaming-handbook/)
 
-</blockquote></details>
-
-<br>
-
-<details>
-    <summary><b>Technical Support.</b></summary><blockquote>
-
-<br>
-
-* [Discord](https://discord.com/channels/799573145019219968/799573146020741162)
-
-
-</blockquote></details>
-
+---
